@@ -1,0 +1,103 @@
+# Phase 04C: names of the macroarguments of the dataset of verification r2 (04V, 8 labels revised, 505 topics).
+# The groups come from the code (clustering_config.yaml). Each r2 group corresponds one-to-one to a group of the r1
+# clustering (clustering_0d13d7c76304) by largest member overlap; it carries over that group's name and definition from
+# adjudication/macroarguments.yaml, as approved by the user on 2026-11-25. A name applies only where the fingerprint
+# (sha256 of the sorted source_row_number of the members, 12 hex characters) matches the group computed in the run.
+phase: 04C
+source_verification: r2
+source_topics_sha256: 0173e1b1bd4be2acbbfea784d219ddfda8bf5ee4aa60228c82068593b0ba3fc8
+reviewer: FFS Research (names of adjudication/macroarguments.yaml carried over, approved by the user)
+date: '2026-11-25'
+k4:
+- group: 1
+  fingerprint: 3d6256ab07d7
+  name: AI for development and economic opportunity
+  definition: 'AI as a means of growth, development and access: sustainable development goals, the digital divide, innovation,
+    and applications in agriculture, health and education.'
+  status: approved
+- group: 2
+  fingerprint: b556536b0d0b
+  name: Risks and threats of AI
+  definition: 'AI framed as a source of risk: disinformation and deepfakes, cyberattacks, autonomous weapons and conflict,
+    misuse, and loss of human control.'
+  status: approved
+- group: 3
+  fingerprint: 5d3d3348182f
+  name: Global and multilateral governance of AI
+  definition: 'Calls for, commitments to and proposals of international AI governance: the UN role, multilateral cooperation,
+    new international bodies, norms and rules.'
+  status: approved
+- group: 4
+  fingerprint: 183353d79586
+  name: Human-centred, ethical and inclusive AI
+  definition: 'Normative conditions on AI: ethics, human dignity and rights, responsible and transparent use, guardrails,
+    and fair and inclusive development.'
+  status: approved
+k5:
+- group: 1
+  fingerprint: 0e7d52f4c608
+  name: AI for development and growth
+  definition: 'AI as a driver of development, growth and innovation: sustainable development goals, the digital divide, education
+    and productivity.'
+  status: approved
+- group: 2
+  fingerprint: bab820e61c88
+  name: Risks and threats of AI
+  definition: 'AI framed as a source of risk: disinformation and deepfakes, cyberattacks, autonomous weapons and conflict,
+    and misuse.'
+  status: approved
+- group: 3
+  fingerprint: 659ead349ef9
+  name: Global and multilateral governance of AI
+  definition: 'Calls for, commitments to and proposals of international AI governance: the UN role, multilateral cooperation,
+    new international bodies and rules.'
+  status: approved
+- group: 4
+  fingerprint: 3e440edb0c51
+  name: Ethical and responsible AI
+  definition: 'Normative conditions on AI: ethics, human dignity, responsible use, guardrails, and regulation for fair and
+    inclusive development.'
+  status: approved
+- group: 5
+  fingerprint: 486f15f643b7
+  name: 'AI and humanity: human control, replacement and the pace of change'
+  definition: 'The relationship between AI and human beings: machines replacing or imitating people, loss of human control,
+    AI that must serve humans, and change faster than societies can react.'
+  status: approved
+k6:
+- group: 1
+  fingerprint: e27166ff42b9
+  name: Risks and threats of AI
+  definition: 'AI framed as a source of risk: disinformation and deepfakes, cyberattacks, autonomous weapons and conflict,
+    and misuse.'
+  status: approved
+- group: 2
+  fingerprint: 07c86a7c67c8
+  name: Human-centred, ethical and inclusive AI
+  definition: 'Normative conditions on AI: ethics, human dignity and rights, responsible use, guardrails, and fair and inclusive
+    development.'
+  status: approved
+- group: 3
+  fingerprint: f7cacae99005
+  name: AI as an engine of growth and transformation
+  definition: 'AI as a transformative force for the economy and society: growth, productivity, innovation and opportunities
+    across sectors.'
+  status: approved
+- group: 4
+  fingerprint: feba2d16f360
+  name: Concrete AI initiatives and cooperation (regional centres, summits, partnerships)
+  definition: 'Announcements and proposals of specific AI initiatives: regional AI centres, summits, cooperation programmes,
+    partnerships for development, and new offices.'
+  status: approved
+- group: 5
+  fingerprint: 9672525b43b3
+  name: Calls for global AI governance (frameworks, dialogue, multilateralism)
+  definition: 'General calls for international AI governance: global frameworks, intergovernmental dialogue, multilateral
+    cooperation and common rules.'
+  status: approved
+- group: 6
+  fingerprint: b0678893dc85
+  name: 'AI and humanity: human control, replacement and the pace of change'
+  definition: 'The relationship between AI and human beings: machines replacing or imitating people, loss of human control,
+    AI that must serve humans, and change faster than societies can react.'
+  status: approved

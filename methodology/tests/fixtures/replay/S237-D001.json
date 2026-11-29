@@ -1,0 +1,744 @@
+{
+ "calls": [
+  {
+   "attempt": 1,
+   "finish_reason": "stop",
+   "messages_digest": "0fd5e56ec57af703defc6fd33023cea1bea1d77fe57bdc831ac41999e4c7a346",
+   "preflight": {
+    "counting_backend": "HF Qwen chat template; verify MLX correspondence in pilot",
+    "input_tokens_exact": 985,
+    "minimum_output_tokens": 0,
+    "output_budget": 550,
+    "safety_margin_tokens": 256,
+    "tokenizer": {
+     "mode": "transformers_local",
+     "path": "tokenizers/qwen3.5-9b",
+     "tokenizer_files": [
+      "chat_template.jinja",
+      "merges.txt",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+     ]
+    },
+    "verified_context_tokens": 32768
+   },
+   "raw": "{\n  \"disposition\": \"INCLUDE_ORIGINAL\",\n  \"label\": \"AI opportunities and risks regarding global division\",\n  \"segment_ids\": [\n    \"S237-012\"\n  ],\n  \"claim_sentence_ids\": [\n    \"S237-012#07\",\n    \"S237-012#08\",\n    \"S237-012#09\"\n  ],\n  \"ai_anchor_sentence_ids\": [\n    \"S237-012#07\"\n  ]\n}",
+   "relative_path": "adjudication_attempt_001.json",
+   "stage": "adjudication",
+   "status": "accepted",
+   "system_digest": "5210c257127cf33aa7b5d2c162a04ab36f0c130ea8a0dce15f8ee101272debe4",
+   "user_digest": "4116ac44e58020bb7f31c76ef686fce8371a5b20e5e16241622a6846b4f9e6ed"
+  },
+  {
+   "attempt": 1,
+   "finish_reason": "stop",
+   "messages_digest": "70a49162e6b91ef35b7bafa663ce6e8bf76f53ebf472d317e6430ef15d9c5aed",
+   "preflight": {
+    "counting_backend": "HF Qwen chat template; verify MLX correspondence in pilot",
+    "input_tokens_exact": 440,
+    "minimum_output_tokens": 0,
+    "output_budget": 300,
+    "safety_margin_tokens": 256,
+    "tokenizer": {
+     "mode": "transformers_local",
+     "path": "tokenizers/qwen3.5-9b",
+     "tokenizer_files": [
+      "chat_template.jinja",
+      "merges.txt",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+     ]
+    },
+    "verified_context_tokens": 32768
+   },
+   "raw": "{\"linked\": true, \"competing_sentence_ids\": []}",
+   "relative_path": "claim_links/S237-012#08/bridge_qa_attempt_001.json",
+   "stage": "bridge_qa",
+   "status": "accepted",
+   "system_digest": "9b4edde427b4cd9eb4f911d6370910793706813041f8c269553c8d157b59dff2",
+   "user_digest": "55ae2cea4a3462fba71412352b686f75950092cb7123997e9457e9a1078a865f"
+  },
+  {
+   "attempt": 1,
+   "finish_reason": "stop",
+   "messages_digest": "1c78fc9d72fe846d27da7197cb1cba53fecc31292686f04e988560bcc4777ae3",
+   "preflight": {
+    "counting_backend": "HF Qwen chat template; verify MLX correspondence in pilot",
+    "input_tokens_exact": 570,
+    "minimum_output_tokens": 0,
+    "output_budget": 350,
+    "safety_margin_tokens": 256,
+    "tokenizer": {
+     "mode": "transformers_local",
+     "path": "tokenizers/qwen3.5-9b",
+     "tokenizer_files": [
+      "chat_template.jinja",
+      "merges.txt",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+     ]
+    },
+    "verified_context_tokens": 32768
+   },
+   "raw": "{\n  \"relation\": \"NONE\",\n  \"referring_expression\": \"\",\n  \"antecedent_sentence_ids\": []\n}",
+   "relative_path": "claim_links/S237-012#08/referent_attempt_001.json",
+   "stage": "referent",
+   "status": "accepted",
+   "system_digest": "c93c7bf3b7d6a3c5615492d5c2da095364379d9178fc6fd1c373ad4d9ef53bd0",
+   "user_digest": "bb0e1e2313d7f80f6adbae5df73d9e48df6e0fbf924b5ea3ba09c84050d448e5"
+  },
+  {
+   "attempt": 1,
+   "finish_reason": "stop",
+   "messages_digest": "961bfb4c61bb38cecf6845a3c7b7482f9c5ddecb0fd526e428bbfcf05d89d6d3",
+   "preflight": {
+    "counting_backend": "HF Qwen chat template; verify MLX correspondence in pilot",
+    "input_tokens_exact": 472,
+    "minimum_output_tokens": 0,
+    "output_budget": 300,
+    "safety_margin_tokens": 256,
+    "tokenizer": {
+     "mode": "transformers_local",
+     "path": "tokenizers/qwen3.5-9b",
+     "tokenizer_files": [
+      "chat_template.jinja",
+      "merges.txt",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+     ]
+    },
+    "verified_context_tokens": 32768
+   },
+   "raw": "{\"linked\": true, \"competing_sentence_ids\": []}",
+   "relative_path": "claim_links/S237-012#09/bridge_qa_attempt_001.json",
+   "stage": "bridge_qa",
+   "status": "accepted",
+   "system_digest": "9b4edde427b4cd9eb4f911d6370910793706813041f8c269553c8d157b59dff2",
+   "user_digest": "d545875a9a0dcea71dabad28c892ecf339da1c7a92677a1409511ad92bf806bb"
+  },
+  {
+   "attempt": 1,
+   "finish_reason": "stop",
+   "messages_digest": "44aeb018202bd9d721f55181c158d2254e72e1eddddfbfc977ac0d9aad31e610",
+   "preflight": {
+    "counting_backend": "HF Qwen chat template; verify MLX correspondence in pilot",
+    "input_tokens_exact": 564,
+    "minimum_output_tokens": 0,
+    "output_budget": 350,
+    "safety_margin_tokens": 256,
+    "tokenizer": {
+     "mode": "transformers_local",
+     "path": "tokenizers/qwen3.5-9b",
+     "tokenizer_files": [
+      "chat_template.jinja",
+      "merges.txt",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+     ]
+    },
+    "verified_context_tokens": 32768
+   },
+   "raw": "{\n  \"relation\": \"NONE\",\n  \"referring_expression\": \"\",\n  \"antecedent_sentence_ids\": []\n}",
+   "relative_path": "claim_links/S237-012#09/referent_attempt_001.json",
+   "stage": "referent",
+   "status": "accepted",
+   "system_digest": "c93c7bf3b7d6a3c5615492d5c2da095364379d9178fc6fd1c373ad4d9ef53bd0",
+   "user_digest": "74da0f02008758c757bc19a3b388bf57f6def3a8b5cb2feb0d967cbd2b9779b6"
+  },
+  {
+   "attempt": 1,
+   "finish_reason": "stop",
+   "messages_digest": "29f900a5f065606f2e4c4529392fa8538284989eb95c1fdae3083e3a7092793e",
+   "preflight": {
+    "counting_backend": "HF Qwen chat template; verify MLX correspondence in pilot",
+    "input_tokens_exact": 6029,
+    "minimum_output_tokens": 0,
+    "output_budget": 500,
+    "safety_margin_tokens": 256,
+    "tokenizer": {
+     "mode": "transformers_local",
+     "path": "tokenizers/qwen3.5-9b",
+     "tokenizer_files": [
+      "chat_template.jinja",
+      "merges.txt",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+     ]
+    },
+    "verified_context_tokens": 32768
+   },
+   "raw": "{\n  \"decision\": \"SUPPORTED\",\n  \"label\": \"AI opportunities and risks regarding global division\",\n  \"segment_ids\": [\n    \"S237-012\"\n  ],\n  \"claim_sentence_ids\": [\n    \"S237-012#07\",\n    \"S237-012#08\",\n    \"S237-012#09\"\n  ]\n}",
+   "relative_path": "fidelity_attempt_001.json",
+   "stage": "fidelity",
+   "status": "accepted",
+   "system_digest": "ca1ef22cb2af94b3dbc81e1d151f8ba467a0b52daa35e2f74fad83cafa9ce7eb",
+   "user_digest": "ece830b7ffca3f41330732042feb2f9b116a6e7b356e9fc308a106885e18ef88"
+  },
+  {
+   "attempt": 1,
+   "finish_reason": "stop",
+   "messages_digest": "d522525d3763d1e15b6cefa8035b381861b8faab29d6a7c9fc0ec007fc210400",
+   "preflight": {
+    "counting_backend": "HF Qwen chat template; verify MLX correspondence in pilot",
+    "input_tokens_exact": 565,
+    "minimum_output_tokens": 0,
+    "output_budget": 180,
+    "safety_margin_tokens": 256,
+    "tokenizer": {
+     "mode": "transformers_local",
+     "path": "tokenizers/qwen3.5-9b",
+     "tokenizer_files": [
+      "chat_template.jinja",
+      "merges.txt",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+     ]
+    },
+    "verified_context_tokens": 32768
+   },
+   "raw": "{\n  \"covered\": true,\n  \"reason\": \"\"\n}",
+   "relative_path": "label_coverage/S237-012#07/label_coverage_attempt_001.json",
+   "stage": "label_coverage",
+   "status": "accepted",
+   "system_digest": "60bec7dcba1d100dab216a51e29fc25ed55f67da5fcbe9422ddb9e95cd7bdef2",
+   "user_digest": "e8a596f5eea03d00244de56a748192e64896d80683bbe9eb4a0381c82ec20d9a"
+  },
+  {
+   "attempt": 1,
+   "finish_reason": "stop",
+   "messages_digest": "4519de844cb502e94a175f9c828a8b844b5d625c32b8903364321ace46fcb55f",
+   "preflight": {
+    "counting_backend": "HF Qwen chat template; verify MLX correspondence in pilot",
+    "input_tokens_exact": 565,
+    "minimum_output_tokens": 0,
+    "output_budget": 180,
+    "safety_margin_tokens": 256,
+    "tokenizer": {
+     "mode": "transformers_local",
+     "path": "tokenizers/qwen3.5-9b",
+     "tokenizer_files": [
+      "chat_template.jinja",
+      "merges.txt",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+     ]
+    },
+    "verified_context_tokens": 32768
+   },
+   "raw": "{\n  \"covered\": true,\n  \"reason\": \"\"\n}",
+   "relative_path": "label_coverage/S237-012#08/label_coverage_attempt_001.json",
+   "stage": "label_coverage",
+   "status": "accepted",
+   "system_digest": "60bec7dcba1d100dab216a51e29fc25ed55f67da5fcbe9422ddb9e95cd7bdef2",
+   "user_digest": "eb8e0747ea4f1ec320bc8dc1bd1f2a48be451e609c12afdd38c6a9bec39c6685"
+  },
+  {
+   "attempt": 1,
+   "finish_reason": "stop",
+   "messages_digest": "67f653f4df7b5bbb1d8586b028530a608a67fa292b3d4c6a9f916d6a31e1d945",
+   "preflight": {
+    "counting_backend": "HF Qwen chat template; verify MLX correspondence in pilot",
+    "input_tokens_exact": 565,
+    "minimum_output_tokens": 0,
+    "output_budget": 180,
+    "safety_margin_tokens": 256,
+    "tokenizer": {
+     "mode": "transformers_local",
+     "path": "tokenizers/qwen3.5-9b",
+     "tokenizer_files": [
+      "chat_template.jinja",
+      "merges.txt",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+     ]
+    },
+    "verified_context_tokens": 32768
+   },
+   "raw": "{\n  \"covered\": true,\n  \"reason\": \"\"\n}",
+   "relative_path": "label_coverage/S237-012#09/label_coverage_attempt_001.json",
+   "stage": "label_coverage",
+   "status": "accepted",
+   "system_digest": "60bec7dcba1d100dab216a51e29fc25ed55f67da5fcbe9422ddb9e95cd7bdef2",
+   "user_digest": "63dde2f6be3b2463d7672d157d0d1f65bd6ea4a907ef3f3ddfc4155222e591cd"
+  },
+  {
+   "attempt": 1,
+   "finish_reason": "stop",
+   "messages_digest": "5bd05afec5dbd043f1a2295d718524732ddac6c9a3d6b31fa7ac5adf9b326c4a",
+   "preflight": {
+    "counting_backend": "HF Qwen chat template; verify MLX correspondence in pilot",
+    "input_tokens_exact": 584,
+    "minimum_output_tokens": 0,
+    "output_budget": 180,
+    "safety_margin_tokens": 256,
+    "tokenizer": {
+     "mode": "transformers_local",
+     "path": "tokenizers/qwen3.5-9b",
+     "tokenizer_files": [
+      "chat_template.jinja",
+      "merges.txt",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+     ]
+    },
+    "verified_context_tokens": 32768
+   },
+   "raw": "{\n\"accept\": true,\n\"reason\": \"\"\n}",
+   "relative_path": "label_guard_attempt_001.json",
+   "stage": "label_guard",
+   "status": "accepted",
+   "system_digest": "5cb734e77e27e961ca38707b94d6f3a6d70fe88dfc37c948094494c6e077df5b",
+   "user_digest": "eef5f640ed1d6262596acdd322415980826f37a1c32bcd299bb525ba40d216b2"
+  },
+  {
+   "attempt": 1,
+   "finish_reason": "stop",
+   "messages_digest": "07fb41ad550e9cd2a9ad4c1b6cf0292007f1b8a17f92780077c27628705f3e9d",
+   "preflight": {
+    "counting_backend": "HF Qwen chat template; verify MLX correspondence in pilot",
+    "input_tokens_exact": 671,
+    "minimum_output_tokens": 0,
+    "output_budget": 250,
+    "safety_margin_tokens": 256,
+    "tokenizer": {
+     "mode": "transformers_local",
+     "path": "tokenizers/qwen3.5-9b",
+     "tokenizer_files": [
+      "chat_template.jinja",
+      "merges.txt",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+     ]
+    },
+    "verified_context_tokens": 32768
+   },
+   "raw": "{\n  \"decision\": \"REVISE\",\n  \"label\": \"AI offers opportunities but may cement global division\"\n}",
+   "relative_path": "label_qa_attempt_001.json",
+   "stage": "label_qa",
+   "status": "accepted",
+   "system_digest": "81a7c4f0b9d1a7afdf8fe0aac2c9b9ac13c186d78c363e023f3f8fa317024b11",
+   "user_digest": "49847260ec90e4cf47299292c5654ef806ece50e93929d3ec37500fb3af4bdc1"
+  },
+  {
+   "attempt": 1,
+   "finish_reason": "stop",
+   "messages_digest": "79ec6e84e781dc38ccc7ef79814270ad9c400c76861cf1a5d8599715653121d1",
+   "preflight": {
+    "counting_backend": "HF Qwen chat template; verify MLX correspondence in pilot",
+    "input_tokens_exact": 5276,
+    "minimum_output_tokens": 0,
+    "output_budget": 450,
+    "safety_margin_tokens": 256,
+    "tokenizer": {
+     "mode": "transformers_local",
+     "path": "tokenizers/qwen3.5-9b",
+     "tokenizer_files": [
+      "chat_template.jinja",
+      "merges.txt",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+     ]
+    },
+    "verified_context_tokens": 32768
+   },
+   "raw": "{\n  \"claim_sentence_ids\": [\n    \"S237-012#07\",\n    \"S237-012#08\",\n    \"S237-012#09\"\n  ],\n  \"ai_anchor_sentence_ids\": [\n    \"S237-012#07\",\n    \"S237-012#08\",\n    \"S237-012#09\"\n  ]\n}",
+   "relative_path": "link_locator_attempt_001.json",
+   "stage": "link_locator",
+   "status": "accepted",
+   "system_digest": "e5da8f7d05080c886c164ccd7323159500f3e77c9ae0db1ab6a5eb9bea31c304",
+   "user_digest": "48f8ad7f8a14c863a7cc15806d4ef54d58db94f457e5dc42f0d3a2ca2d2b5c1e"
+  }
+ ],
+ "candidate": {
+  "label": "AI opportunities and risks regarding global division",
+  "occurrence_id": "S237-D001",
+  "origin": "discovery",
+  "segment_ids": [
+   "S237-012"
+  ],
+  "speech_id": "S237"
+ },
+ "fixture_version": 1,
+ "recorded_result": {
+  "adjudication": {
+   "ai_anchor_sentence_ids": [
+    "S237-012#07"
+   ],
+   "claim_sentence_ids": [
+    "S237-012#07",
+    "S237-012#08",
+    "S237-012#09"
+   ],
+   "disposition": "INCLUDE_ORIGINAL",
+   "label": "AI opportunities and risks regarding global division",
+   "segment_ids": [
+    "S237-012"
+   ]
+  },
+  "bridges": {
+   "S237-012#08": {
+    "competing_sentence_ids": [],
+    "linked": true
+   },
+   "S237-012#09": {
+    "competing_sentence_ids": [],
+    "linked": true
+   }
+  },
+  "candidate": {
+   "label": "AI opportunities and risks regarding global division",
+   "occurrence_id": "S237-D001",
+   "origin": "discovery",
+   "segment_ids": [
+    "S237-012"
+   ],
+   "speech_id": "S237"
+  },
+  "claim_scope": null,
+  "fidelity": {
+   "claim_sentence_ids": [
+    "S237-012#07",
+    "S237-012#08",
+    "S237-012#09"
+   ],
+   "decision": "SUPPORTED",
+   "label": "AI opportunities and risks regarding global division",
+   "segment_ids": [
+    "S237-012"
+   ]
+  },
+  "fidelity_raw": {
+   "claim_sentence_ids": [
+    "S237-012#07",
+    "S237-012#08",
+    "S237-012#09"
+   ],
+   "decision": "SUPPORTED",
+   "label": "AI opportunities and risks regarding global division",
+   "segment_ids": [
+    "S237-012"
+   ]
+  },
+  "final": {
+   "ai_anchor_sentence_ids": [
+    "S237-012#07"
+   ],
+   "claim_sentence_ids": [
+    "S237-012#07",
+    "S237-012#08",
+    "S237-012#09"
+   ],
+   "disposition": "INCLUDE",
+   "label": "AI offers opportunities but may cement global division",
+   "label_status": "REVISED_VERIFIED",
+   "segment_ids": [
+    "S237-012"
+   ]
+  },
+  "label_coverage": {
+   "S237-012#07": {
+    "covered": true,
+    "reason": ""
+   },
+   "S237-012#08": {
+    "covered": true,
+    "reason": ""
+   },
+   "S237-012#09": {
+    "covered": true,
+    "reason": ""
+   }
+  },
+  "label_guard": {
+   "accept": true,
+   "reason": ""
+  },
+  "label_qa": {
+   "decision": "REVISE",
+   "label": "AI offers opportunities but may cement global division"
+  },
+  "links": {
+   "S237-012#07": true,
+   "S237-012#08": true,
+   "S237-012#09": true
+  },
+  "locator": {
+   "ai_anchor_sentence_ids": [
+    "S237-012#07"
+   ],
+   "claim_sentence_ids": [
+    "S237-012#07",
+    "S237-012#08",
+    "S237-012#09"
+   ]
+  },
+  "referents": {
+   "S237-012#08": {
+    "antecedent_sentence_ids": [],
+    "referring_expression": "",
+    "relation": "NONE"
+   },
+   "S237-012#09": {
+    "antecedent_sentence_ids": [],
+    "referring_expression": "",
+    "relation": "NONE"
+   }
+  }
+ },
+ "segments": [
+  {
+   "end_offset": 927,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S237-001",
+   "segment_index": 1,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S237",
+   "start_offset": 0,
+   "text": "Fifty years ago. almost to the day. two German States joined the United Nations: the then German Democratic Republic, as the 133rd Member, and the Federal Republic of Germany, as the 134th Member. That step is of great importance to us Germans to this very day. for membership of the United Nations enabled my country — the instigator of terrible and horrific crimes — to return to the family of peace-loving nations. We are profoundly grateful for that chance. That return was not free of requirements. The accession of the two German States was preceded by a visionary policy of detente. The aim. as my predecessor — Federal Chancellor and Nobel Peace Prize laureate Willy Brandt — said here in New York 50 years ago. was to “fill in the rifts left behind by the cold war” (A/PV.2128./mra. 9). Three things were essential for that. The first was the clear commitment of both German States to resolve conflicts without force. "
+  },
+  {
+   "end_offset": 1755,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S237-002",
+   "segment_index": 2,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S237",
+   "start_offset": 927,
+   "text": "That was laid down in the Basic Treaty between Bonn and East Berlin, as well as in the treaties that the Federal Republic of Germany concluded with its eastern neighbours. The second prerequisite was the renunciation of any form of revisionism by recognizing Germany’s new borders, drawn after the Second World War. as inviolable. At the time, many people in West Germany were opposed to that. In retrospect, however, it proved to be the right decision. Finally, the third prerequisite was a foreign policy that did not ignore the realities of the Cold War and that, at the same time, always remained focused on overcoming the status quo — that is to say. the confrontation between the blocs and thus also the unnatural division of Germany. When I look back here today at the beginnings of our membership of the United Nations. "
+  },
+  {
+   "end_offset": 2585,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S237-003",
+   "segment_index": 3,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S237",
+   "start_offset": 1755,
+   "text": "I do so not only out of historical interest, but because the prohibition of the use of force remains the unfulfilled core pledge of our United Nations. That is because the inviolability of borders and the sovereign equality of States also have to be defended in our multipolar world by us all. and because we today — especially today — need the courage, creative energy and will to fill in the rifts, which are deeper than ever. Germany is strongly committed to those three ideals: the renunciation of the use of force as a political instrument, the rejection of any kind of revisionism and the determination to engage in cooperation beyond any dividing factors. It is to those ideals that we Germans owe the great fortune of living in a unified country today, in peace with our neighbours, friends and partners around the world. "
+  },
+  {
+   "end_offset": 3485,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S237-004",
+   "segment_index": 4,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S237",
+   "start_offset": 2585,
+   "text": "At the same time, what Willy Brandt stated here 50 years is all the more true today: “In a world in which we are all increasingly dependent on each other, a policy for peace must not stop on our own doorstep” (ibid., para. 33). German policy cannot and never will be limited to pursuing our interests with no consideration for others, because we know that our freedom, our democracy and our prosperity are deeply rooted in the well-being of Europe and the world. That is why the order of the day is not less cooperation, sometimes packaged today as decoupling or as cooperation only among the like-minded. Instead, we need more cooperation. Existing alliances must be strengthened and partners sought, for that is the only way to reduce the risks of excessively one-sided dependencies. That is all the more true in a world which, in contrast to 50 years ago. no longer has only two centres of power. "
+  },
+  {
+   "end_offset": 4374,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S237-005",
+   "segment_index": 5,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S237",
+   "start_offset": 3485,
+   "text": "Rather, it has many. Multipolarity is not a new order. Anyone who assumes that smaller countries are the backyards of larger ones is mistaken. Multipolarity is not a normative category but a description of today’s reality. Anyone seeking order in a multipolar world has to start here at the United Nations. That is why Germany supports the United Nations system and. as the second-largest contributor after the United States, pays its regular budget assessments with full conviction. Only the United Nations — on the basis of the values enshrined in its Charter — can fully realize the aspirations of universal representation and sovereign equality for all. That cannot be said of the Group of Seven, the Group of 20 (G-20) — as important as they are for achieving international consensus — the BRICS group of Brazil. Russian Federation. India. China and South Africa, or of other groups. "
+  },
+  {
+   "end_offset": 5237,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S237-006",
+   "segment_index": 6,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S237",
+   "start_offset": 4374,
+   "text": "I know that some will counter by asking: Is the United Nations not all too often unable to take action, paralysed by the antagonisms of its heterogeneous membership? My response to them is that the obstruction of a few. no matter how influential they, should not lead us to forget that we. the overwhelming majority of States, agree on many things. All of us — almost all of us — want force as a political instrument to remain banned. All of us have an interest in ensuring that the sovereignty, territorial integrity and political independence of our countries are respected. And all of us should know what that requires — namely, that we also grant those rights to others. Those golden rules are universal, even if many of us were not yet sitting around the table when the Charter of the United Nations was adopted in 1945. Yet only 10 years later, in Bandung. "
+  },
+  {
+   "end_offset": 6224,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S237-007",
+   "segment_index": 7,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S237",
+   "start_offset": 5237,
+   "text": "Indonesia, it was the African and Asian States liberated from colonialism that raised their voices to call for self-determination, territorial integrity, the sovereign equality of all States and a world without colonialism and imperialism. That seems more relevant today than ever before. It is by those principles that we. whether large or small, will all be judged. Those principles must also form the basis when it comes to reshaping our multipolar world. Only then can the global challenges of our time be mastered. The greatest challenge of all is anthropogenic climate change. Of course, the traditional industrialized countries have a very special responsibility in the fight against the climate crisis. However, many other countries are among the biggest emitters today. Instead of waiting for others, we all have to do more together to achieve the Paris climate goals. Each and every one of us must have the opportunity to gain the same level of prosperity as people in Europe. "
+  },
+  {
+   "end_offset": 7177,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S237-008",
+   "segment_index": 8,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S237",
+   "start_offset": 6224,
+   "text": "North America or countries such as Japan or Australia. However, our planet will not survive if that economic development is attained with the technologies and production processes of the nineteenth or twentieth centuries — with combustion engines and coal-fired power plants. That leads us to one conclusion — we have to decouple economic development from carbon dioxide emissions. That is already happening in many countries, for we have the solutions and technologies. As a key nation in the field of technology, we are offering to cooperate here for the common good. If producers of renewable energies and their industrial users come together across continents, we will create new prosperity together in many places around the world. I am pleased to announce today that Germany is honouring its pledges on international climate financing. From €2 billion in 2014 and more than €4 billion in 2020. we tripled our contribution last year to €6 billion. "
+  },
+  {
+   "end_offset": 8013,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S237-009",
+   "segment_index": 9,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S237",
+   "start_offset": 7177,
+   "text": "We have therefore kept our word, as will the industrialized countries as a whole, which will hit their target of €100 billion for international climate financing for the first time this year. That is an important and overdue signal before we take stock in Dubai this December and negotiate new climate action plans for the period after 2030. I believe that it is important that we be as concrete and as binding as possible. That is why I advocate that we set clear targets in Dubai for the expansion of renewable energies and for greater energy efficiency. We will be equally ambitious when it comes to achieving the Sustainable Development Goals (SDGs). Climate action or development — that trade-off will not work. Our Summit yesterday brought home to me how urgent it is that we make up for lost time when it comes to the SDGs. too. "
+  },
+  {
+   "end_offset": 8965,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S237-010",
+   "segment_index": 10,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S237",
+   "start_offset": 8013,
+   "text": "We therefore want to use next year’s Summit of the Future, which we are currently preparing with our friends from Namibia, to pick up the pace and push ahead with the implementation of the 2030 Agenda for Sustainable Development It is important to me in that context that we ensure more private investment in Africa. Asia. Latin America and the Caribbean. Let me offer just one example. The entire world is currently talking about the diversification of supply chains and raw materials security. Would it not be a start if at least the first production step were to take place on-site, where the raw material deposits are to be found? Certainly. Germany and German businesses are open to entering into partnerships of that very nature. Of course, in the coming years we will all face the challenge of leading our economies. our energy supplies and our infrastructure to a resource-efficient, climate-neutral future. That will require major investment. "
+  },
+  {
+   "end_offset": 9852,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S237-011",
+   "segment_index": 11,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S237",
+   "start_offset": 8965,
+   "text": "To create the right conditions to bring about that investment, we have to address the debt crisis in many countries and modernize the international financial architecture. I said at the start that Germany is not clinging to the status quo. including on this issue either. We want something to change. I have been calling — most recently at the G-20 Summit in Delhi — for the multilateral development banks to reform so that they can contribute more to financing the protection of global public goods such as the climate and biodiversity or the prevention of pandemics. That is what the G-20 decided in Delhi. Germany is also providing financial support for this reform. We will be the first country to invest hybrid capital, to the tune of €305 million, in the World Bank. It is estimated that this capital will enable the World Bank to provide more than €2 billion in additional loans. "
+  },
+  {
+   "end_offset": 10818,
+   "keyword_match": "YES",
+   "matched_expression_ids": [
+    "K001"
+   ],
+   "normalization_version": "identity_v1",
+   "segment_id": "S237-012",
+   "segment_index": 12,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S237",
+   "start_offset": 9852,
+   "text": "Secretary-General Antonio Guterres has pointed to the rapidly increasing demand and humanitarian needs arising from the many crises worldwide. Germany is the second-largest donor of humanitarian assistance around the globe and will continue to stand by the people who need it most. The United Nations itself must not cling to the status quo. and by that I mean two things. First, the United Nations must tackle the challenges of the future, just as Secretary-General Guterres has proposed. One of the major issues, in my view, is how we can ensure that innovation and technological advances are used by humankind as a whole. Artificial intelligence, for example, offers tremendous opportunities. At the same time, it can cement the division of the world if only a few benefit from it. if algorithms only take part of reality into account, or if access is limited to richer countries. That is why Germany is actively fostering exchange on the Global Digital Compact. "
+  },
+  {
+   "end_offset": 11699,
+   "keyword_match": "YES",
+   "matched_expression_ids": [
+    "K001"
+   ],
+   "normalization_version": "identity_v1",
+   "segment_id": "S237-013",
+   "segment_index": 13,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S237",
+   "start_offset": 10818,
+   "text": "We should also talk about common rules for the possible use of generative artificial intelligence as a weapon. Another question that will define our future is how the United Nations itself represents the reality of a multipolar world. To date, it has not done so sufficiently. That is most evident in the composition of the Security Council. I am therefore delighted that a growing number of partners — including three permanent members — have stated that they want to see progress on reform. However, one thing is clear. Africa deserves greater representation, as do Asia and Latin America. Under that premise, we can negotiate a text with various options. No country should obstruct those open-ended negotiations with excessively high demands. Germany will not do so either. Ultimately, it is up to the General Assembly to decide on a reform of the Security Council. Until then. "
+  },
+  {
+   "end_offset": 12616,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S237-014",
+   "segment_index": 14,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S237",
+   "start_offset": 11699,
+   "text": "Germany would like to shoulder responsibility as a non-permanent member of the Security Council, and I ask members to support our candidacy for 2027-2028. When I speak of peace these days before the Assembly, my thoughts are with those for whom peace is a distant dream. My thoughts are with the Sudanese, who have become victims of a brutal power struggle between two warlords, and with the men and women in Eastern Congo and. as we speak, the people of Nagorno-Karabakh, where resumed military activities will lead only to a dead end and must come to a halt. Of course, my thoughts are with the Ukrainians, who are fighting for their lives and their freedom, for independence and their country’s territorial integrity in order to safeguard those very principles to which we have all committed ourselves in the United Nations Charter. But Russia’s war of aggression has caused immense suffering not only in Ukraine. "
+  },
+  {
+   "end_offset": 13513,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S237-015",
+   "segment_index": 15,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S237",
+   "start_offset": 12616,
+   "text": "People around the world are suffering as a result of inflation, growing debts, the scarcity of fertilizer, hunger and increasing poverty. Precisely because the war is having unbearable consequences around the world, it is right and proper that the world be involved in the quest for peace. At the same time, we should beware of phoney solutions that represent peace in name only, for peace without freedom is called oppression. Peace without justice is called dictatorship. Moscow, too. must finally understand that, for let us not forget that Russia is responsible for this war. and it is Russia’s President who can end it at any time with one single order. But if he is to do so. he has to understand that we. the States of the United Nations, are serious about our principles and that in the multipolar world of the twenty- first century, we do not see a place for revisionism and imperialism. "
+  },
+  {
+   "end_offset": 14414,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S237-016",
+   "segment_index": 16,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S237",
+   "start_offset": 13513,
+   "text": "No one here in New York has expressed that as aptly as our colleague, the Ambassador of Kenya. After Russia’s invasion of Ukraine, he said this in the Security Council: “Rather than form nations that looked ever backwards into history with a dangerous nostalgia, we chose to look forward to a greatness that none of our many nations and peoples had ever known.” (S/PV.8970, />. 8) Germany’s history holds many lessons about the dangers of such nostalgia. That is why we chose a different path when we joined the United Nations 50 years ago — the path of peace and reconciliation, the path of recognizing existing borders, the path of cooperation with all in the pursuit of a better and more equitable world. It started with a solemn promise that we made 50 years ago. a promise every one of us made upon joining the United Nations — to unite our strength to maintain international peace and security. "
+  },
+  {
+   "end_offset": 14464,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S237-017",
+   "segment_index": 17,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S237",
+   "start_offset": 14414,
+   "text": "Let us all do our best to live up to that promise."
+  }
+ ],
+ "source": {
+  "code_sha256": "d4829be156bc3a13a14fd02f8357ed7a71807fcdc720df69883a36e11aa7f11f",
+  "decision_file": "runs/ffs-v3.1-33dad485f082af/03/validation_v4_7f29b3b437b7/subsets/ada9b7b72f64/decisions/S237.json",
+  "decision_file_sha256": "24e74622f239822b7cf868eb7b801396fed8c4cb191ba6a0d6c5f01b9fe4060c",
+  "model": {
+   "base_url": "http://127.0.0.1:1234/v1",
+   "context_verified": true,
+   "max_context_tokens": 32768,
+   "model_id": "qwen35-local",
+   "model_revision": "qwen/qwen3.5-9b@4bit",
+   "safety_margin_tokens": 256,
+   "seed": 42,
+   "temperature": 0.0,
+   "timeout_seconds": 300,
+   "tokenizer_mode": "transformers_local",
+   "tokenizer_path": "tokenizers/qwen3.5-9b",
+   "top_p": 1.0
+  },
+  "prompt_hashes": {
+   "adjudication": "33c49aa81bd9d38b755a1d32922e11ec28be004cd25e9f6ca5de02c7dc5119a6",
+   "bridge_qa": "6c8dfa4dc2cda3cafba4c1b6e31106d2fcae9ddfc9df0a0effdfbcb39e2d226b",
+   "claim_scope": "16b8f11450ae1af8e3a84fc8e087ae19da9f7103d33e011cc076fca549a3781a",
+   "fidelity": "99d398846d3b73423880b114746546b8a3b07c946bfa702c6296d21d2e3bc942",
+   "label_coverage": "defa8ee62e6bf6ca40f94eb3ac9fb9ab02ddd0f8aedd1b5ce555c15ec5906f13",
+   "label_guard": "317ee39f51e56fdffa848c722e74882eaf4bc8e25e24038fe3dcd1add92ffcaa",
+   "label_qa": "44da21a4f933d76da3ec286adef44194ea1bd2b4f45436d707080da1427bab69",
+   "label_repair": "4faf7d2d9230373231915c10e0d90c91a5f478c227b653930e3b7aa4a18e8975",
+   "link_locator": "981949154d8298e6ec9ec9a725a1ecac658b0ce9705f547799b88ac56d1e12a7",
+   "referent": "fb94b6eab764f510df05bb70b6511a30e43b78e1ca7224d1e5460bdd2b5f9c88"
+  },
+  "run": "ffs-v3.1-33dad485f082af",
+  "subset": "ada9b7b72f64",
+  "validation_id": "7f29b3b437b7ded00c071e152ee989d335ca1de98ea00947f74985b58fd680d2"
+ }
+}

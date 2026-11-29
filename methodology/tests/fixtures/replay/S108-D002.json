@@ -1,0 +1,420 @@
+{
+ "calls": [
+  {
+   "attempt": 1,
+   "finish_reason": "stop",
+   "messages_digest": "3295ba621c305d8c1a87e065abee3803efc227c8f83aca2955d4e59cb34ae935",
+   "preflight": {
+    "counting_backend": "HF Qwen chat template; verify MLX correspondence in pilot",
+    "input_tokens_exact": 806,
+    "minimum_output_tokens": 0,
+    "output_budget": 550,
+    "safety_margin_tokens": 256,
+    "tokenizer": {
+     "mode": "transformers_local",
+     "path": "tokenizers/qwen3.5-9b",
+     "tokenizer_files": [
+      "chat_template.jinja",
+      "merges.txt",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+     ]
+    },
+    "verified_context_tokens": 32768
+   },
+   "raw": "{\n  \"disposition\": \"EXCLUDE\",\n  \"label\": null,\n  \"segment_ids\": [],\n  \"claim_sentence_ids\": [],\n  \"ai_anchor_sentence_ids\": []\n}",
+   "relative_path": "adjudication_attempt_001.json",
+   "stage": "adjudication",
+   "status": "accepted",
+   "system_digest": "5210c257127cf33aa7b5d2c162a04ab36f0c130ea8a0dce15f8ee101272debe4",
+   "user_digest": "e361c04b9387cafcca0a439e5a522f344591807dfaa4d436ebfc1d82778d2084"
+  },
+  {
+   "attempt": 1,
+   "finish_reason": "stop",
+   "messages_digest": "67317091c157c3b7c7d9d7ecb478e17145b1df25c6c5dc09c2c71b190cf3196d",
+   "preflight": {
+    "counting_backend": "HF Qwen chat template; verify MLX correspondence in pilot",
+    "input_tokens_exact": 457,
+    "minimum_output_tokens": 0,
+    "output_budget": 300,
+    "safety_margin_tokens": 256,
+    "tokenizer": {
+     "mode": "transformers_local",
+     "path": "tokenizers/qwen3.5-9b",
+     "tokenizer_files": [
+      "chat_template.jinja",
+      "merges.txt",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+     ]
+    },
+    "verified_context_tokens": 32768
+   },
+   "raw": "{\"linked\": false, \"competing_sentence_ids\": []}",
+   "relative_path": "claim_links/S108-010#07/bridge_qa_attempt_001.json",
+   "stage": "bridge_qa",
+   "status": "accepted",
+   "system_digest": "9b4edde427b4cd9eb4f911d6370910793706813041f8c269553c8d157b59dff2",
+   "user_digest": "88207d002e35c8b0831e1aef7b7acb1e20915ca2c8aeb27a94589c4ff5d9c882"
+  },
+  {
+   "attempt": 1,
+   "finish_reason": "stop",
+   "messages_digest": "27cda5a94e52761b981b08987577f86db40d70bc89198fe17963339dd48f97e2",
+   "preflight": {
+    "counting_backend": "HF Qwen chat template; verify MLX correspondence in pilot",
+    "input_tokens_exact": 584,
+    "minimum_output_tokens": 0,
+    "output_budget": 350,
+    "safety_margin_tokens": 256,
+    "tokenizer": {
+     "mode": "transformers_local",
+     "path": "tokenizers/qwen3.5-9b",
+     "tokenizer_files": [
+      "chat_template.jinja",
+      "merges.txt",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+     ]
+    },
+    "verified_context_tokens": 32768
+   },
+   "raw": "{\n  \"relation\": \"NONE\",\n  \"referring_expression\": \"\",\n  \"antecedent_sentence_ids\": []\n}",
+   "relative_path": "claim_links/S108-010#07/referent_attempt_001.json",
+   "stage": "referent",
+   "status": "accepted",
+   "system_digest": "c93c7bf3b7d6a3c5615492d5c2da095364379d9178fc6fd1c373ad4d9ef53bd0",
+   "user_digest": "66f266c1a3a35c8e568cd7ef14dd6d8f892838e91c81be1235bb5016d18c07a2"
+  },
+  {
+   "attempt": 1,
+   "finish_reason": "stop",
+   "messages_digest": "597c1c9f2d75d481251324640b6cb7d67346db16d6ddb1bcbe096f5251c69cd9",
+   "preflight": {
+    "counting_backend": "HF Qwen chat template; verify MLX correspondence in pilot",
+    "input_tokens_exact": 3907,
+    "minimum_output_tokens": 0,
+    "output_budget": 500,
+    "safety_margin_tokens": 256,
+    "tokenizer": {
+     "mode": "transformers_local",
+     "path": "tokenizers/qwen3.5-9b",
+     "tokenizer_files": [
+      "chat_template.jinja",
+      "merges.txt",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+     ]
+    },
+    "verified_context_tokens": 32768
+   },
+   "raw": "{\n\"decision\": \"SUPPORTED\",\n\"label\": \"Need common rules for AI to protect democracies\",\n\"segment_ids\": [\n\"S108-010\"\n],\n\"claim_sentence_ids\": [\n\"S108-010#07\"\n]\n}",
+   "relative_path": "fidelity_attempt_001.json",
+   "stage": "fidelity",
+   "status": "accepted",
+   "system_digest": "ca1ef22cb2af94b3dbc81e1d151f8ba467a0b52daa35e2f74fad83cafa9ce7eb",
+   "user_digest": "449e65596c98202f19bd2ca2add1d110d8a6f3831a7c2167cbdec8781432e295"
+  },
+  {
+   "attempt": 1,
+   "finish_reason": "stop",
+   "messages_digest": "081ff76868f873e1c283fd79c53273aacb67f155dd6baaa8f0eff69d4652d846",
+   "preflight": {
+    "counting_backend": "HF Qwen chat template; verify MLX correspondence in pilot",
+    "input_tokens_exact": 3229,
+    "minimum_output_tokens": 0,
+    "output_budget": 450,
+    "safety_margin_tokens": 256,
+    "tokenizer": {
+     "mode": "transformers_local",
+     "path": "tokenizers/qwen3.5-9b",
+     "tokenizer_files": [
+      "chat_template.jinja",
+      "merges.txt",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+     ]
+    },
+    "verified_context_tokens": 32768
+   },
+   "raw": "{\n  \"claim_sentence_ids\": [\n    \"S108-010#07\"\n  ],\n  \"ai_anchor_sentence_ids\": [\n    \"S108-010#06\"\n  ]\n}",
+   "relative_path": "link_locator_attempt_001.json",
+   "stage": "link_locator",
+   "status": "accepted",
+   "system_digest": "e5da8f7d05080c886c164ccd7323159500f3e77c9ae0db1ab6a5eb9bea31c304",
+   "user_digest": "42de019ff5641bd62bd3e337fcf0745f02c85240cc717cb9b60a5df095b1417e"
+  }
+ ],
+ "candidate": {
+  "label": "Need common rules for AI to protect democracies",
+  "occurrence_id": "S108-D002",
+  "origin": "discovery",
+  "segment_ids": [
+   "S108-010"
+  ],
+  "speech_id": "S108"
+ },
+ "fixture_version": 1,
+ "recorded_result": {
+  "adjudication": {
+   "ai_anchor_sentence_ids": [],
+   "claim_sentence_ids": [],
+   "disposition": "EXCLUDE",
+   "label": null,
+   "segment_ids": []
+  },
+  "bridges": {
+   "S108-010#07": {
+    "competing_sentence_ids": [],
+    "linked": false
+   }
+  },
+  "candidate": {
+   "label": "Need common rules for AI to protect democracies",
+   "occurrence_id": "S108-D002",
+   "origin": "discovery",
+   "segment_ids": [
+    "S108-010"
+   ],
+   "speech_id": "S108"
+  },
+  "claim_scope": null,
+  "fidelity": {
+   "claim_sentence_ids": [
+    "S108-010#07"
+   ],
+   "decision": "SUPPORTED",
+   "label": "Need common rules for AI to protect democracies",
+   "segment_ids": [
+    "S108-010"
+   ]
+  },
+  "fidelity_raw": {
+   "claim_sentence_ids": [
+    "S108-010#07"
+   ],
+   "decision": "SUPPORTED",
+   "label": "Need common rules for AI to protect democracies",
+   "segment_ids": [
+    "S108-010"
+   ]
+  },
+  "final": {
+   "ai_anchor_sentence_ids": [],
+   "claim_sentence_ids": [],
+   "disposition": "EXCLUDE",
+   "label": null,
+   "label_status": "NOT_INCLUDED",
+   "segment_ids": []
+  },
+  "label_coverage": {},
+  "label_guard": null,
+  "label_qa": null,
+  "links": {
+   "S108-010#07": false
+  },
+  "locator": {
+   "ai_anchor_sentence_ids": [
+    "S108-010#06"
+   ],
+   "claim_sentence_ids": [
+    "S108-010#07"
+   ]
+  },
+  "referents": {
+   "S108-010#07": {
+    "antecedent_sentence_ids": [],
+    "referring_expression": "",
+    "relation": "NONE"
+   }
+  }
+ },
+ "segments": [
+  {
+   "end_offset": 841,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S108-001",
+   "segment_index": 1,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S108",
+   "start_offset": 0,
+   "text": "Let me say how pleased I am to be here now after more than two years since the outbreak of the coronavirus disease (COVID-19) pandemic. This unprecedented health crisis exposed our shortcomings in multilateral coordination and cooperation. It forced us to take extraordinary economic and social measures — both to protect our populations and to mobilize the international monetary system. Our frantic pace of daily life makes us forget that each year in the northern hemisphere the overshoot day, which arrives earlier and earlier, alerts us to our imposition on the planet, whose resources we are inexorably exhausting. The theme the President has chosen for this general debate is therefore a reminder that we are at a decisive turning point that requires transformative solutions in order to face the interdependent challenges before us. "
+  },
+  {
+   "end_offset": 1819,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S108-002",
+   "segment_index": 2,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S108",
+   "start_offset": 841,
+   "text": "Allow me to express my sincere congratulations to the President of the General Assembly at its seventy-seventh session and to thank his predecessor for demonstrating the leadership of a small island developing State. We share his belief in the need to achieve the Sustainable Development Goals (SDGs), which we collectively defined in 2015, and thus preserve our environment and ensure the survival of humankind. This seventy-seventh session of the General Assembly marks a decisive year for the implementation of the 2030 Agenda for Sustainable Peace. I pledge the full support of the Principality of Monaco in the preparation of the important deadlines to come. I am thinking, in particular, of the United Nations Conference on the Midterm Comprehensive Review of the Implementation of the Objectives of the International Decade for Action, the SDG Summit and the Summit of the Future in 2024. Exactly 100 years ago, Prince Albert I, my great- great-grandfather, passed away. "
+  },
+  {
+   "end_offset": 2624,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S108-003",
+   "segment_index": 3,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S108",
+   "start_offset": 1819,
+   "text": "This humanist and visionary monarch was a tireless advocate of the fundamental role of science in advancing our societies, especially in the context of political decision-making. A century later, we commemorate his legacy, which continues to inspire my action and the policy of my Government. Monaco assumes its full share in the collective effort to preserve our planet at a time when the world is going through a pivotal period that is disrupting our way of life and international relations. The globalization we are experiencing has accentuated our interdependence but also the relationship between man and nature. Ecosystems are now unable to regenerate themselves because of our production methods, which are based mainly on the use of natural resources, and because our frantic pace of consumption. "
+  },
+  {
+   "end_offset": 3630,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S108-004",
+   "segment_index": 4,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S108",
+   "start_offset": 2624,
+   "text": "The fact that the year 2020 marked the only pause in the degradation of ecosystems at the global level speaks volumes about what we are collectively capable of accomplishing, for better or for worse, in a well- thought-out manner or in an emergency. Indeed, during this emergency, research and innovation enabled the rapid production of vaccines, which we welcome. Public health issues and preparedness for future pandemics remain a priority, as does equitable access to prevention and care. I attach particular importance to the fact that my country is mobilizing within the framework of its international cooperation policy, alongside its partners, first and foremost the World Health Organization, in order to strengthen the global health architecture. We will therefore carefully examine any new crisis management mechanism that could facilitate a coordinated response based on proven scientific facts in order to avoid repeating the difficulties encountered at the beginning of the COVID-19 pandemic. "
+  },
+  {
+   "end_offset": 4468,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S108-005",
+   "segment_index": 5,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S108",
+   "start_offset": 3630,
+   "text": "For more than three decades, the Intergovernmental Panel on Climate Change has been warning us about the disastrous and often irreversible effects of climate change. In June 2022, at the Stockholm and Lisbon Conferences, we once again saw the intrinsic link between the well-being of human civilization and respect for the planet, of which the ocean is one of the fundamental components. The protection of our seas and oceans is part of a family tradition, a cause to which Prince Albert I dedicated his life. His commitment set an example for me — an example that continues to live on in my country’s commitments and which I myself have chosen to follow since my accession to the throne in 2005. Beyond our rhetoric, it is time for action, which is nothing less than seizing the last opportunity we have to build a future for humankind. "
+  },
+  {
+   "end_offset": 5346,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S108-006",
+   "segment_index": 6,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S108",
+   "start_offset": 4468,
+   "text": "As extreme climate events multiply, affecting all nations indiscriminately but particularly penalizing the most vulnerable, strengthening adaptation measures must be at the heart of our priorities. My heart goes out to the people of Pakistan who are suffering the consequences of terrible floods. These urgent and necessary efforts must be carried out in concert with policies to drastically reduce greenhouse-gas emissions and reverse biodiversity loss by 2030. Each country, according to its own circumstances and needs, must transform its economy in depth to decarbonize it and contain the rise in temperatures. Monaco remains resolutely committed to environmental protection and sustainable development. In this respect, the Principality is pursuing its energy transition to achieve a 55 per cent reduction in greenhouse-gas emissions by 2030 and carbon neutrality by 2050. "
+  },
+  {
+   "end_offset": 6306,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S108-007",
+   "segment_index": 7,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S108",
+   "start_offset": 5346,
+   "text": "In this respect, the latest assessment report of the Intergovernmental Science-Policy Platform on Biodiversity and Ecosystem Services is very clear: the tools and solutions to build a sustainable and fairer future for future generations already exist. We are the actors. We have a duty of solidarity to succeed collectively in this energy transition. The upcoming deadlines in 2022, both within the Climate Convention and the Convention on Biological Diversity, must allow us to truly lay the foundations for a sustainable society. Faced with such challenges, our common failure would simply be unacceptable. Prince Albert I was, in my eyes, an example of openness to others, a man eager to learn and listen to the most avant-garde minds. By giving the Principality a constitution, he made it a State governed by the rule of law. As the First World War approached, he tried to convince the future belligerents to find a peaceful solution to their differences. "
+  },
+  {
+   "end_offset": 7249,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S108-008",
+   "segment_index": 8,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S108",
+   "start_offset": 6306,
+   "text": "Today, while many conflicts continue to spread terror, misery and helplessness in the world without our being able to put an end to them, war has unfortunately returned to the European continent. The military aggression against Ukraine blatantly disregards international law and the principles of the United Nations Charter, undermining the security and stability of Europe and the world. It is also inflicting untold suffering on the Ukrainian people, taking us back to the darkest hours of our history. I therefore welcome the conclusion of an agreement, under the auspices of the United Nations, that allows the export of Ukrainian grain through the Black Sea, and I urge all stakeholders to respect the terms of the agreement. Global food security, already precarious, depends on it. Nor should we forget that women and children remain the first victims of food shortages, exacerbating the vicious and intergenerational circle of poverty. "
+  },
+  {
+   "end_offset": 8212,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S108-009",
+   "segment_index": 9,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S108",
+   "start_offset": 7249,
+   "text": "Monaco has made this issue one of its cooperation priorities and devotes nearly one third of its official development assistance to it. We are resolutely committed in the long term to fighting against malnutrition, supporting small local producers and school canteens and developing sustainable agricultural sectors. The extreme tensions that continue to grow — and we all know the quite appalling number of conflicts and civil wars taking place around the world — force us to overhaul our agenda for peace. In his address, President Macron also mentioned the very high number of these civil wars (see A/77/PV.4). The profound change marked by globalization is now followed by the digitalization of our societies. If there is one area in which the private sector has the lead, it is that of information and communication technologies. In this respect, we must reconcile the development of these technologies with the protection of human rights and personal data. "
+  },
+  {
+   "end_offset": 9183,
+   "keyword_match": "YES",
+   "matched_expression_ids": [
+    "K001"
+   ],
+   "normalization_version": "identity_v1",
+   "segment_id": "S108-010",
+   "segment_index": 10,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S108",
+   "start_offset": 8212,
+   "text": "The summit that brought us together at the beginning of the week demonstrated that new technologies are the basis for the transformation of education. We must make good use of them to adapt education systems to the world of today and tomorrow. I thank the Secretary- General for this initiative, which saw the participation of many young people. Cyberspace must not become a place of confrontation but rather an additional opportunity for cooperation. The proliferation of hate speech and disinformation is simply intolerable. Artificial intelligence must serve humans and not manipulate their behaviour and thoughts. It is high time that we manage to set common rules so that cyberspace does not get out of hand, destroy our democracies and further separate us from each other. By the end of the general debate of this seventy- seventh session, more than two thirds of the members of the General Assembly will have been represented by their Head of State or Government. "
+  },
+  {
+   "end_offset": 10075,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S108-011",
+   "segment_index": 11,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S108",
+   "start_offset": 9183,
+   "text": "I wish to see this as an affirmation of the indispensable role of the United Nations, the Charter and multilateral diplomacy. We must redouble our efforts and restore confidence so that, as the Preamble of the Universal Declaration of Human Rights proclaims: “recognition of the inherent dignity and of the equal and inalienable rights of all members of the human family is the foundation of freedom, justice and peace in the world...”. A strengthened and effective multilateralism, in which youth and women play a prominent role, is the most effective way to address global crises. For women are essential agents of change: gender equality and women’s economic autonomy are the foundation of a more sustainable world. What are we waiting for to promote their place in global leadership? Monaco intends to pursue its commitment within UN-Women and through its development-cooperation policy. "
+  },
+  {
+   "end_offset": 10273,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S108-012",
+   "segment_index": 12,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S108",
+   "start_offset": 10075,
+   "text": "My delegation intends to contribute fully to the work of our United Nations, to build together a more efficient and inclusive multilateralism, working for the well-being of humankind and the planet."
+  }
+ ],
+ "source": {
+  "code_sha256": "d4829be156bc3a13a14fd02f8357ed7a71807fcdc720df69883a36e11aa7f11f",
+  "decision_file": "runs/ffs-v3.1-33dad485f082af/03/validation_v4_7f29b3b437b7/subsets/da4ac1dd4c8d/decisions/S108.json",
+  "decision_file_sha256": "e735e6310ea8979536d8370f842f7073efd1aaf41a1b86aedd31d7a4d70e1f32",
+  "model": {
+   "base_url": "http://127.0.0.1:1234/v1",
+   "context_verified": true,
+   "max_context_tokens": 32768,
+   "model_id": "qwen35-local",
+   "model_revision": "qwen/qwen3.5-9b@4bit",
+   "safety_margin_tokens": 256,
+   "seed": 42,
+   "temperature": 0.0,
+   "timeout_seconds": 300,
+   "tokenizer_mode": "transformers_local",
+   "tokenizer_path": "tokenizers/qwen3.5-9b",
+   "top_p": 1.0
+  },
+  "prompt_hashes": {
+   "adjudication": "33c49aa81bd9d38b755a1d32922e11ec28be004cd25e9f6ca5de02c7dc5119a6",
+   "bridge_qa": "6c8dfa4dc2cda3cafba4c1b6e31106d2fcae9ddfc9df0a0effdfbcb39e2d226b",
+   "claim_scope": "16b8f11450ae1af8e3a84fc8e087ae19da9f7103d33e011cc076fca549a3781a",
+   "fidelity": "99d398846d3b73423880b114746546b8a3b07c946bfa702c6296d21d2e3bc942",
+   "label_coverage": "defa8ee62e6bf6ca40f94eb3ac9fb9ab02ddd0f8aedd1b5ce555c15ec5906f13",
+   "label_guard": "317ee39f51e56fdffa848c722e74882eaf4bc8e25e24038fe3dcd1add92ffcaa",
+   "label_qa": "44da21a4f933d76da3ec286adef44194ea1bd2b4f45436d707080da1427bab69",
+   "label_repair": "4faf7d2d9230373231915c10e0d90c91a5f478c227b653930e3b7aa4a18e8975",
+   "link_locator": "981949154d8298e6ec9ec9a725a1ecac658b0ce9705f547799b88ac56d1e12a7",
+   "referent": "fb94b6eab764f510df05bb70b6511a30e43b78e1ca7224d1e5460bdd2b5f9c88"
+  },
+  "run": "ffs-v3.1-33dad485f082af",
+  "subset": "da4ac1dd4c8d",
+  "validation_id": "7f29b3b437b7ded00c071e152ee989d335ca1de98ea00947f74985b58fd680d2"
+ }
+}

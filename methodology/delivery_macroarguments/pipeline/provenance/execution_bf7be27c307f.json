@@ -1,0 +1,27 @@
+{
+  "clustering_id": "d567dcae8b5627448356d35f00e7229aaac2ff52ad41ccc3013b675f7e7515a4",
+  "embedding_calls_allowed": false,
+  "embedding_server_models": [
+    "phonon-40m-multilingual",
+    "qwen/qwen3.5-9b",
+    "qwen35-local",
+    "text-embedding-nomic-embed-text-v1.5",
+    "text-embedding-qwen3-embedding-0.6b"
+  ],
+  "git_branch": "main",
+  "git_commit": "9e9d468e56e2604278468bdff109262fc22791e9",
+  "git_working_tree_clean": true,
+  "manifest_sha256": "01fe495ff57eb2f0038631706b5521f04206c6834dd83e2f0cbe647c0ef3fda5",
+  "packages": {
+    "PyYAML": "6.0.4",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "plotly": "7.1.0",
+    "requests": "2.34.2",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "tabulate": "0.10.0"
+  },
+  "python": "3.15.2"
+}

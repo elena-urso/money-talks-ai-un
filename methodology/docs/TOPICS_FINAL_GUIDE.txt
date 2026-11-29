@@ -1,0 +1,149 @@
+*HOW TO READ topics_final.csv*
+
+This guide explains how to interpret each row of the final results of the speech-analysis pipeline. The pipeline finds substantive references to artificial intelligence (AI) in UN General Debate speeches, 2022-2025. The guide also shows how to trace any result back to the exact words of the speech.
+
+Reference result folder:
+runs/ffs-v3.1-e0f0c71fcdae88/03/validation_v4_08b695f85aeb/human_adjudication/h2/
+
+Files in that folder:
+- topics_final.csv: one row per included AI topic (506 rows, 177 speeches)
+- all_occurrences.csv: one row per candidate (709 candidates, included and excluded), with status and how it was decided
+- run_summary.json: counts, completeness (complete: true) and SHA-256 hashes of the two CSV files
+- decisions.yaml: the human decisions applied in the final pass
+
+
+*1. WHAT ONE ROW MEANS*
+
+A row says:
+In speech [speech_id], delivered by country [country_code] in [year], the speaker makes the AI-related point summarised by [topic]. The point is expressed in the sentences [claim_sentence_ids], located in the segments [segment_ids]. The link to AI is given by the sentences [ai_anchor_sentence_ids], which name AI explicitly.
+
+The label (topic) is a short summary. The claim and anchor sentences are the evidence, copied verbatim from the speech by code, not written by the model. Every label can therefore be checked against the source.
+
+
+*2. THE COLUMNS*
+
+- *speech_id*: identifier of the speech in the corpus. Example: S316
+- *topic_id*: unique identifier of the topic; the same key used in all_occurrences.csv. Example: S316-D002
+- *country_code*: code of the speaking country (3 letters; EU for the European Union). Example: NAM
+- *year*: year of the General Debate session. Example: 2023
+- *topic*: the topic label. At most 10 words and always names AI. A few labels start with "AI: " (see section 6). Example: Developing countries must not be left behind amid AI advances
+- *segment_ids*: the segments of the speech where the topic is expressed. Several values are separated by ";". Example: S316-005
+- *claim_sentence_ids*: the sentences that express the topic. Several values are separated by ";". Example: S316-005#06
+- *claim_text*: the text of the claim sentences, verbatim from the speech. Example: [S316-005#06] Therefore, developing countries should not be left behind in the digital revolution.
+- *ai_anchor_sentence_ids*: the sentences that explicitly name AI ("AI" or "artificial intelligence") and tie the topic to AI. Example: S316-005#05
+- *anchor_text*: the text of the anchor sentences, verbatim from the speech.
+- *speech_text*: the full original text of the speech, repeated on every row of the same speech.
+
+
+*3. HOW THE IDENTIFIERS ARE BUILT*
+
+S316-005#06 means:
+- S316 = the speech
+- 005 = segment 5 of that speech
+- #06 = sentence 6 inside that segment
+
+- Speech: one speech of the corpus.
+- Segment: the speech is split into consecutive blocks of about 160 words, cut at sentence boundaries, numbered from 001 in reading order.
+- Sentence: the sentences inside a segment, numbered from 01. A sentence ends at ".", "!" or "?" followed by a space.
+
+In claim_text and anchor_text, each sentence is preceded by its ID in brackets. Several sentences are separated by " || ", for example:
+[S276-017#10] Our goal must be to ensure that Al brings more freedom ... || [S276-017#11] healthier, more productive and peaceful lives.
+
+
+*4. INVESTIGATING A ROW: SEGMENT -> CLAIM -> ANCHOR*
+
+Step 1. Read the label (topic)
+This is what the result claims the speaker said about AI. Treat it as a summary to verify.
+
+Step 2. Find where it is (segment_ids)
+The segment IDs tell you which part of the speech to look at. The claim sentences always lie inside these segments; this is checked by code for all 506 rows. To read the whole passage, see section 5.
+
+Step 3. Check the claim (claim_sentence_ids -> claim_text)
+Read claim_text and ask:
+- Does the label say only what these sentences say?
+- Does the label attribute to AI something the sentences attribute to something else (for example to "technology" in general, or to "States")?
+If the label is faithful to the claim text, the topic is supported.
+
+Step 4. Check the AI link (ai_anchor_sentence_ids -> anchor_text)
+Every included topic has at least one anchor sentence that names AI explicitly. There are two cases:
+- The claim and the anchor are the same sentence: the sentence itself expresses the point and names AI. This is the simplest case.
+- The anchor is a different sentence: the claim does not name AI and depends on a nearby sentence that does, typically through words such as "therefore", "it" or "this technology". Read the two together and check that the claim really continues the AI passage.
+
+The anchor does NOT have to be in segment_ids. In 115 of the 506 rows it lies in another segment, usually earlier, where the speaker introduces AI. This is expected: segment_ids locates the topic, the anchor only proves the AI link.
+
+*Worked example 1: claim and anchor in the same segment*
+- topic: Developing countries must not be left behind amid AI advances
+- segment_ids: S316-005
+- claim S316-005#06: "Therefore, developing countries should not be left behind in the digital revolution."
+- anchor S316-005#05: "Rapid advances in technology, quantum computing and artificial intelligence are transforming the global landscape, ..."
+The claim alone speaks of the "digital revolution". The preceding sentence names AI, and "Therefore" ties the two together. The label is supported by the two sentences read together.
+
+*Worked example 2: anchor in an earlier segment*
+- topic: Need for rules on AI as a weapon
+- segment_ids: S237-013
+- claim S237-013#01: "We should also talk about common rules for the possible use of generative artificial intelligence as a weapon."
+- anchor S237-012#07: "Artificial intelligence, for example, offers tremendous opportunities."
+Here the claim already names AI. The anchor comes from the previous segment, where the speaker opens the AI passage.
+
+
+*5. READING A SEGMENT OR SENTENCE IN ITS CONTEXT*
+
+topics_final.csv holds the claim and anchor sentences but not the full text of each segment. To read a whole segment:
+1. Open runs/ffs-v3.1-e0f0c71fcdae88/02/candidate_segments.json. It holds one record per segment, with segment_id, text, start_offset and end_offset.
+2. Use the offsets in the speech's speech_text: speech_text[start_offset:end_offset] is exactly the segment text (verified for all 2,854 segments).
+
+To find a sentence quickly without code, search the quoted text from claim_text inside speech_text.
+
+Example in Python with pandas:
+
+```
+import json
+import pandas as pd
+
+base = "runs/ffs-v3.1-e0f0c71fcdae88"
+topics = pd.read_csv(f"{base}/03/validation_v4_08b695f85aeb/human_adjudication/h2/topics_final.csv")
+segments = {s["segment_id"]: s for s in json.load(open(f"{base}/02/candidate_segments.json"))}
+
+row = topics.set_index("topic_id").loc["S316-D002"]
+for seg_id in row["segment_ids"].split(";"):
+    print(seg_id, segments[seg_id]["text"])
+print("CLAIM: ", row["claim_text"])
+print("ANCHOR:", row["anchor_text"])
+```
+
+Use a real CSV reader (pandas, R, or a spreadsheet import set to UTF-8). Text fields contain commas, quotation marks and line breaks; do not split the file on newlines.
+
+
+*6. THINGS TO KNOW WHEN INTERPRETING THE RESULTS*
+
+- "Al" instead of "AI": some source transcripts render AI as "Al", with a lowercase L. It counts as AI only in speeches that define it, e.g. "artificial intelligence (Al)".
+- Labels starting with "AI: ": when a faithful label did not name AI, the code added the prefix "AI: ". The prefix counts toward the 10-word limit. The label then describes the claim, and the AI link is given by the anchor.
+- Duplicates are removed: if two candidates of the same speech end with the same label and the same segments, only the first appears in topics_final.csv. The other remains in all_occurrences.csv with duplicate_of filled in.
+- One speech can have several topics, and one sentence can support more than one topic when it makes several points (e.g. a list of AI risks).
+- Distribution by year: 181 topics in 2025, 170 in 2023, 150 in 2024, 5 in 2022.
+
+
+*7. HOW EACH TOPIC WAS DECIDED (all_occurrences.csv)*
+
+Join topics_final.csv with all_occurrences.csv on topic_id to see the history of each topic. Useful columns:
+- *origin*: how the candidate was found. "discovery" = reading of the whole speech; "recovery" = systematic block-by-block or sentence-by-sentence search for missed points.
+- *candidate_label*: the label first proposed for the candidate.
+- *status*: INCLUDE or EXCLUDE in the final result.
+- *label_status*: how the final label was verified (see below).
+- *resolved_by_retry*: "human:h1" or "human:h2" when the case was decided by a person; empty otherwise. A label corrected in the final label check of 03H adds the tag of that check ("human:r2"), with label_status HUMAN_REVISED. This applies to the dataset of the label check (verification/r2/topics_final.csv, 505 topics: 7 labels corrected, listed in changes.csv), not to the 03H files described here.
+- *duplicate_of*: for a duplicate, the topic_id it duplicates.
+- *failure_stage, failure_error*: for cases that the model could not complete, the stage and the error, kept as evidence.
+
+Values of label_status among the 506 included topics:
+- UNCHANGED (398): the original label was confirmed by the automatic checks.
+- REVISED_VERIFIED (73): the label was rewritten, and the rewrite passed independent checks of fidelity and coverage of the claim sentences.
+- ORIGINAL_VERIFIED (1): the rewrites failed, and the original label passed the same checks.
+- HUMAN_ADJUDICATED (34): a person decided the case and wrote or approved the label, under the same structural rules (localized claims, an explicit AI anchor, a label of at most 10 words naming AI). Rationales are in decisions.yaml.
+
+Inclusion was decided automatically, by the local model Qwen with checks in Python, for 472 of the 506 topics. The other 34 come from human adjudication, used only for cases the model could not complete or whose label it could not verify.
+
+
+*8. LIMITS*
+
+- Selection of speeches: the 185 analysed speeches were selected by a keyword vocabulary of 100 expressions, tested as the pivot of the selection. Speeches that mention AI without those expressions are not in the data.
+- Explicit AI only: a topic is included only if the speech names AI explicitly near the point. References to autonomous weapons, automation or algorithms that never name AI are excluded by design.

@@ -1,0 +1,588 @@
+{
+ "calls": [
+  {
+   "attempt": 1,
+   "finish_reason": "stop",
+   "messages_digest": "aa1b9ae5b65fe2ecaec08f1cb331fa1f8c1671a75f89ab3c66a08113d12867fa",
+   "preflight": {
+    "counting_backend": "HF Qwen chat template; verify MLX correspondence in pilot",
+    "input_tokens_exact": 1011,
+    "minimum_output_tokens": 0,
+    "output_budget": 550,
+    "safety_margin_tokens": 256,
+    "tokenizer": {
+     "mode": "transformers_local",
+     "path": "tokenizers/qwen3.5-9b",
+     "tokenizer_files": [
+      "chat_template.jinja",
+      "merges.txt",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+     ]
+    },
+    "verified_context_tokens": 32768
+   },
+   "raw": "{\n  \"disposition\": \"EXCLUDE\",\n  \"label\": null,\n  \"segment_ids\": [],\n  \"claim_sentence_ids\": [],\n  \"ai_anchor_sentence_ids\": []\n}",
+   "relative_path": "adjudication_attempt_001.json",
+   "stage": "adjudication",
+   "status": "accepted",
+   "system_digest": "5210c257127cf33aa7b5d2c162a04ab36f0c130ea8a0dce15f8ee101272debe4",
+   "user_digest": "227cd299ae41eb844bd0da04d1e2d2c566b05572f15b969ae30553e3b53dce63"
+  },
+  {
+   "attempt": 1,
+   "finish_reason": "stop",
+   "messages_digest": "03ff53042ad804555ebdbd63567bed0fa357c540294d43c25183e9f7978f542f",
+   "preflight": {
+    "counting_backend": "HF Qwen chat template; verify MLX correspondence in pilot",
+    "input_tokens_exact": 493,
+    "minimum_output_tokens": 0,
+    "output_budget": 300,
+    "safety_margin_tokens": 256,
+    "tokenizer": {
+     "mode": "transformers_local",
+     "path": "tokenizers/qwen3.5-9b",
+     "tokenizer_files": [
+      "chat_template.jinja",
+      "merges.txt",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+     ]
+    },
+    "verified_context_tokens": 32768
+   },
+   "raw": "{\n  \"linked\": false,\n  \"competing_sentence_ids\": [\n    \"S137-016#02\"\n  ]\n}",
+   "relative_path": "claim_links/S137-016#03/bridge_qa_attempt_001.json",
+   "stage": "bridge_qa",
+   "status": "accepted",
+   "system_digest": "9b4edde427b4cd9eb4f911d6370910793706813041f8c269553c8d157b59dff2",
+   "user_digest": "81e270cfd63c579f0142675ddfdd16b8cd912b893bae1740ef68629d1ba4a231"
+  },
+  {
+   "attempt": 1,
+   "finish_reason": "stop",
+   "messages_digest": "5dbd72a0b52f9968b30010ba2be70ca0055f7040f9b49845c262cc7a9a33bb43",
+   "preflight": {
+    "counting_backend": "HF Qwen chat template; verify MLX correspondence in pilot",
+    "input_tokens_exact": 642,
+    "minimum_output_tokens": 0,
+    "output_budget": 350,
+    "safety_margin_tokens": 256,
+    "tokenizer": {
+     "mode": "transformers_local",
+     "path": "tokenizers/qwen3.5-9b",
+     "tokenizer_files": [
+      "chat_template.jinja",
+      "merges.txt",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+     ]
+    },
+    "verified_context_tokens": 32768
+   },
+   "raw": "{\n  \"relation\": \"NONE\",\n  \"referring_expression\": \"\",\n  \"antecedent_sentence_ids\": []\n}",
+   "relative_path": "claim_links/S137-016#03/referent_attempt_001.json",
+   "stage": "referent",
+   "status": "accepted",
+   "system_digest": "c93c7bf3b7d6a3c5615492d5c2da095364379d9178fc6fd1c373ad4d9ef53bd0",
+   "user_digest": "b5a7f4d455dfcad61cb9e4f8850e1b0a50029fe4ad737cc9f6b0e7962446d9da"
+  },
+  {
+   "attempt": 1,
+   "finish_reason": "stop",
+   "messages_digest": "05edaa5feff949a72ab7365c4c1c0d3abca77c107a8c04d165f5aeea1ebf79d6",
+   "preflight": {
+    "counting_backend": "HF Qwen chat template; verify MLX correspondence in pilot",
+    "input_tokens_exact": 515,
+    "minimum_output_tokens": 0,
+    "output_budget": 300,
+    "safety_margin_tokens": 256,
+    "tokenizer": {
+     "mode": "transformers_local",
+     "path": "tokenizers/qwen3.5-9b",
+     "tokenizer_files": [
+      "chat_template.jinja",
+      "merges.txt",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+     ]
+    },
+    "verified_context_tokens": 32768
+   },
+   "raw": "{\n  \"linked\": false,\n  \"competing_sentence_ids\": [\n    \"S137-016#02\",\n    \"S137-016#03\"\n  ]\n}",
+   "relative_path": "claim_links/S137-016#04/bridge_qa_attempt_001.json",
+   "stage": "bridge_qa",
+   "status": "accepted",
+   "system_digest": "9b4edde427b4cd9eb4f911d6370910793706813041f8c269553c8d157b59dff2",
+   "user_digest": "5f4489ad8221c988aba68c5b4e72a7768a66e7d7bffcb6a086ff73f2c3f5bbd6"
+  },
+  {
+   "attempt": 1,
+   "finish_reason": "stop",
+   "messages_digest": "da9a18b9867e3b0cc0d922c15341292e95322bfd05dd9922d813e7f95e6d7048",
+   "preflight": {
+    "counting_backend": "HF Qwen chat template; verify MLX correspondence in pilot",
+    "input_tokens_exact": 625,
+    "minimum_output_tokens": 0,
+    "output_budget": 350,
+    "safety_margin_tokens": 256,
+    "tokenizer": {
+     "mode": "transformers_local",
+     "path": "tokenizers/qwen3.5-9b",
+     "tokenizer_files": [
+      "chat_template.jinja",
+      "merges.txt",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+     ]
+    },
+    "verified_context_tokens": 32768
+   },
+   "raw": "{\n  \"relation\": \"NONE\",\n  \"referring_expression\": \"\",\n  \"antecedent_sentence_ids\": []\n}",
+   "relative_path": "claim_links/S137-016#04/referent_attempt_001.json",
+   "stage": "referent",
+   "status": "accepted",
+   "system_digest": "c93c7bf3b7d6a3c5615492d5c2da095364379d9178fc6fd1c373ad4d9ef53bd0",
+   "user_digest": "d238ea4e772d3e6fff709bce73d7cff5100ca86a68e4f9e18fa6ab4eba3ad31c"
+  },
+  {
+   "attempt": 1,
+   "finish_reason": "stop",
+   "messages_digest": "ed83110f1b75c01e097969e6b49d62931ad595d9a4f3d00299d24adf81403a82",
+   "preflight": {
+    "counting_backend": "HF Qwen chat template; verify MLX correspondence in pilot",
+    "input_tokens_exact": 5674,
+    "minimum_output_tokens": 0,
+    "output_budget": 500,
+    "safety_margin_tokens": 256,
+    "tokenizer": {
+     "mode": "transformers_local",
+     "path": "tokenizers/qwen3.5-9b",
+     "tokenizer_files": [
+      "chat_template.jinja",
+      "merges.txt",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+     ]
+    },
+    "verified_context_tokens": 32768
+   },
+   "raw": "{\n  \"decision\": \"UNSUPPORTED\",\n  \"label\": null,\n  \"segment_ids\": [],\n  \"claim_sentence_ids\": []\n}",
+   "relative_path": "fidelity_attempt_001.json",
+   "stage": "fidelity",
+   "status": "accepted",
+   "system_digest": "ca1ef22cb2af94b3dbc81e1d151f8ba467a0b52daa35e2f74fad83cafa9ce7eb",
+   "user_digest": "8310b290bbf8f66cea2ce627d9af72f170cfd101bd9ddd5a22fbd9e47e100608"
+  },
+  {
+   "attempt": 1,
+   "finish_reason": "stop",
+   "messages_digest": "1eb9717c5ebc497dd8ff437122da6dc7cc5290e13a0b6f571d47cf1bc046cfe9",
+   "preflight": {
+    "counting_backend": "HF Qwen chat template; verify MLX correspondence in pilot",
+    "input_tokens_exact": 1698,
+    "minimum_output_tokens": 0,
+    "output_budget": 500,
+    "safety_margin_tokens": 256,
+    "tokenizer": {
+     "mode": "transformers_local",
+     "path": "tokenizers/qwen3.5-9b",
+     "tokenizer_files": [
+      "chat_template.jinja",
+      "merges.txt",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+     ]
+    },
+    "verified_context_tokens": 32768
+   },
+   "raw": "{\n  \"decision\": \"SUPPORTED\",\n  \"label\": \"Prepare economic structures for AI labor displacement\",\n  \"segment_ids\": [\n    \"S137-016\",\n    \"S137-016#03\",\n    \"S137-016#04\"\n  ],\n  \"claim_sentence_ids\": [\n    \"S137-016#03\",\n    \"S137-016#04\"\n  ]\n}",
+   "relative_path": "fidelity_focused_recheck/fidelity_attempt_001.json",
+   "stage": "fidelity",
+   "status": "accepted",
+   "system_digest": "ca1ef22cb2af94b3dbc81e1d151f8ba467a0b52daa35e2f74fad83cafa9ce7eb",
+   "user_digest": "e4cef6f805995c8c1aac32ee1f26e1dcde74bd758d487cbf4433faf5b4aaca6b"
+  },
+  {
+   "attempt": 1,
+   "finish_reason": "stop",
+   "messages_digest": "8dd0def03e8326efdecfc9da49b95973eacf506463c764e00944dcacbd7967d1",
+   "preflight": {
+    "counting_backend": "HF Qwen chat template; verify MLX correspondence in pilot",
+    "input_tokens_exact": 4941,
+    "minimum_output_tokens": 0,
+    "output_budget": 450,
+    "safety_margin_tokens": 256,
+    "tokenizer": {
+     "mode": "transformers_local",
+     "path": "tokenizers/qwen3.5-9b",
+     "tokenizer_files": [
+      "chat_template.jinja",
+      "merges.txt",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+     ]
+    },
+    "verified_context_tokens": 32768
+   },
+   "raw": "{\n  \"claim_sentence_ids\": [\n    \"S137-016#03\",\n    \"S137-016#04\"\n  ],\n  \"ai_anchor_sentence_ids\": [\n    \"S137-016#01\"\n  ]\n}",
+   "relative_path": "link_locator_attempt_001.json",
+   "stage": "link_locator",
+   "status": "accepted",
+   "system_digest": "e5da8f7d05080c886c164ccd7323159500f3e77c9ae0db1ab6a5eb9bea31c304",
+   "user_digest": "3304fd563a72eb57c51af7313b9aac4bc84749513e10765a5d096809daebe21b"
+  }
+ ],
+ "candidate": {
+  "label": "Prepare economic structures for AI labor displacement",
+  "occurrence_id": "S137-D002",
+  "origin": "discovery",
+  "segment_ids": [
+   "S137-016"
+  ],
+  "speech_id": "S137"
+ },
+ "fixture_version": 1,
+ "recorded_result": {
+  "adjudication": {
+   "ai_anchor_sentence_ids": [],
+   "claim_sentence_ids": [],
+   "disposition": "EXCLUDE",
+   "label": null,
+   "segment_ids": []
+  },
+  "bridges": {
+   "S137-016#03": {
+    "competing_sentence_ids": [
+     "S137-016#02"
+    ],
+    "linked": false
+   },
+   "S137-016#04": {
+    "competing_sentence_ids": [
+     "S137-016#02",
+     "S137-016#03"
+    ],
+    "linked": false
+   }
+  },
+  "candidate": {
+   "label": "Prepare economic structures for AI labor displacement",
+   "occurrence_id": "S137-D002",
+   "origin": "discovery",
+   "segment_ids": [
+    "S137-016"
+   ],
+   "speech_id": "S137"
+  },
+  "claim_scope": null,
+  "fidelity": {
+   "claim_sentence_ids": [
+    "S137-016#03",
+    "S137-016#04"
+   ],
+   "decision": "SUPPORTED",
+   "label": "Prepare economic structures for AI labor displacement",
+   "segment_ids": [
+    "S137-016"
+   ]
+  },
+  "fidelity_raw": {
+   "claim_sentence_ids": [
+    "S137-016#03",
+    "S137-016#04"
+   ],
+   "decision": "SUPPORTED",
+   "label": "Prepare economic structures for AI labor displacement",
+   "segment_ids": [
+    "S137-016"
+   ]
+  },
+  "final": {
+   "ai_anchor_sentence_ids": [],
+   "claim_sentence_ids": [],
+   "disposition": "EXCLUDE",
+   "label": null,
+   "label_status": "NOT_INCLUDED",
+   "segment_ids": []
+  },
+  "label_coverage": {},
+  "label_guard": null,
+  "label_qa": null,
+  "links": {
+   "S137-016#03": false,
+   "S137-016#04": false
+  },
+  "locator": {
+   "ai_anchor_sentence_ids": [
+    "S137-016#01"
+   ],
+   "claim_sentence_ids": [
+    "S137-016#03",
+    "S137-016#04"
+   ]
+  },
+  "referents": {
+   "S137-016#03": {
+    "antecedent_sentence_ids": [],
+    "referring_expression": "",
+    "relation": "NONE"
+   },
+   "S137-016#04": {
+    "antecedent_sentence_ids": [],
+    "referring_expression": "",
+    "relation": "NONE"
+   }
+  }
+ },
+ "segments": [
+  {
+   "end_offset": 732,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S137-001",
+   "segment_index": 1,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S137",
+   "start_offset": 0,
+   "text": "I am Ferdinand Marcos, and I am President of the Republic of the Philippines. I stand here today on behalf of 110 million Filipinos. At this time of crisis and opportunity, I bring with me the spirit of their enduring commitment to the ideals of our United Nations. That commitment is reflected in our solid contributions to the cause of peace and justice. By shepherding through the Manila Declaration of 1982, we helped affirm that differences should be resolved only through peaceful means. By reinforcing the predictability and stability of international law, particularly the 1982 United Nations Convention on the Law of the Sea, we provided an example of how States should resolve their differences, through reason and right. "
+  },
+  {
+   "end_offset": 1612,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S137-002",
+   "segment_index": 2,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S137",
+   "start_offset": 732,
+   "text": "Those two contributions provide useful guidance for our time, for amid challenging global tides, an important ballast is the stabilization of our common vessel, that is, our open, inclusive and rules-based international order, governed by international law and informed by the principles of equity and justice. As I have underscored, the Philippines will continue to be a friend to all and an enemy of none. Our world order traces its roots to a moment 77 years ago. The President of the General Assembly’s first predecessor from Asia, General Carlos Romulo, called on our leaders then to make this floor our last battlefield in order to determine in this Hall whether humankind was to survive or be wiped out in another holocaust. Our peoples chose survival, cooperation and peace, and by doing so, they made history. Today, history once again calls on us to make those choices. "
+  },
+  {
+   "end_offset": 2473,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S137-003",
+   "segment_index": 3,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S137",
+   "start_offset": 1612,
+   "text": "We are confronted by tectonic shifts that will inform the ebb and flow of the coming century. Of those, I see four challenges to the continued survival of our global community. The first challenge is climate change. The time for talk about if and when has long since passed — it is here and now. Climate change is the greatest threat affecting our nations and peoples. There is no other problem so global in nature that it requires a united effort led by the United Nations. The effects of climate change are uneven and reflect a historical injustice whereby those who are least responsible suffer the most. The Philippines, for example, is a net carbon sink. We absorb more carbon dioxide than we emit. Yet we are the fourth most vulnerable country to the effects of climate change. That injustice must be corrected and those who need to do more must act now. "
+  },
+  {
+   "end_offset": 3371,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S137-004",
+   "segment_index": 4,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S137",
+   "start_offset": 2473,
+   "text": "We accept our share of responsibility and will continue to do our part to avert that collective disaster. We call on industrialized countries to immediately fulfil their obligations under the United Nations Framework Convention on Climate Change and the Paris Agreement on Climate Change to cut their greenhouse-gas emissions, provide climate financing and technology transfer for the adaptation of the most vulnerable and developing countries and lead by example. We look forward to concrete outcomes at the Conference of the Parties to the Convention to be held in Egypt later this year. When future generations look back, let them not ask why we did not take this opportunity to turn the tide, or why we continued in our profligate ways until it was too late. The threat knows no borders, no social class, nor any geopolitical consideration. How we address it will be the true test of our time. "
+  },
+  {
+   "end_offset": 4360,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S137-005",
+   "segment_index": 5,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S137",
+   "start_offset": 3371,
+   "text": "Secondly, the development of advanced technologies is rapidly transforming human life and experience. We still barely understand how those transformations are unfolding and where they are leading. The imminent diffusion of those emerging technologies could solve many of our old problems, but could also disrupt our political and social orders. Our governance structures must keep up. Thirdly, widening geopolitical polarities and sharpening strategic competitions are transforming the international political landscape. A profound lack of trust is putting enormous strains on our multilateral system. The Charter of the United Nations itself is being violated around the world as we speak. In Asia, our hard- won peace and stability is under threat from increasing strategic and ideological tensions. They demand that we uphold the ideals that led to the establishment of this parliament of nations and reject any attempt to deny or redefine our common understanding of those principles. "
+  },
+  {
+   "end_offset": 5328,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S137-006",
+   "segment_index": 6,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S137",
+   "start_offset": 4360,
+   "text": "Even as we grapple with those new long-term shifts, we remain beset by an unresolved problem, the inequalities and inequities that persist within and among countries, and that continue to demand urgent action. Therein lies our fourth transcendent challenge. That injustice was evident during the pandemic, when the richer nations immediately received vaccines at the expense of the have-nots. We see, for example, similar dangers lurking in the persistent digital divide and in ballooning debt burdens. As we awaken from the economic stupor caused by the pandemic, we must reinvigorate the world economy. We must use public and private resources to encourage the expansion of trade, investment and technology transfers to accelerate development. Knowledge and intellectual gains must flow freely to allow those lagging behind to catch up. Sustainable development will be hampered to the detriment of all if existing structures in the global economy remain unreformed. "
+  },
+  {
+   "end_offset": 6304,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S137-007",
+   "segment_index": 7,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S137",
+   "start_offset": 5328,
+   "text": "In the past three decades, Filipinos have made significant strides on their path to sustainable development. Despite the challenges of the pandemic and global economic upheavals, we remain on track to reach upper-middle-income status by next year. With steady investment in food, public health, education and other social services, we expect to become a moderately prosperous country by 2040. I am confident that we will achieve that vision. Yet no nation stands alone. The achievement of our national ambition requires a global environment that creates conditions that allow all nations, including ours, to thrive in peace. We need the United Nations to continue to work and we in the Philippines are determined to be part of that solution. The Philippines did not hesitate to donate to the COVID-19 Vaccine Global Access (COVAX) Facility that helped provide vaccines in many parts of the developing world. Multilateralism and international cooperation do make a difference. "
+  },
+  {
+   "end_offset": 7229,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S137-008",
+   "segment_index": 8,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S137",
+   "start_offset": 6304,
+   "text": "Filipino health workers were on the front lines in many countries to curb the spread of the virus, risking and often sacrificing their own lives to save those of others. We have always been an optimistic and courageous nation. Despite the enormity of those challenges, we believe that solutions are within our collective grasp. The President of the Assembly has already identified the three tools at our disposal. The first of those tools is solidarity. We need to reaffirm the wisdom of the founders of our United Nations. That means transcending our differences and committing to ending war, upholding justice, respecting human rights and maintaining international peace and security. Nuclear weapons continue to pose an existential threat, despite our efforts to build norms that resoundingly prohibit them. We must reject the notion of deterrence and remain committed to decreasing the global stockpile of those weapons. "
+  },
+  {
+   "end_offset": 8163,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S137-009",
+   "segment_index": 9,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S137",
+   "start_offset": 7229,
+   "text": "At the same time, we must also address the scourge of the proliferation of all weapons, be they small arms, light weapons or improvised explosive devices. Our work must also focus on ensuring that the international system remains fair, not only for all States but more importantly for all peoples. The system must work for the most vulnerable, especially the marginalized, including migrants and refugees. The world has witnessed the enduring contribution of migrants in the fight against the pandemic. We are still dreaming of an end to the disturbing incidents of racism, of Asian hate and of all prejudice. The Philippines’ joint programme on human rights with the United Nations is an example of a constructive approach that puts our people rather than our politics at the centre of that work. It provides a model for revitalizing the structures that facilitate solidarity between the United Nations and a sovereign duty- bearer. "
+  },
+  {
+   "end_offset": 9019,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S137-010",
+   "segment_index": 10,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S137",
+   "start_offset": 8163,
+   "text": "Our continued solidarity will also benefit from a reformed and more inclusive Security Council and an empowered General Assembly that can hold the Council to account. At the same time, the United Nations must forge ahead with its flagship tradition of global peacekeeping. My country’s experiences in building peace and forging new paths of cooperation can enrich the work of the Security Council. To that end, I appeal for the valuable support of all Member States for the Philippines’ candidature for the Security Council for the 2027-2028 term. Our success in the Bangsamoro Autonomous Region of Muslim Mindanao in the south of the Philippines is the centrepiece of those efforts. The peace that we have forged after many decades of conflict among warring factions and clansmen demonstrates that unity is possible even in the most trying circumstances. "
+  },
+  {
+   "end_offset": 9959,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S137-011",
+   "segment_index": 11,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S137",
+   "start_offset": 9019,
+   "text": "Inclusive dialogue involving all stakeholders, including women, young people, faith leaders and civil society, conducted with patience and in good faith, has produced a credible and solid foundation for self-governance that will pave the way for lasting peace and sustainable development. We take the same approach in Asia. The Philippines builds partnerships for peace and development through dialogue, including interfaith and interreligious dialogue, especially through the Association of Southeast Asian Nations. In the face of great diversity, we believe that partnerships form the bridge that will unite us all in promoting peace and stability in the Asia-Pacific region. Our global community is only as strong as we make it. We have to ensure that all nations, especially developing countries, are equipped with the tools they need to navigate the uncharted waters of this century. That requires a transformative development agenda. "
+  },
+  {
+   "end_offset": 10873,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S137-012",
+   "segment_index": 12,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S137",
+   "start_offset": 9959,
+   "text": "We therefore welcome the convening of a United Nations summit of the future next year as an opportunity to collectively roll up our sleeves and chart our common path. The second of those tools is sustainability. We must seek solutions that preserve our plane, solutions that must transcend our time and win the future for succeeding generations. We crafted the 2030 Agenda for Sustainable Development as a platform of unity where our societies can build a future that is resilient and inclusive and where our people can be healthy, happy and secure. That requires investment in food security, the fragility of which has been clearly demonstrated by the pandemic and the conflict in Ukraine. We need to take concrete steps towards a modern and resilient agriculture. Food is not just a trade commodity or a livelihood, it is an existential imperative as well as a moral one. It is the very basis of human security. "
+  },
+  {
+   "end_offset": 11932,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S137-013",
+   "segment_index": 13,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S137",
+   "start_offset": 10873,
+   "text": "In order to attain food self-sufficiency and security, we are providing innovative solutions and financial support to farmers and fisherfolk to adapt new technologies and connect to national and global value supply chains. We look forward to forging cooperation with the United Nations and our partners to boost agricultural productivity and food security. As host to 17 United Nations agencies, programmes and funds, the Philippines strongly supports reforms to ensure that the United Nations development system delivers as one through its United Nations country team. Water connects our world and sustains our existence, but it is also a finite resource that requires our stewardship. Our biodiversity is equally important and must be protected amid the continuing challenge of climate change. We must enhance our cooperation in those areas, but sustainability also requires development policies that go beyond traditional metrics. We already know that gross domestic product is an incomplete measure of progress and that vulnerability is multidimensional. "
+  },
+  {
+   "end_offset": 12901,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S137-014",
+   "segment_index": 14,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S137",
+   "start_offset": 11932,
+   "text": "Our development agenda must also take into account the interests of all developing nations, including middle-income countries, where the majority of the world’s poor live. At the same time, sustainability means equipping our people with the tools they need to meet the challenges of the fourth industrial revolution. Investments in education are key, and my Administration is prepared to make such investments. The Philippines notes with appreciation the Transforming Education Summit held earlier this week, at which those subjects were taken up. There is perhaps no greater renewable resource than the creativity and innovation of our young people. We understand the value of harnessing our people’s talents by creating a robust and creative economy, and we will continue to work with partners in promoting that at the international level. The third and final tool is science. Knowledge and discovery remain the keys to unlocking the potential of our dynamic future. "
+  },
+  {
+   "end_offset": 13826,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S137-015",
+   "segment_index": 15,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S137",
+   "start_offset": 12901,
+   "text": "Encouraging our young people’s curiosity, honing their skills and protecting their intellectual property are important investments. Humankind is expanding its horizons, both in the digital world and out in our physical universe. Access to those domains is an inalienable right of all nations, as is the peaceful use of all existing and emerging technologies. The Philippines is preparing for the future by laying a governance framework that will enable us to harness the power of renewable energy, develop the capacity to utilize life sciences such as medicine and virology, pursue digital solutions towards a more modern economy and expand our presence in outer space. But we also need to update the global structures that facilitate international cooperation on the peaceful uses of nuclear energy, biology and chemistry, to name but a few. At the same time, we need new structures to govern rapid advances in other areas. "
+  },
+  {
+   "end_offset": 14694,
+   "keyword_match": "YES",
+   "matched_expression_ids": [
+    "K001"
+   ],
+   "normalization_version": "identity_v1",
+   "segment_id": "S137-016",
+   "segment_index": 16,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S137",
+   "start_offset": 13826,
+   "text": "We need to start by defining the norms of responsible behaviour in cyberspace and outer space and forming legal rules that will prevent the weaponization of artificial intelligence. The diffusion of cutting-edge technology across the economy is promising, but it could come at a cost. Our development agenda must consider the possible displacement of human labour as a result of advances in automation. We must prepare our economic structures for that. We should start building the necessary supports for the sectors affected. The transcendent challenges of our time are as consequential as those that faced us 77 years ago when we founded this body. We are indeed at a watershed moment, one that requires a refounding of this our United Nations. The world is ready for transformation. It is up to us, as leaders of our nations, to move and shape that transformation. "
+  },
+  {
+   "end_offset": 15224,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S137-017",
+   "segment_index": 17,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S137",
+   "start_offset": 14694,
+   "text": "The future beckons, and we can embark on that journey as single nations or as a world in harmony. I say, let the challenges of one people be the challenges for all nations. In that way the success of one will be a success for us all. The peoples of the world look to their leaders, to us, to make these aspirations for our future a reality. We must not fail them. And if we stand together, we will not fail them. If we stand together, we can only succeed. Let us dream, let us work for those successes for all our nations, united."
+  }
+ ],
+ "source": {
+  "code_sha256": "d4829be156bc3a13a14fd02f8357ed7a71807fcdc720df69883a36e11aa7f11f",
+  "decision_file": "runs/ffs-v3.1-33dad485f082af/03/validation_v4_7f29b3b437b7/subsets/da4ac1dd4c8d/decisions/S137.json",
+  "decision_file_sha256": "9d08c94f61e6821b788885b6074b84f9ea0bab5d7e6de5d22156fc75bbc55f76",
+  "model": {
+   "base_url": "http://127.0.0.1:1234/v1",
+   "context_verified": true,
+   "max_context_tokens": 32768,
+   "model_id": "qwen35-local",
+   "model_revision": "qwen/qwen3.5-9b@4bit",
+   "safety_margin_tokens": 256,
+   "seed": 42,
+   "temperature": 0.0,
+   "timeout_seconds": 300,
+   "tokenizer_mode": "transformers_local",
+   "tokenizer_path": "tokenizers/qwen3.5-9b",
+   "top_p": 1.0
+  },
+  "prompt_hashes": {
+   "adjudication": "33c49aa81bd9d38b755a1d32922e11ec28be004cd25e9f6ca5de02c7dc5119a6",
+   "bridge_qa": "6c8dfa4dc2cda3cafba4c1b6e31106d2fcae9ddfc9df0a0effdfbcb39e2d226b",
+   "claim_scope": "16b8f11450ae1af8e3a84fc8e087ae19da9f7103d33e011cc076fca549a3781a",
+   "fidelity": "99d398846d3b73423880b114746546b8a3b07c946bfa702c6296d21d2e3bc942",
+   "label_coverage": "defa8ee62e6bf6ca40f94eb3ac9fb9ab02ddd0f8aedd1b5ce555c15ec5906f13",
+   "label_guard": "317ee39f51e56fdffa848c722e74882eaf4bc8e25e24038fe3dcd1add92ffcaa",
+   "label_qa": "44da21a4f933d76da3ec286adef44194ea1bd2b4f45436d707080da1427bab69",
+   "label_repair": "4faf7d2d9230373231915c10e0d90c91a5f478c227b653930e3b7aa4a18e8975",
+   "link_locator": "981949154d8298e6ec9ec9a725a1ecac658b0ce9705f547799b88ac56d1e12a7",
+   "referent": "fb94b6eab764f510df05bb70b6511a30e43b78e1ca7224d1e5460bdd2b5f9c88"
+  },
+  "run": "ffs-v3.1-33dad485f082af",
+  "subset": "da4ac1dd4c8d",
+  "validation_id": "7f29b3b437b7ded00c071e152ee989d335ca1de98ea00947f74985b58fd680d2"
+ }
+}

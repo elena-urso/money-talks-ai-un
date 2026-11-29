@@ -1,0 +1,94 @@
+# Phase 03H: human adjudication of the 9 TECHNICAL_FAILURE candidates of validation_v4_08b695f85aeb (first applied to validation_v4_62f73468ba3c, whose model replies it reuses).
+# Each failure was deterministic (temperature 0; retry r1 reproduced every error). The decision
+# replaces only the failed model stage; proposals by Claude Code, each approved by the user on 2026-11-23.
+validation_id: 08b695f85aeb9b43cdbd9a3be21601df11202b0446074033ca1931eaca3d3be1
+source_export: f1c5a15e5959
+source_ledger_sha256: 387e364d4ed5541dfbe1d2662848f1949c3829926d9facb069cde396f93d9b6c
+tag: h1
+reviewer: FFS Research (approvazione caso per caso in sessione)
+date: '2026-11-23'
+decisions:
+  - topic_id: S677-D002
+    decision: INCLUDE
+    label: Developing nations face challenges using AI for development
+    segment_ids: [S677-012]
+    claim_sentence_ids: [S677-012#01]
+    ai_anchor_sentence_ids: [S677-012#01]
+    rationale: >-
+      link_locator cited the non-existent sentence S677-012#10. The claim sentence names AI explicitly
+      ("facing challenges in using AI as a development tool"); fidelity SUPPORTED.
+  - topic_id: S746-D002
+    decision: INCLUDE
+    label: Establish comprehensive regulations governing AI
+    segment_ids: [S746-011]
+    claim_sentence_ids: [S746-011#03]
+    ai_anchor_sentence_ids: [S746-011#03]
+    rationale: >-
+      link_locator cited the non-existent sentence S746-011#08. The claim sentence names AI explicitly
+      ("comprehensive regulations governing the use and development of AI"); fidelity SUPPORTED.
+  - topic_id: S579-D001
+    decision: INCLUDE
+    label: AI alone cannot solve world problems without human compassion
+    segment_ids: [S579-009]
+    claim_sentence_ids: [S579-009#05]
+    ai_anchor_sentence_ids: [S579-009#05]
+    rationale: >-
+      fidelity answered SUPPORTED while narrowing the IDs (should have been NEEDS_REVISION). S579-009#05:
+      "The problems of this world cannot be solved by artificial intelligence alone, but by human
+      intelligence and compassion."
+  - topic_id: S316-D002
+    decision: INCLUDE
+    label: Developing countries must not be left behind amid AI advances
+    segment_ids: [S316-005]
+    claim_sentence_ids: [S316-005#06]
+    ai_anchor_sentence_ids: [S316-005#05]
+    rationale: >-
+      Locator and adjudication were positive (anchor S316-005#05); only the label repair failed
+      (12 words with the AI prefix). "Therefore" ties #06 (not being left behind in the digital
+      revolution) to the AI advances of #05.
+  - topic_id: S452-B007-T005
+    decision: EXCLUDE
+    label: null
+    segment_ids: []
+    claim_sentence_ids: []
+    ai_anchor_sentence_ids: []
+    rationale: >-
+      S452-014#01 attributes the adverse effects on children to digital technology, not to AI; the label
+      would misattribute them. AI harm to children is already included as S452-B008-T004 (S452-017#01).
+  - topic_id: S566-D002
+    decision: EXCLUDE
+    label: null
+    segment_ids: []
+    claim_sentence_ids: []
+    ai_anchor_sentence_ids: []
+    rationale: >-
+      Fidelity UNSUPPORTED; segment S566-007 only mentions "revolutionary new technologies" and names no AI.
+      AI promise and risks are already included as S566-D001.
+  - topic_id: S343-B004-T016
+    decision: EXCLUDE
+    label: null
+    segment_ids: []
+    claim_sentence_ids: []
+    ai_anchor_sentence_ids: []
+    rationale: >-
+      Fidelity UNSUPPORTED; S343-006#03 concerns the Summit of the Future and multilateralism, #04 AI;
+      the source does not state a strengthening of the UN system via AI.
+  - topic_id: S649-D003
+    decision: EXCLUDE
+    label: null
+    segment_ids: []
+    claim_sentence_ids: []
+    ai_anchor_sentence_ids: []
+    rationale: >-
+      "Rules, safeguards, and cooperation must keep pace with innovation" concerns emerging technologies in
+      general (AI, cyber, space, robotics in #04); the model's own bridge answer was linked=false. AI as
+      dual-use technology is already included as S649-D001.
+  - topic_id: S649-D004
+    decision: EXCLUDE
+    label: null
+    segment_ids: []
+    claim_sentence_ids: []
+    ai_anchor_sentence_ids: []
+    rationale: >-
+      Same source and reasoning as S649-D003: generic emerging technologies, negative bridge; AI dual-use
+      already included as S649-D001.

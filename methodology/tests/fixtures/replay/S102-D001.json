@@ -1,0 +1,447 @@
+{
+ "calls": [
+  {
+   "attempt": 1,
+   "finish_reason": "stop",
+   "messages_digest": "238c8a0e030111e7cd5051f6199b4a7136b5cf03111def172ae59b08728db656",
+   "preflight": {
+    "counting_backend": "HF Qwen chat template; verify MLX correspondence in pilot",
+    "input_tokens_exact": 661,
+    "minimum_output_tokens": 0,
+    "output_budget": 550,
+    "safety_margin_tokens": 256,
+    "tokenizer": {
+     "mode": "transformers_local",
+     "path": "tokenizers/qwen3.5-9b",
+     "tokenizer_files": [
+      "chat_template.jinja",
+      "merges.txt",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+     ]
+    },
+    "verified_context_tokens": 32768
+   },
+   "raw": "{\n  \"disposition\": \"INCLUDE_REVISED\",\n  \"label\": \"Urgent need for AI regulatory supervisory regime\",\n  \"segment_ids\": [\n    \"S102-013#02\"\n  ],\n  \"claim_sentence_ids\": [\n    \"S102-013#02\"\n  ],\n  \"ai_anchor_sentence_ids\": [\n    \"S102-013#02\"\n  ]\n}",
+   "relative_path": "adjudication_attempt_001.json",
+   "stage": "adjudication",
+   "status": "accepted",
+   "system_digest": "5210c257127cf33aa7b5d2c162a04ab36f0c130ea8a0dce15f8ee101272debe4",
+   "user_digest": "6ca010c1a833a8c80548b4c4f349d18a3dd0570d2750ea777af5b69206d559ec"
+  },
+  {
+   "attempt": 1,
+   "finish_reason": "stop",
+   "messages_digest": "6eb6276fab70fe04c98fd679e2b4d5a5e505995db59dc320d11eb04b716d1590",
+   "preflight": {
+    "counting_backend": "HF Qwen chat template; verify MLX correspondence in pilot",
+    "input_tokens_exact": 5514,
+    "minimum_output_tokens": 0,
+    "output_budget": 500,
+    "safety_margin_tokens": 256,
+    "tokenizer": {
+     "mode": "transformers_local",
+     "path": "tokenizers/qwen3.5-9b",
+     "tokenizer_files": [
+      "chat_template.jinja",
+      "merges.txt",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+     ]
+    },
+    "verified_context_tokens": 32768
+   },
+   "raw": "{\n  \"decision\": \"UNSUPPORTED\",\n  \"label\": null,\n  \"segment_ids\": [],\n  \"claim_sentence_ids\": []\n}",
+   "relative_path": "fidelity_attempt_001.json",
+   "stage": "fidelity",
+   "status": "accepted",
+   "system_digest": "ca1ef22cb2af94b3dbc81e1d151f8ba467a0b52daa35e2f74fad83cafa9ce7eb",
+   "user_digest": "2bda7f8d91fa8aa32c8fd76070ac32134d9c6103cc587317a32ce9cc903bde13"
+  },
+  {
+   "attempt": 1,
+   "finish_reason": "stop",
+   "messages_digest": "a7ccc3f92f1c195a0c8506f86de325d5505574dec644128daec736f8679c2371",
+   "preflight": {
+    "counting_backend": "HF Qwen chat template; verify MLX correspondence in pilot",
+    "input_tokens_exact": 1666,
+    "minimum_output_tokens": 0,
+    "output_budget": 500,
+    "safety_margin_tokens": 256,
+    "tokenizer": {
+     "mode": "transformers_local",
+     "path": "tokenizers/qwen3.5-9b",
+     "tokenizer_files": [
+      "chat_template.jinja",
+      "merges.txt",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+     ]
+    },
+    "verified_context_tokens": 32768
+   },
+   "raw": "{\n  \"decision\": \"UNSUPPORTED\",\n  \"label\": null,\n  \"segment_ids\": [],\n  \"claim_sentence_ids\": []\n}",
+   "relative_path": "fidelity_focused_recheck/fidelity_attempt_001.json",
+   "stage": "fidelity",
+   "status": "accepted",
+   "system_digest": "ca1ef22cb2af94b3dbc81e1d151f8ba467a0b52daa35e2f74fad83cafa9ce7eb",
+   "user_digest": "666b14c4f7d077885b4ac3b59091099734e5988a168182d61652e7b6b6fb7570"
+  },
+  {
+   "attempt": 1,
+   "finish_reason": "stop",
+   "messages_digest": "ee722c3d311390dd7ac9e7025d4a154008452b39ac63b1ed6ef7f92402d3b414",
+   "preflight": {
+    "counting_backend": "HF Qwen chat template; verify MLX correspondence in pilot",
+    "input_tokens_exact": 4769,
+    "minimum_output_tokens": 0,
+    "output_budget": 450,
+    "safety_margin_tokens": 256,
+    "tokenizer": {
+     "mode": "transformers_local",
+     "path": "tokenizers/qwen3.5-9b",
+     "tokenizer_files": [
+      "chat_template.jinja",
+      "merges.txt",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+     ]
+    },
+    "verified_context_tokens": 32768
+   },
+   "raw": "{\n  \"claim_sentence_ids\": [\n    \"S102-013#02\"\n  ],\n  \"ai_anchor_sentence_ids\": [\n    \"S102-013#02\"\n  ]\n}",
+   "relative_path": "link_locator_attempt_001.json",
+   "stage": "link_locator",
+   "status": "accepted",
+   "system_digest": "e5da8f7d05080c886c164ccd7323159500f3e77c9ae0db1ab6a5eb9bea31c304",
+   "user_digest": "a30e60d1384d4f9657a2ed4e1296f41eba18016b6afb285ddbea86efe609ed3a"
+  }
+ ],
+ "candidate": {
+  "label": "Urgent need for AI regulatory supervisory regime",
+  "occurrence_id": "S102-D001",
+  "origin": "discovery",
+  "segment_ids": [
+   "S102-013"
+  ],
+  "speech_id": "S102"
+ },
+ "fixture_version": 1,
+ "recorded_result": {
+  "adjudication": {
+   "ai_anchor_sentence_ids": [
+    "S102-013#02"
+   ],
+   "claim_sentence_ids": [
+    "S102-013#02"
+   ],
+   "disposition": "INCLUDE_ORIGINAL",
+   "label": "Urgent need for AI regulatory supervisory regime",
+   "segment_ids": [
+    "S102-013"
+   ]
+  },
+  "bridges": {},
+  "candidate": {
+   "label": "Urgent need for AI regulatory supervisory regime",
+   "occurrence_id": "S102-D001",
+   "origin": "discovery",
+   "segment_ids": [
+    "S102-013"
+   ],
+   "speech_id": "S102"
+  },
+  "claim_scope": null,
+  "fidelity": {
+   "claim_sentence_ids": [],
+   "decision": "UNSUPPORTED",
+   "label": null,
+   "segment_ids": []
+  },
+  "fidelity_raw": {
+   "claim_sentence_ids": [],
+   "decision": "UNSUPPORTED",
+   "label": null,
+   "segment_ids": []
+  },
+  "final": {
+   "ai_anchor_sentence_ids": [],
+   "claim_sentence_ids": [],
+   "disposition": "EXCLUDE",
+   "label": null,
+   "label_status": "NOT_INCLUDED",
+   "segment_ids": []
+  },
+  "label_coverage": {},
+  "label_guard": null,
+  "label_qa": null,
+  "links": {},
+  "locator": {
+   "ai_anchor_sentence_ids": [
+    "S102-013#02"
+   ],
+   "claim_sentence_ids": [
+    "S102-013#02"
+   ]
+  },
+  "referents": {}
+ },
+ "segments": [
+  {
+   "end_offset": 838,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S102-001",
+   "segment_index": 1,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S102",
+   "start_offset": 0,
+   "text": "I am honoured to represent Sri Lanka at the seventy-seventh session of the General Assembly, which after two years brings together world leaders post-pandemic in this Hall in person. Permit me the honour of congratulating His Excellency Mr. Csaba Korosi on being elected President of the General Assembly at its current session. Sri Lanka looks forward to working closely with him and his team in the year ahead. May I also convey our appreciation to His Excellency Mr. Abdulla Shahid of Maldives for his excellent stewardship of the seventy-sixth session. As a close friend and neighbour of Maldives, we express particular appreciation for his presidency of hope, which gave us renewed optimism and vigour. Building on that, we move to the vision of our new President of finding solutions through solidarity, sustainability and science. "
+  },
+  {
+   "end_offset": 1727,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S102-002",
+   "segment_index": 2,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S102",
+   "start_offset": 838,
+   "text": "Seventy-seven years ago, when the battlefields of the Second World War had fallen silent but their horrors reverberated around the globe, a new world order emerged out of the remains of the old one. And that new world order was manifested by the Charter of the United Nations, developed by 50 nations at the San Francisco Conference. The United Nations is a table at which every State can sit down, a forum where everyone can be heard and where everyone is equally important. That is the concept of multilateralism, and it is a fundamental political principle of diplomacy. It is said that multilateral diplomacy is similar to gardening — you plant, you wait, you sow the seeds, you wait, you trim and you harvest at some point. In multilateralism, we talk to each other, we develop a relationship of trust and confidence and, if something were to come up, you have the base to work from. "
+  },
+  {
+   "end_offset": 2836,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S102-003",
+   "segment_index": 3,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S102",
+   "start_offset": 1727,
+   "text": "The world is facing a multiplicity of complex, interlocking challenges. The far-reaching effects of the pandemic have been further exacerbated by the current global crises. Those vulnerabilities have been aggravated by the devastating consequences of what the Secretary-General has referred to as a “five-alarm global fire”, which has resulted, inter alia, in the triple planetary crisis of climate change, biodiversity loss and rising pollution. We are, in addition, witnessing extreme weather patterns resulting in loss of life, property and habitat, involuntary human displacement and an accompanying food and energy crisis. It is not difficult to imagine that these trends can lead to deepening inequalities, both within and among States. Developing countries and their economies are at extreme risk, with Governments facing debt default and financial collapse due to lack of access to adequate capital, while people face rising poverty, unemployment and hunger. As a consequence, nutrition levels, especially among children, are being affected and their education and intellectual advancement disrupted. "
+  },
+  {
+   "end_offset": 3701,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S102-004",
+   "segment_index": 4,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S102",
+   "start_offset": 2836,
+   "text": "Despite our best efforts, our collective ability to realize the Sustainable Development Goals (SDGs) or even to sustain the gains already achieved is becoming increasingly difficult. It is against that challenging global backdrop that significant changes have taken place in Sri Lanka since the last session of the General Assembly. The external and internal challenges we face provide an opportunity for implementing political, social and economic reforms that will lead to recovery and prosperity for our people. Sri Lanka believes that this is the moment to realize our collective vision for the future — an opportunity to build a more just, sustainable and prosperous future for all Sri Lankans, and to build back better. We look forward to the cooperation and support of the international community, including the United Nations, as we embark on that journey. "
+  },
+  {
+   "end_offset": 4758,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S102-005",
+   "segment_index": 5,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S102",
+   "start_offset": 3701,
+   "text": "Following prolonged social unrest and protests in the country, President Ranil Wickremesinghe, in his maiden speech in Parliament last month stated: “I will implement the social and political reforms requested by the nation”. Those measures include a review of the present procedures, the strengthening of the institutional framework of democratic governance and the adoption of urgent measures to restore long-term economic stability. We have understood that this will be possible only if we engage in strict adherence to fiscal discipline and far-reaching economic and institutional reforms. We are committed to that process. It is envisaged that through the proposed legislative and constitutional amendments, democratic governance will be reinforced with independent oversight institutions and enhanced public scrutiny. Legal and administrative frameworks are being strengthened to ensure transparency, integrity, accountability and inclusivity in providing access to justice. A greater participation of women and youth will be ensured in this process. "
+  },
+  {
+   "end_offset": 5671,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S102-006",
+   "segment_index": 6,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S102",
+   "start_offset": 4758,
+   "text": "We remain cognizant of and acutely sensitive to the events that have taken place in the recent past. The Government is extremely sensitive to the socioeconomic hardships faced by our people. We are pleased to have reached a staff-level understanding with the International Monetary Fund. We have put in place measures to protect the vulnerable segments of society and will endeavour to ensure that these economic reforms have a minimum impact on their lives. Our institutions and society have demonstrated remarkable resilience in the face of very difficult circumstances. We unconditionally recognize the fact that one has a fundamental right to the freedom of expression, which we all treat as sacrosanct. However, it must also be appreciated that this freedom must fall within the constitutional order and be exercised having regard to one’s fundamental duty to express oneself within the confines of the law. "
+  },
+  {
+   "end_offset": 6545,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S102-007",
+   "segment_index": 7,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S102",
+   "start_offset": 5671,
+   "text": "I am pleased to inform the Assembly that Sri Lanka’s nationwide strategy in containing the human health impact of the coronavirus disease has been largely successful as a result of proactive and non-discriminatory measures by the Government and the effective delivery capabilities of our strong healthcare infrastructure. Our vaccination drive exceeded World Health Organization targets. However, as a developing country we were highly vulnerable to the economic fallout of the pandemic. The virus has opened a window to the future that we must exploit, highlighting the importance of multilateral cooperation through global health networks. Permit me to briefly turn to the aspect of climate change. As Sri Lanka is a climate-vulnerable country, climate change has had the potential to adversely impact our socioeconomic progress, as well as food security and livelihoods. "
+  },
+  {
+   "end_offset": 7609,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S102-008",
+   "segment_index": 8,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S102",
+   "start_offset": 6545,
+   "text": "Sri Lanka has pledged to meet the targets of the Paris Agreement on Climate Change and our updated nationally determined contributions (NDC), submitted to the United Nations Framework Convention on Climate Change last year with the aim of reducing emissions to achieve carbon neutrality by 2050. We firmly believe that those commitments should not adversely impact the green economic development objectives. We also appreciate that meeting the NDC targets and executing the corresponding energy transition towards renewable and sustainable energy and energy efficiency measures will require significant climate financing. Members will appreciate that we cannot do that alone. We believe that in tandem with our own efforts, the world’s largest emitters of greenhouse gases must fulfil their commitments and assist developing nations in adaptation and mitigation measures under a common but differentiated framework. We need to work towards a just, sustainable, resilient and inclusive recovery from the adverse impacts of climate change and the energy transition. "
+  },
+  {
+   "end_offset": 8516,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S102-009",
+   "segment_index": 9,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S102",
+   "start_offset": 7609,
+   "text": "Turning to the ocean, members will appreciate that as an island nation, we are acutely concerned about and sensitive to the impact of pollution and climate change on the oceans. With rapidly growing pressure on land resources, the world is turning towards the oceans for sustenance, not only for food security but also as a source of raw materials for industries and energy. We are committed to the sustainable use of the oceans and its resources in consonance with SDG 14. In the General Assembly in May, we were pleased to have led a small but significant nature-based solution to mitigate the impact of climate change that led to the United Nations declaring 1 March as World Seagrass Day. Seagrasses are an important carbon sink and absorb significantly more carbon than tropical rain forests. There is a likelihood that the world will not reach the scheduled milestones to achieve zero hunger by 2030. "
+  },
+  {
+   "end_offset": 9394,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S102-010",
+   "segment_index": 10,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S102",
+   "start_offset": 8516,
+   "text": "It is predicted that food and nutrition security will be at great risk. Sri Lanka is paying serious heed to those warning signs. Sri Lanka supports the sustainable transformation of agriculture to a modernized sector and encourages enhanced food production to ensure food security. Sri Lanka has initiated the national food security programme with the dual objectives of ensuring that no citizen should suffer for the want of food and no child should be a victim of malnutrition. Adequate nutrition is a sine qua non and vital to ensuring that children of all socioeconomic backgrounds can enjoy good health. The provision of quality education and health care for all is at the core of Sri Lanka’s social protection policies and provided the foundation upon which Sri Lanka was able to mitigate the effects of the global learning crisis during the coronavirus disease pandemic. "
+  },
+  {
+   "end_offset": 10398,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S102-011",
+   "segment_index": 11,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S102",
+   "start_offset": 9394,
+   "text": "Rapid conversions to digital systems for the delivery of education threatened universal access, participation and survival in the education system, especially among children of low- income households. Sri Lanka aims to bridge the digital divide and ensure that no child will be left behind. Despite severe challenges, we will endeavour to maintain the significant progress we have made towards achieving the 2030 Agenda on Sustainable Development. Our efforts have placed us in a leading position in the Asia-Pacific region for SDG data availability, thereby enhancing Sri Lanka’s capacity for evidence-informed policymaking for the SDGs in future. We recognize that investment in human capital is indispensable to the future of our country. It is no surprise that Sri Lanka is ranked high in the human development category, occupying rank 73 out of 191 countries globally, and is the highest in the region. Having said that, we are nonetheless concerned that current challenges have disrupted progress. "
+  },
+  {
+   "end_offset": 11340,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S102-012",
+   "segment_index": 12,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S102",
+   "start_offset": 10398,
+   "text": "The Secretary-General has in, a serious warning, made reference to rescuing the Sustainable Development Goals. That warning has been followed by an observation by the United Nations Development Programme, that for the first time in 32 years, the Human Development Index has declined globally for two years consecutively. Let me say a word about global security. Geopolitical tensions among nations have heightened, creating insecurity and polarization among States. Agreed frameworks for arms control, non-proliferation and disarmament have become fragile. At the recently concluded tenth Review Conference of the Parties to the Treaty on the Non-Proliferation of Nuclear Weapons, which remains the centrepiece of the global nuclear disarmament and non-proliferation regime, we were regrettably unable to arrive once again at a consensus outcome. While we address contemporary challenges, we must not forget the lingering issue of Palestine. "
+  },
+  {
+   "end_offset": 12425,
+   "keyword_match": "YES",
+   "matched_expression_ids": [
+    "K001"
+   ],
+   "normalization_version": "identity_v1",
+   "segment_id": "S102-013",
+   "segment_index": 13,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S102",
+   "start_offset": 11340,
+   "text": "While restating Sri Lanka’s consistent and principled position that the Palestinian people have a legitimate and inalienable right to the natural resources in their territory and to statehood, we further recognize the legitimate security concerns of both the Palestinian and the Israeli peoples, and an urgent resolution of the matter, on the basis of United Nations resolutions on the attainment of the two-State solution, needs to be pursued immediately. The absence of a regulatory supervisory regime concerning the use of new technologies in cyberspace and in artificial intelligence needs to be addressed urgently. Their ability to cause large-scale disruption, spread disinformation and undermine scientifically established findings is of real concern and a danger we all face. Sri Lanka, which is implementing the nation’s first information and cybersecurity strategy, has identified the importance of establishing a partnership- based approach to protecting cyberspace in order to confront multinational cyberthreats. I must make a brief reference to the scourge of terrorism. "
+  },
+  {
+   "end_offset": 13354,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S102-014",
+   "segment_index": 14,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S102",
+   "start_offset": 12425,
+   "text": "Sri Lanka was a victim of terrorism for several decades. Terrorists’ choice of targets, methods of financing and radicalization, as well as the use of new technologies as weapons, have been constantly evolving. Legislative measures and law enforcement mechanisms must be put in place to counter radical ideologies leading to violent extremism and to curb the terrorists’ use and abuse of the internet and social media platforms. At the same time, it is necessary to develop the critical thinking capacity of youth, strengthen community bonds, foster a sense of civic responsibility, and build community resilience to mitigate the effects and influences of violent extremist ideology leading to terrorism. As our contribution to maintaining international peace and security, Sri Lanka looks forward to enhancing our participation in United Nations peacekeeping operations with professional men and women to serve as peacekeepers. "
+  },
+  {
+   "end_offset": 14375,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S102-015",
+   "segment_index": 15,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S102",
+   "start_offset": 13354,
+   "text": "I take this opportunity to honour the thousands of men and women who, for decades, have helped countries navigate the difficult path from conflict to peace under the Blue Helmet. We have taken many measures to ensure that Sri Lankan peacekeepers, with a wealth of experience in counterterrorism and counter insurgency operations, are trained and equipped with theoretical and practical knowledge of all necessary functions of peacekeeping, including the promotion and protection of human rights. This is indeed a watershed moment for the international community — a moment of great challenge and opportunity. The complex and interconnected crises that we face cannot be resolved by nations acting on their own. This is an opportunity to demonstrate global solidarity, diplomacy and collective efforts, leveraging the ideas and talents of all of our people and all segments of our society to find transformative solutions that leave no one behind. Multilateralism is a tool for diplomacy that rises above such challenges. "
+  },
+  {
+   "end_offset": 15035,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S102-016",
+   "segment_index": 16,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S102",
+   "start_offset": 14375,
+   "text": "Conflicts, disasters and crises will not stop at passport control. Multilateralism is not without its shortcomings, but undoubtedly it provides a solid framework for resolving contemporary challenges. This, I would say, is the mission of the Assembly, and perhaps the singular reason for which it was established 77 years ago. And that perhaps is the reason why Sri Lanka and many others applied to be Members — to participate, to be visible, to be heard and to embellish the Organization with our own flavours, perspectives, history and knowledge, adding to this fine amalgam and growing from the common work discussions and disputes that we take issue with. "
+  },
+  {
+   "end_offset": 15727,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S102-017",
+   "segment_index": 17,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S102",
+   "start_offset": 15035,
+   "text": "I wind up by citing the observations of one of our late Prime Ministers, who committed Sri Lanka to the way of a socialist democracy, to non-alignment and to an independent foreign policy based on friendship with all countries, irrespective of differing ideological and social systems, when he said: “We have to build up a new society for ourselves; one, as I have said, which best suits the genius of our country. We should like to get some ideas and principles from this side, and some from the other, until a coherent form of society is made up that suits our people, in the context of a changing world today. That is why we do not range ourselves on the side of this power bloc or that.” "
+  },
+  {
+   "end_offset": 16502,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S102-018",
+   "segment_index": 18,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S102",
+   "start_offset": 15727,
+   "text": "Permit me to make the observation that the 193 nations represented here jointly share the responsibility to establish justice, maintain peace and ensure progress in a world that is in trouble as never before. We have a Charter and a formidable body of international law, inclusive of our supreme law of the Constitution of the Republic and other local statutes. We are acutely conscious of the fact that, notwithstanding all these sophistications, multipronged challenges remain. The Government of Sri Lanka is committed to overcoming these challenges. It is to that commitment that Sri Lanka pledges itself today, in the sincere hope that we will exploit the crisis that is at hand, build back better, leaving no one behind, and rise to new horizons of freedom and progress."
+  }
+ ],
+ "source": {
+  "code_sha256": "d4829be156bc3a13a14fd02f8357ed7a71807fcdc720df69883a36e11aa7f11f",
+  "decision_file": "runs/ffs-v3.1-33dad485f082af/03/validation_v4_7f29b3b437b7/subsets/da4ac1dd4c8d/decisions/S102.json",
+  "decision_file_sha256": "52731c6c45d3046b4b78735e6f2aa0d58a4b0180509d54b46717e165b9cf2713",
+  "model": {
+   "base_url": "http://127.0.0.1:1234/v1",
+   "context_verified": true,
+   "max_context_tokens": 32768,
+   "model_id": "qwen35-local",
+   "model_revision": "qwen/qwen3.5-9b@4bit",
+   "safety_margin_tokens": 256,
+   "seed": 42,
+   "temperature": 0.0,
+   "timeout_seconds": 300,
+   "tokenizer_mode": "transformers_local",
+   "tokenizer_path": "tokenizers/qwen3.5-9b",
+   "top_p": 1.0
+  },
+  "prompt_hashes": {
+   "adjudication": "33c49aa81bd9d38b755a1d32922e11ec28be004cd25e9f6ca5de02c7dc5119a6",
+   "bridge_qa": "6c8dfa4dc2cda3cafba4c1b6e31106d2fcae9ddfc9df0a0effdfbcb39e2d226b",
+   "claim_scope": "16b8f11450ae1af8e3a84fc8e087ae19da9f7103d33e011cc076fca549a3781a",
+   "fidelity": "99d398846d3b73423880b114746546b8a3b07c946bfa702c6296d21d2e3bc942",
+   "label_coverage": "defa8ee62e6bf6ca40f94eb3ac9fb9ab02ddd0f8aedd1b5ce555c15ec5906f13",
+   "label_guard": "317ee39f51e56fdffa848c722e74882eaf4bc8e25e24038fe3dcd1add92ffcaa",
+   "label_qa": "44da21a4f933d76da3ec286adef44194ea1bd2b4f45436d707080da1427bab69",
+   "label_repair": "4faf7d2d9230373231915c10e0d90c91a5f478c227b653930e3b7aa4a18e8975",
+   "link_locator": "981949154d8298e6ec9ec9a725a1ecac658b0ce9705f547799b88ac56d1e12a7",
+   "referent": "fb94b6eab764f510df05bb70b6511a30e43b78e1ca7224d1e5460bdd2b5f9c88"
+  },
+  "run": "ffs-v3.1-33dad485f082af",
+  "subset": "da4ac1dd4c8d",
+  "validation_id": "7f29b3b437b7ded00c071e152ee989d335ca1de98ea00947f74985b58fd680d2"
+ }
+}

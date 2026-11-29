@@ -1,0 +1,13 @@
+# Phase 04V, verification r1: human check of the labels of the final dataset (03H pass h2) before phase 04C.
+# No label is revised in r1: the dataset given to 04C is identical to the h2 topics_final.csv (verification
+# result identical_to_source: true). This file records that no revision was applied; it does not state that every
+# label was reviewed. Revisions found by a later manual check go in a new verification (r2), one REVISE_LABEL
+# decision per label, each approved case by case (template: tools/label_review_template.py).
+phase: 04V
+validation_id: 08b695f85aeb9b43cdbd9a3be21601df11202b0446074033ca1931eaca3d3be1
+source_pass: h2
+source_topics_sha256: f2f2668b9b177ba919157e36c9484976142d656ffe12d6c6e2c7ff40157483d2
+tag: r1
+reviewer: FFS Research
+date: '2026-11-25'
+decisions: []

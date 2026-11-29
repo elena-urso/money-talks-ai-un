@@ -1,0 +1,32 @@
+# Phase 04C: macroarguments of the validated AI arguments (sentence embeddings + k-means).
+# Every value here enters the clustering identity: changing one produces a new clustering_<id> folder.
+model: text-embedding-qwen3-embedding-0.6b            # embeds the argument label, 1024 dimensions
+control_model: text-embedding-nomic-embed-text-v1.5    # control only (prefix "clustering: ")
+instruction_main: null                                 # standard: the label alone, no instruction
+instruction_variants:                                  # controls only, never used for the result
+  argument (neutral): "Instruct: Represent the argument about artificial intelligence expressed in this statement\nQuery: "
+  policy theme: "Instruct: Identify the policy theme of this statement about artificial intelligence made at the UN General Assembly\nQuery: "
+text_main: label
+text_control: label + claim sentences
+pca_dims: 20
+k_min: 2
+k_max: 40
+control_k_max: 20                  # controls: enough to see which k the rule picks
+kmeans_n_init: 50
+seed: 0
+bootstrap_reps: 100                # exported levels
+bootstrap_reps_grid: 50            # every k of the grid
+bootstrap_unit: speech             # all arguments of a speech enter or leave a replicate together
+bootstrap_fraction: 0.8
+min_stability: 0.80                # mean ARI 'good' (Steinley 2004)
+min_stability_p10: 0.65            # 10th-percentile ARI at least 'moderate'
+min_group_jaccard: 0.75            # every group 'valid' (Hennig 2007)
+min_cluster_share: 0.05
+selection_rule: >-
+  admissible = mean ARI >= 0.80, 10th-percentile ARI >= 0.65, every group mean Jaccard >= 0.75,
+  smallest group >= 5% of rows; main level = admissible k with the highest null-normalised stability
+  (ties to the larger k). The criteria were defined during the exploratory analysis and then applied
+  unchanged; every k from 2 to 40 and every control variant is reported.
+near_duplicate_cosine: 0.90
+output_levels: [4, 5, 6]           # final datasets are exported for these k (the rule's k must be among them)
+borderline_row_stability: 0.70

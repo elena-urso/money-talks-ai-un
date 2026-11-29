@@ -1,0 +1,1132 @@
+---
+title: "linguistic_analysis_AI_UN_groupwork"
+author: "Elena Urso"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+
+library(tidyverse)
+library(readxl)
+library(tidytext)
+library(ggwordcloud)
+
+setwd("C:/Users/elena/OneDrive/Desktop/magi/foundations of social sciences 1/groupwork/final AI UN/linguistic analysis")
+
+```
+
+## Part 1: Word Frequency Analysis 
+
+Prepare original AI-related sentences and compare word frequencies
+
+```{r part 1}
+
+## STEP 1: Word Frequency Analysis
+
+# 1. Load the original source sentences identified by the LLM.
+arguments <- read_csv("topics_final_macroarguments_k4.csv", show_col_types = FALSE) %>%
+  mutate(year = as.integer(year))
+
+# 2. Load World Bank historical income groups.
+# In Country Analytical History, rows 7+ contain countries;
+# columns 38:41 contain classifications for calendar years 2022:2025.
+income <- read_excel(
+  "OGHIST_2026_10_08.xlsx",
+  sheet = "Country Analytical History",
+  skip = 6,
+  col_names = FALSE
+) %>%
+  select(1, 38:41) %>%
+  set_names(c("country_code", "2022", "2023", "2024", "2025")) %>%
+  pivot_longer(-country_code, names_to = "year", values_to = "income_code") %>%
+  mutate(
+    country_code = str_trim(as.character(country_code)),
+    year = as.integer(year),
+    income_group = recode(
+      income_code,
+      L = "Low income", LM = "Lower-middle income",
+      UM = "Upper-middle income", H = "High income",
+      .default = NA_character_
+    )
+  ) %>%
+  select(country_code, year, income_group)
+
+# 3. Split multi-sentence evidence and count each original source sentence once.
+# We deliberately do NOT tokenize 'topic' or 'macroargument': those are generated labels.
+sentences <- arguments %>%
+  select(speech_id, country_code, year, claim_text) %>%
+  separate_rows(claim_text, sep = "\\s*\\|\\|\\s*") %>%
+  mutate(
+    sentence_id = str_extract(claim_text, "^\\[[^]]+\\]"),
+    text = str_remove(claim_text, "^\\[[^]]+\\]\\s*")
+  ) %>%
+  distinct(speech_id, sentence_id, .keep_all = TRUE) %>%
+  left_join(income, by = c("country_code", "year"))
+
+# 4. Check coverage and remove records with no World Bank income group.
+cat("Argument rows:", nrow(arguments), "\n")
+cat("Unique source sentences:", nrow(sentences), "\n")
+cat("AI-related speeches:", n_distinct(sentences$speech_id), "\n")
+cat("Speeches missing income group:",
+    sentences %>% filter(is.na(income_group)) %>% distinct(speech_id) %>% nrow(), "\n")
+
+sentences <- sentences %>% filter(!is.na(income_group))
+
+# 5. Tokenize original sentences into words; remove stopwords and generic AI terms.
+tokens <- sentences %>%
+  select(speech_id, country_code, year, income_group, text) %>%
+  unnest_tokens(word, text) %>%
+  anti_join(stop_words, by = "word") %>%
+  filter(
+    str_detect(word, "^[a-z]+$"),
+    !word %in% c("ai", "al", "artificial", "intelligence")
+  )
+
+# 6. Normalize by group vocabulary size, so larger groups do not win by default.
+word_freq <- tokens %>%
+  count(income_group, word, name = "n") %>%
+  group_by(income_group) %>%
+  mutate(rate_per_1000 = 1000 * n / sum(n)) %>%
+  ungroup()
+
+# 7. Plot the top 10 words within each income group.
+top_words <- word_freq %>%
+  group_by(income_group) %>%
+  slice_max(rate_per_1000, n = 10, with_ties = FALSE) %>%
+  ungroup()
+
+plot_freq <- ggplot(top_words,
+                    aes(x = reorder_within(word, rate_per_1000, income_group),
+                        y = rate_per_1000)) +
+  geom_col(fill = "#31658A") +
+  facet_wrap(~ income_group, scales = "free_y") +
+  coord_flip() +
+  scale_x_reordered() +
+  labs(title = "Most frequent words in AI-related UN passages",
+       x = NULL, y = "Occurrences per 1,000 retained words") +
+  theme_minimal(base_size = 11)
+
+print(plot_freq)
+
+
+
+# 8. Publication-style word clouds (improved size + white background)
+
+# Select the 55 most frequent words per group
+cloud_data <- word_freq %>%
+  group_by(income_group) %>%
+  slice_max(rate_per_1000, n = 55, with_ties = FALSE) %>%
+  arrange(income_group, desc(rate_per_1000)) %>%
+  mutate(rank_in_group = row_number()) %>%
+  mutate(tone = case_when(
+    rank_in_group <= 12 ~ 1L,
+    rank_in_group <= 24 ~ 2L,
+    rank_in_group <= 38 ~ 3L,
+    TRUE ~ 4L
+  )) %>%
+  ungroup()
+
+# Distinct color palette for each income group
+palettes <- list(
+  "High income" = c("#17324D", "#2E5A7D", "#5B87A7", "#9BB8CC"),
+  "Upper-middle income" = c("#5A3E6E", "#7E5D96", "#A17DB5", "#C5ADD2"),
+  "Lower-middle income" = c("#1E665A", "#3F8A7D", "#6DAA9D", "#A8CBC3"),
+  "Low income" = c("#8A4F2F", "#B06D45", "#C99269", "#DEB79A")
+)
+
+cloud_data$ink <- mapply(
+  function(g, t) palettes[[as.character(g)]][t],
+  cloud_data$income_group,
+  cloud_data$tone,
+  USE.NAMES = FALSE
+)
+
+set.seed(123)
+
+plot_cloud <- ggplot(
+  cloud_data,
+  aes(
+    label = word,
+    size = rate_per_1000,
+    color = ink
+  )
+) +
+  geom_text_wordcloud_area(
+    family = "Georgia",
+    rm_outside = TRUE
+  ) +
+  facet_wrap(~ income_group, ncol = 2) +
+  scale_color_identity(guide = "none") +
+  scale_size_area(
+    max_size = 18,
+    guide = "none"
+  ) +
+  labs(
+    title = "AI-related vocabulary across income groups",
+    subtitle = "Most frequent terms in AI-related UN passages",
+    caption = "Word size reflects frequency within each income group."
+  ) +
+  theme_minimal(base_family = "Georgia") +
+  theme(
+    plot.title = element_text(
+      size = 20, face = "bold",
+      color = "#203449", hjust = 0.5
+    ),
+    plot.subtitle = element_text(
+      size = 11, color = "#667586", hjust = 0.5
+    ),
+    strip.text = element_text(
+      size = 13, face = "bold", color = "#203449"
+    ),
+    panel.grid = element_blank(),
+    panel.background = element_rect(fill = "white", color = NA),
+    plot.background = element_rect(fill = "white", color = NA),
+    strip.background = element_rect(fill = "white", color = NA),
+    panel.spacing = grid::unit(1.4, "lines"),
+    plot.caption = element_text(
+      size = 8.5, color = "#71808C", hjust = 0
+    ),
+    plot.margin = margin(12, 15, 12, 15)
+  )
+
+print(plot_cloud)
+
+ggsave(
+  "ai_wordclouds_paper.png",
+  plot_cloud,
+  width = 13,
+  height = 9,
+  dpi = 400,
+  bg = "white"
+)
+
+
+
+# Optional: save clean inputs and the graph for later steps.
+write_csv(sentences, "ai_source_sentences_with_income.csv")
+write_csv(word_freq, "ai_word_frequencies_by_income.csv")
+ggsave("ai_word_frequencies.png", plot_freq, width = 11, height = 7, dpi = 250)
+
+ggsave(
+  "ai_wordclouds_paper.png",
+  plot_cloud,
+  width = 12,
+  height = 8,
+  dpi = 400,
+  bg = "white"
+)
+
+
+
+```
+
+
+## STEP 2: distinctive words, log-odds ratio
+
+Identify which words are particularly characteristic of high-income countries versus all other income groups, using smoothed log-odds ratios with a Dirichlet prior.
+
+```{r step 2}
+
+# STEP 2: DISTINCTIVE WORDS (LOG-ODDS)
+
+# 1. Create two income groups
+word_counts <- tokens %>%
+  mutate(group = if_else(
+    income_group == "High income", "High", "Other"
+  )) %>%
+  count(word, group, name = "n") %>%
+  pivot_wider(
+    names_from = group,
+    values_from = n,
+    values_fill = 0
+  )
+
+# 2. Total words in each group
+N_high  <- sum(word_counts$High)
+N_other <- sum(word_counts$Other)
+
+# 3. Smoothed log-odds with informative Dirichlet prior
+prior_strength <- 1000
+
+log_odds <- word_counts %>%
+  mutate(
+    total = High + Other,
+    alpha = prior_strength * total / sum(total),
+
+    log_odds_ratio =
+      log((High + alpha) /
+          (N_high - High + prior_strength - alpha)) -
+      log((Other + alpha) /
+          (N_other - Other + prior_strength - alpha)),
+
+    z_score = log_odds_ratio /
+      sqrt(1 / (High + alpha) +
+           1 / (Other + alpha))
+  ) %>%
+  filter(total >= 5) %>%
+  arrange(desc(z_score))
+
+
+# Top 15 words for high-income countries
+top_high <- log_odds %>%
+  slice_max(z_score, n = 15, with_ties = FALSE)
+
+# Top 15 words for other income groups
+top_other <- log_odds %>%
+  slice_min(z_score, n = 15, with_ties = FALSE)
+
+print(top_high)
+print(top_other)
+
+
+# Combine the most distinctive words
+plot_data <- bind_rows(top_high, top_other) %>%
+  mutate(group = if_else(
+    z_score > 0, "High income", "Other income groups"
+  ))
+
+# Plot
+plot_log_odds <- ggplot(
+  plot_data,
+  aes(x = reorder(word, z_score), y = z_score, fill = group)
+) +
+  geom_col(show.legend = FALSE) +
+  coord_flip() +
+  facet_wrap(~ group, scales = "free_y") +
+  labs(
+    title = "Distinctive AI vocabulary by income group",
+    x = NULL,
+    y = "Smoothed log-odds z-score"
+  ) +
+  theme_minimal(base_size = 12)
+
+print(plot_log_odds)
+
+# Save results
+write_csv(log_odds, "ai_log_odds.csv")
+
+ggsave(
+  "ai_distinctive_words.png",
+  plot_log_odds,
+  width = 11, height = 7, dpi = 300
+)
+
+
+```
+
+
+## STEP 3: Jensen–Shannon Distance (JSD), overall difference in vocabulary
+
+Measure how different the overall AI-related vocabularies of high-income and other countries are.
+
+```{r step 3}
+
+
+# STEP 3: JENSEN-SHANNON DISTANCE
+
+# 1. Define the Jensen-Shannon distance function
+js_distance <- function(x, y) {
+
+  # Convert word counts into probabilities
+  p <- x / sum(x)
+  q <- y / sum(y)
+
+  # Average distribution
+  m <- (p + q) / 2
+
+  # Kullback-Leibler divergence
+  kl <- function(a, b) {
+    sum(a[a > 0] * log2(a[a > 0] / b[a > 0]))
+  }
+
+  # Jensen-Shannon distance
+  sqrt(0.5 * kl(p, m) + 0.5 * kl(q, m))
+}
+
+# 2. Compare high-income vs other countries
+js_result <- js_distance(
+  word_counts$High,
+  word_counts$Other
+)
+
+cat("Jensen-Shannon distance:", round(js_result, 4), "\n")
+
+
+# 2.1 Visualize Jensen-Shannon distance
+
+plot_js_single <- ggplot(
+  data.frame(distance = js_result),
+  aes(x = distance, y = 1)
+) +
+  geom_segment(
+    aes(x = 0, xend = distance, yend = 1),
+    linewidth = 2, color = "steelblue"
+  ) +
+  geom_point(size = 6, color = "steelblue") +
+  geom_text(
+    aes(label = round(distance, 3)),
+    vjust = -1.5, size = 5
+  ) +
+  scale_x_continuous(
+    limits = c(0, 1),
+    breaks = seq(0, 1, 0.2)
+  ) +
+  scale_y_continuous(breaks = NULL) +
+  labs(
+    title = "AI Vocabulary Distance by Income Group",
+    subtitle = "High-income vs. other countries",
+    x = "Jensen-Shannon Distance (0 = identical, 1 = maximally different)",
+    y = NULL
+  ) +
+  theme_minimal(base_size = 12)
+
+print(plot_js_single)
+
+ggsave(
+  "ai_js_high_vs_other.png",
+  plot_js_single,
+  width = 9, height = 4, dpi = 300
+)
+
+# 3. Create a word count matrix for all income groups
+counts_4 <- tokens %>%
+  count(word, income_group, name = "n") %>%
+  pivot_wider(
+    names_from = income_group,
+    values_from = n,
+    values_fill = 0
+  )
+
+groups <- setdiff(names(counts_4), "word")
+mat <- as.matrix(counts_4[, groups])
+
+# 4. Calculate pairwise Jensen-Shannon distances
+js_matrix <- matrix(
+  0,
+  nrow = length(groups),
+  ncol = length(groups),
+  dimnames = list(groups, groups)
+)
+
+for (i in seq_along(groups)) {
+  for (j in seq_along(groups)) {
+    js_matrix[i, j] <- js_distance(mat[, i], mat[, j])
+  }
+}
+
+print(round(js_matrix, 3))
+
+# 5. Visualize the distance matrix
+js_plot_data <- as.data.frame(js_matrix) %>%
+  rownames_to_column("group_1") %>%
+  pivot_longer(-group_1,
+               names_to = "group_2",
+               values_to = "distance")
+
+plot_js <- ggplot(
+  js_plot_data,
+  aes(x = group_1, y = group_2, fill = distance)
+) +
+  geom_tile() +
+  geom_text(aes(label = round(distance, 3))) +
+  scale_fill_gradient(low = "white", high = "steelblue") +
+  labs(
+    title = "Vocabulary distance between income groups",
+    x = NULL, y = NULL, fill = "JSD"
+  ) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 35, hjust = 1))
+
+print(plot_js)
+
+ggsave("ai_js_distance_matrix.png",
+       plot_js, width = 9, height = 6, dpi = 300)
+
+write_csv(js_plot_data, "ai_js_distances.csv")
+
+
+```
+
+
+
+## Step 4: Permutation test, significance analysis
+
+We determine whether the vocabulary difference between high-income and other countries (measured by Jensen–Shannon distance in Step 3) is statistically significant.
+
+We'll randomly shuffle income-group classifications 1,000 times and compare the resulting distances with the observed one.
+
+Importantly, we'll keep all speeches from the same country together and preserve the years represented in the sample.
+
+```{r step 4}
+
+
+# STEP 4: PERMUTATION TEST
+
+# 1. Create a speech-by-word count matrix
+speech_words <- tokens %>%
+  count(speech_id, word, name = "n")
+
+word_matrix <- xtabs(
+  n ~ speech_id + word,
+  data = speech_words
+)
+
+# 2. Speech metadata in the same order as the matrix
+speech_meta <- tokens %>%
+  distinct(speech_id, country_code, year, income_group) %>%
+  slice(match(rownames(word_matrix), speech_id))
+
+# 3. Record which years each country appears in
+country_meta <- speech_meta %>%
+  distinct(country_code, year) %>%
+  arrange(country_code, year) %>%
+  group_by(country_code) %>%
+  summarise(
+    year_pattern = paste(year, collapse = "-"),
+    .groups = "drop"
+  )
+
+# 4. Original country-year income classifications
+income_lookup <- speech_meta %>%
+  distinct(country_code, year, income_group) %>%
+  transmute(
+    donor_country = country_code,
+    year,
+    perm_group = income_group
+  )
+
+# 5. Function to calculate JSD from the word matrix
+calculate_js <- function(is_high) {
+  high <- colSums(word_matrix[is_high, , drop = FALSE])
+  other <- colSums(word_matrix[!is_high, , drop = FALSE])
+
+  js_distance(high, other)
+}
+
+# Observed distance (should match Step 3)
+observed_js <- calculate_js(
+  speech_meta$income_group == "High income"
+)
+
+cat("Observed JSD:", round(observed_js, 4), "\n")
+
+
+# 6. Function for one permutation
+permute_once <- function() {
+
+  # Shuffle countries within the same year pattern
+  shuffled <- country_meta %>%
+    group_by(year_pattern) %>%
+    mutate(
+      donor_country = sample(country_code, n())
+    ) %>%
+    ungroup() %>%
+    select(country_code, donor_country)
+
+  # Assign the shuffled income classifications
+  permuted <- speech_meta %>%
+    select(speech_id, country_code, year) %>%
+    left_join(shuffled, by = "country_code") %>%
+    left_join(
+      income_lookup,
+      by = c("donor_country", "year")
+    )
+
+  # Recalculate Jensen-Shannon distance
+  calculate_js(permuted$perm_group == "High income")
+}
+
+# 7. Run 1,000 permutations
+set.seed(123)
+B <- 1000
+
+null_js <- replicate(B, permute_once())
+
+# 8. Calculate the permutation p-value
+p_value <- (sum(null_js >= observed_js) + 1) / (B + 1)
+
+cat("Permutation p-value:", round(p_value, 4), "\n")
+
+
+# 9. Plot permutation distribution
+plot_perm <- ggplot(
+  data.frame(distance = null_js),
+  aes(x = distance)
+) +
+  geom_histogram(
+    bins = 30,
+    fill = "steelblue",
+    color = "white"
+  ) +
+  geom_vline(
+    xintercept = observed_js,
+    color = "red",
+    linetype = "dashed",
+    linewidth = 1.2
+  ) +
+  labs(
+    title = "Permutation Test: AI Vocabulary Differences",
+    subtitle = paste0(
+      "Observed JSD = ", round(observed_js, 3),
+      " | p-value = ", round(p_value, 4)
+    ),
+    x = "Jensen-Shannon Distance",
+    y = "Number of permutations"
+  ) +
+  theme_minimal(base_size = 12)
+
+print(plot_perm)
+
+# Save results
+ggsave(
+  "ai_permutation_test.png",
+  plot_perm,
+  width = 9, height = 5, dpi = 300
+)
+
+write_csv(
+  tibble(permuted_jsd = null_js),
+  "ai_permutation_results.csv"
+)
+
+
+# Publication-style Jensen-Shannon distance matrix
+
+income_order <- c(
+  "High income",
+  "Upper-middle income",
+  "Lower-middle income",
+  "Low income"
+)
+
+matrix_data <- js_plot_data %>%
+  mutate(
+    x = match(group_1, income_order),
+    y = 5 - match(group_2, income_order),
+    diagonal = group_1 == group_2,
+    shade = if_else(diagonal, NA_real_, distance),
+    label = if_else(diagonal, "—",
+                    sprintf("%.3f", distance)),
+    text_ink = if_else(
+      !diagonal & distance > 0.77,
+      "#FFFFFF", "#23374B"
+    )
+  )
+
+# Annotation for the ONLY tested comparison
+test_label <- paste0(
+  "HIGH vs. ALL OTHERS\n",
+  "(pooled comparison)\n\n",
+  "JSD = ", sprintf("%.3f", js_result), "*\n",
+  "Permutation p = ", sprintf("%.4f", p_value),
+  "\n\n* Significant at 10%\n",
+  "Not significant at 5%"
+)
+
+plot_js_paper <- ggplot(
+  matrix_data,
+  aes(x = x, y = y)
+) +
+  geom_tile(
+    aes(fill = shade),
+    width = 0.95, height = 0.95,
+    color = "white", linewidth = 1.2
+  ) +
+  geom_text(
+    aes(label = label, color = text_ink),
+    family = "Georgia",
+    size = 4.4
+  ) +
+  scale_color_identity() +
+  scale_fill_gradient(
+    low = "#E8F1F6",
+    high = "#265779",
+    limits = c(0, 0.85),
+    breaks = c(0, 0.2, 0.4, 0.6, 0.8),
+    na.value = "#F2F4F6",
+    name = "JSD"
+  ) +
+  annotate(
+    "segment",
+    x = 4.65, xend = 4.65,
+    y = 0.55, yend = 4.45,
+    color = "#CCD6DF", linewidth = 0.5
+  ) +
+  annotate(
+    "label",
+    x = 5.75, y = 2.5,
+    label = test_label,
+    family = "Georgia",
+    size = 3.7,
+    color = "#203449",
+    fill = "#F4F7FA",
+    label.size = 0,
+    lineheight = 1.25
+  ) +
+  scale_x_continuous(
+    breaks = 1:4,
+    labels = income_order,
+    limits = c(0.5, 7.1),
+    expand = c(0, 0)
+  ) +
+  scale_y_continuous(
+    breaks = 1:4,
+    labels = rev(income_order),
+    limits = c(0.5, 4.5),
+    expand = c(0, 0)
+  ) +
+  coord_fixed() +
+  labs(
+    title = "Lexical distance across income groups",
+    subtitle = "Jensen-Shannon distance in AI-related UN passages",
+    x = NULL, y = NULL,
+    caption = paste(
+      "Pairwise distances are descriptive.",
+      "Significance refers only to the pooled comparison.",
+      "1,000 country-level permutations."
+    )
+  ) +
+  theme_minimal(base_family = "Georgia", base_size = 11) +
+  theme(
+    panel.grid = element_blank(),
+    plot.title = element_text(
+      size = 17, face = "bold", color = "#203449"
+    ),
+    plot.subtitle = element_text(
+      size = 10, color = "#667586"
+    ),
+    axis.text.x = element_text(
+      angle = 35, hjust = 1, color = "#33485D"
+    ),
+    axis.text.y = element_text(color = "#33485D"),
+    plot.caption = element_text(
+      size = 8, color = "#667586", hjust = 0
+    ),
+    legend.position = "bottom",
+    plot.margin = margin(15, 20, 15, 15)
+  )
+
+print(plot_js_paper)
+
+ggsave(
+  "ai_js_matrix_p_paper.png",
+  plot_js_paper,
+  width = 12,
+  height = 7,
+  dpi = 400,
+  bg = "white"
+)
+
+
+```
+
+## STEP 5: Yearly Jensen-Shannon Distance + significance, High Income vs. Others
+
+```{r step 5}
+# STEP 5: YEARLY JENSEN-SHANNON DISTANCE
+
+set.seed(123)
+B_yearly <- 1999
+
+yearly_test <- function(df) {
+
+  # Country-level income classification for this year
+  countries <- df %>%
+    distinct(country_code, income_group)
+
+  # Country-by-word count matrix
+  counts <- df %>%
+    count(country_code, word, name = "n")
+
+  W <- xtabs(n ~ country_code + word, data = counts)
+
+  # Align income labels with matrix rows
+  is_high <- countries$income_group[
+    match(rownames(W), countries$country_code)
+  ] == "High income"
+
+  n_countries <- nrow(W)
+  n_high <- sum(is_high)
+  n_other <- n_countries - n_high
+
+  if (n_high == 0 || n_other == 0) {
+    return(tibble(
+      year = unique(df$year),
+      jsd = NA_real_,
+      p_value = NA_real_,
+      n_high = n_high,
+      n_other = n_other,
+      method = "Not testable"
+    ))
+  }
+
+  # Calculate distance for any assignment
+  calc_js <- function(high_group) {
+    high <- colSums(W[high_group, , drop = FALSE])
+    other <- colSums(W[!high_group, , drop = FALSE])
+
+    js_distance(high, other)
+  }
+
+  observed <- calc_js(is_high)
+
+  # Exact permutation for small samples (2022)
+  if (n_countries <= 10) {
+
+    assignments <- combn(
+      n_countries, n_high, simplify = FALSE
+    )
+
+    null_js <- sapply(assignments, function(idx) {
+      calc_js(seq_len(n_countries) %in% idx)
+    })
+
+    p <- mean(null_js >= observed - 1e-12)
+    method <- "Exact permutation"
+
+  } else {
+
+    # Monte Carlo permutation for larger samples
+    null_js <- replicate(B_yearly, {
+      idx <- sample.int(n_countries, n_high)
+      calc_js(seq_len(n_countries) %in% idx)
+    })
+
+    p <- (sum(null_js >= observed - 1e-12) + 1) /
+      (B_yearly + 1)
+
+    method <- "Monte Carlo permutation"
+  }
+
+  tibble(
+    year = unique(df$year),
+    jsd = observed,
+    p_value = p,
+    n_high = n_high,
+    n_other = n_other,
+    method = method
+  )
+}
+
+# Run separate tests for each year
+yearly_results <- purrr::map_dfr(
+  split(tokens, tokens$year),
+  yearly_test
+) %>%
+  arrange(year) %>%
+  mutate(
+    p_holm = p.adjust(p_value, method = "holm"),
+    stars = case_when(
+      p_value < 0.01 ~ "***",
+      p_value < 0.05 ~ "**",
+      p_value < 0.10 ~ "*",
+      TRUE ~ ""
+    ),
+    significance = if_else(
+      p_value < 0.01,
+      "Significant at 1%",
+      "Not significant"
+    )
+  )
+
+print(yearly_results)
+
+write_csv(
+  yearly_results,
+  "ai_yearly_jsd_results.csv"
+)
+
+
+# YEARLY JSD: ACADEMIC-STYLE TIME SERIES
+
+plot_data <- yearly_results %>%
+  mutate(
+    p_label = paste0(
+      "p = ", sprintf("%.3f", p_value), stars
+    ),
+    n_label = paste0(
+      "H = ", n_high, " | Other = ", n_other
+    ),
+    label_y = pmin(jsd + 0.07, 0.97)
+  )
+
+plot_js_yearly <- ggplot(
+  plot_data,
+  aes(x = year, y = jsd)
+) +
+  geom_line(
+    color = "#8DA3B5",
+    linewidth = 0.9
+  ) +
+  geom_point(
+    aes(fill = significance),
+    shape = 21,
+    size = 4.5,
+    stroke = 1,
+    color = "#203449"
+  ) +
+  geom_text(
+    aes(y = label_y, label = p_label),
+    family = "serif",
+    size = 4,
+    color = "#203449"
+  ) +
+  geom_text(
+    aes(label = n_label),
+    y = 0.07,
+    family = "serif",
+    size = 3.2,
+    color = "#667586"
+  ) +
+  scale_fill_manual(
+    values = c(
+      "Significant at 1%" = "#31658A",
+      "Not significant" = "white"
+    )
+  ) +
+  scale_x_continuous(
+    breaks = 2022:2025
+  ) +
+  scale_y_continuous(
+    limits = c(0, 1),
+    breaks = seq(0, 1, 0.2)
+  ) +
+  labs(
+    title = "Lexical divergence across income groups",
+    subtitle = paste(
+      "Annual Jensen-Shannon distance:",
+      "high-income vs. other countries"
+    ),
+    x = "Year",
+    y = "Jensen-Shannon distance",
+    fill = NULL,
+    caption = paste(
+      "Country-level permutations within each year.",
+      "2022: exact test; later years: 1,999 permutations.",
+      "\n* p < 0.10; ** p < 0.05; *** p < 0.01.",
+      "Unadjusted p-values."
+    )
+  ) +
+  theme_classic(
+    base_family = "serif",
+    base_size = 12
+  ) +
+  theme(
+    plot.title = element_text(
+      size = 17,
+      face = "bold",
+      color = "#203449"
+    ),
+    plot.subtitle = element_text(
+      size = 11,
+      color = "#667586"
+    ),
+    legend.position = "bottom",
+    legend.text = element_text(size = 10),
+    plot.caption = element_text(
+      size = 9,
+      color = "#667586",
+      hjust = 0
+    ),
+    panel.grid.major.y = element_line(
+      color = "#E8EDF2",
+      linewidth = 0.3
+    ),
+    plot.background = element_rect(
+      fill = "white",
+      color = NA
+    )
+  )
+
+print(plot_js_yearly)
+
+ggsave(
+  "ai_js_yearly_paper.png",
+  plot_js_yearly,
+  width = 10,
+  height = 6,
+  dpi = 400,
+  bg = "white"
+)
+
+
+```
+
+
+## STEP 6: testing the change in JSD 2023-2025
+Using cluster bootstrap country-wise to estimate the uncertainty in the JSD variation of step 5
+
+```{r step 6}
+
+# STEP 6: TESTING THE CHANGE IN JSD (2023-2025)
+
+# 1. Prepare country-level word counts
+change_data <- tokens %>%
+  filter(year %in% c(2023, 2025)) %>%
+  mutate(group = if_else(
+    income_group == "High income", "High", "Other"
+  )) %>%
+  count(country_code, year, group, word, name = "n")
+
+countries <- sort(unique(change_data$country_code))
+vocab <- sort(unique(change_data$word))
+N <- length(countries)
+
+# 2. Construct country-word matrices
+make_matrix <- function(yr, grp) {
+  d <- change_data %>%
+    filter(year == yr, group == grp)
+
+  Matrix::sparseMatrix(
+    i = match(d$country_code, countries),
+    j = match(d$word, vocab),
+    x = d$n,
+    dims = c(N, length(vocab))
+  )
+}
+
+H23 <- make_matrix(2023, "High")
+O23 <- make_matrix(2023, "Other")
+H25 <- make_matrix(2025, "High")
+O25 <- make_matrix(2025, "Other")
+
+# 3. Calculate JSD with country weights
+weighted_js <- function(weights, H, O) {
+  h <- as.numeric(crossprod(weights, H))
+  o <- as.numeric(crossprod(weights, O))
+
+  if (sum(h) == 0 || sum(o) == 0) return(NA_real_)
+  js_distance(h, o)
+}
+
+# 4. Observed change
+obs23 <- weighted_js(rep(1, N), H23, O23)
+obs25 <- weighted_js(rep(1, N), H25, O25)
+
+delta_obs <- obs25 - obs23
+
+cat("JSD 2023:", round(obs23, 4), "\n")
+cat("JSD 2025:", round(obs25, 4), "\n")
+cat("Observed change:", round(delta_obs, 4), "\n")
+
+# 5. Cluster bootstrap: resample entire countries
+set.seed(123)
+B_change <- 2000
+
+boot_delta <- replicate(B_change, {
+  sampled <- sample.int(N, N, replace = TRUE)
+  weights <- tabulate(sampled, nbins = N)
+
+  d23 <- weighted_js(weights, H23, O23)
+  d25 <- weighted_js(weights, H25, O25)
+
+  d25 - d23
+})
+
+boot_delta <- boot_delta[is.finite(boot_delta)]
+
+# 6. Confidence intervals and approximate p-value
+ci95 <- quantile(boot_delta, c(0.025, 0.975))
+ci90 <- quantile(boot_delta, c(0.05, 0.95))
+
+p_boot <- min(
+  1,
+  2 * min(mean(boot_delta >= 0),
+          mean(boot_delta <= 0))
+)
+
+cat("95% CI:", round(ci95, 4), "\n")
+cat("90% CI:", round(ci90, 4), "\n")
+cat("Approx. bootstrap p-value:",
+    round(p_boot, 4), "\n")
+
+
+# 7. Visualize the bootstrap distribution
+
+plot_change <- ggplot(
+  data.frame(delta = boot_delta),
+  aes(x = delta)
+) +
+  geom_histogram(
+    bins = 35,
+    fill = "#8EABC0",
+    color = "white"
+  ) +
+  geom_vline(
+    xintercept = 0,
+    linetype = "dashed",
+    color = "#B24B4B",
+    linewidth = 1
+  ) +
+  geom_vline(
+    xintercept = delta_obs,
+    color = "#203F59",
+    linewidth = 1.2
+  ) +
+  labs(
+    title = "Change in lexical divergence, 2023-2025",
+    subtitle = paste0(
+      "Observed change = ", round(delta_obs, 3),
+      " | Bootstrap p ≈ ", round(p_boot, 3)
+    ),
+    x = "Change in Jensen-Shannon distance (2023 - 2025)",
+    y = "Bootstrap replications",
+    caption = paste(
+      "2,000 country-level bootstrap replications.",
+      "Dashed line indicates zero change.",
+      "Solid line indicates observed change."
+    )
+  ) +
+  theme_classic(base_family = "serif", base_size = 12)
+
+print(plot_change)
+
+ggsave(
+  "ai_jsd_change_bootstrap.png",
+  plot_change,
+  width = 9,
+  height = 5.5,
+  dpi = 400,
+  bg = "white"
+)
+
+
+# 8. ROBUSTNESS CHECK: MATCH COUNTRY SAMPLE SIZES
+
+# Identify countries in each year/group
+id23H <- which(Matrix::rowSums(H23) > 0)
+id23O <- which(Matrix::rowSums(O23) > 0)
+id25H <- which(Matrix::rowSums(H25) > 0)
+id25O <- which(Matrix::rowSums(O25) > 0)
+
+# Check that 2025 has enough countries
+stopifnot(
+  length(id25H) >= length(id23H),
+  length(id25O) >= length(id23O)
+)
+
+# Randomly reduce 2025 to 2023 group sizes
+set.seed(456)
+
+matched_2025 <- replicate(2000, {
+  h <- sample(id25H, length(id23H))
+  o <- sample(id25O, length(id23O))
+
+  js_distance(
+    as.numeric(Matrix::colSums(H25[h, , drop = FALSE])),
+    as.numeric(Matrix::colSums(O25[o, , drop = FALSE]))
+  )
+})
+
+cat("Original JSD 2023:", round(obs23, 3), "\n")
+cat("Original JSD 2025:", round(obs25, 3), "\n")
+cat("Median matched JSD 2025:",
+    round(median(matched_2025), 3), "\n")
+cat("Share of matched 2025 distances below 2023:",
+    round(mean(matched_2025 < obs23), 3), "\n")
+
+
+```
+

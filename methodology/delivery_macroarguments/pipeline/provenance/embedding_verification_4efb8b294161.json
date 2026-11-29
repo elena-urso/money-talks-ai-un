@@ -1,0 +1,7 @@
+{
+  "cache_matches_server": true,
+  "identical": 30,
+  "max_abs_difference": 0.0,
+  "model": "text-embedding-qwen3-embedding-0.6b",
+  "texts": 30
+}

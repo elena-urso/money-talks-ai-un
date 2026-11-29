@@ -1,0 +1,66 @@
+# Research configuration of the speech-analysis pipeline (phases 01 -> 02 -> 03R -> 03V -> 03H).
+# Phases 01-02 freeze this file into runs/<run_id>/01/; the run ID is a hash of it, of the input files
+# and of the phase 01-02 code. The model section must stay identical to reuse recorded model replies.
+architecture:
+  name: Speech-first discovery and validation of AI references in UN General Debate speeches
+  version: "3.1"
+  status: exploratory_2022_2025_screening_provisional
+
+research:
+  question: >-
+    Which substantive references to artificial intelligence are made in United Nations
+    General Debate speeches from 2022 through 2025?
+  scope: >-
+    Identify each substantively distinct AI-related point actually articulated in each complete
+    screened-in speech, with an observational label and verbatim, source-linked evidence.
+  corpus: UN_General_Debate_2022_2025
+
+input:
+  csv: data/discorsi_2025.csv
+  id_column: speech_id
+  text_column: text
+  expected_rows: 767
+
+screening:
+  expressions_file: data/screening_expressions.csv
+  expression_count: 100
+  vocabulary_version: provisional_100_v1
+  vocabulary_provenance: >-
+    PROVISIONAL list authored for executable scaffolding. The architecture specifies
+    100 fixed expressions but does not provide their authoritative inventory.
+    Replace with the agreed fixed 100 expressions before confirmatory replication.
+  matcher_version: regex_word_boundary_v1
+  case_sensitive: false
+  selection_rule: at_least_one_expression_in_complete_speech
+  exploratory_reference_candidates: 92
+
+segmentation:
+  language: en
+  library: spacy_blank_en_sentencizer
+  version: spacy_sentencizer_160word_v1
+  target_words: 160
+  preserve_original_offsets: true
+  normalization: identity_v1
+  id_format: "{speech_id}-{index:03d}"
+
+discovery:
+  prompt: prompts/03_discovery_system.txt
+  prompt_version: whole_speech_intraspeech_v1
+  label_max_words: 10
+
+model:
+  base_url: http://127.0.0.1:1234/v1
+  model_id: qwen35-local
+  model_revision: qwen/qwen3.5-9b@4bit
+  temperature: 0.0
+  top_p: 1.0
+  seed: 42
+  timeout_seconds: 300
+  max_context_tokens: 32768
+  context_verified: true
+  tokenizer_mode: transformers_local
+  tokenizer_path: tokenizers/qwen3.5-9b
+  safety_margin_tokens: 256
+
+outputs:
+  root: runs

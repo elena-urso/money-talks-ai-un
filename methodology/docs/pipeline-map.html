@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Speech Pipeline Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: one lane per pipeline phase, stacked top to bottom. Each lane = rail (phase code + actor icon)
+   + a dark code strip (command, module, functions) + a centred flowchart. Lanes open one at a time. */
+:root {
+  --bg: #f3f5f9; --lane: #ffffff; --ink: #172033; --text: #2b364c; --muted: #4a566e; --line: #26324a; --hair: #dde3ec;
+  --py-blue: #2f6db5; --py-yellow: #ffd43b; --py-fill: #fff8d9; --py-ink: #1d3f72;
+  --qw: #6d4ae0; --qw-fill: #efeafd; --qw-ink: #3b2391;
+  --hu: #e0457f; --hu-fill: #fde8f0; --hu-ink: #8c1a46;
+  --ok: #1e9a62; --ok-fill: #dcf3e7; --ok-ink: #0d4a2e;
+  --out: #64748b; --out-fill: #eef1f5;
+  --code-bg: #1b2333; --code-ink: #e8edf6; --code-dim: #9fb0c9; --code-fn: #ffd43b;
+  --on-qw: #ffffff;
+  --focus: #6d4ae0;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --f-code: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1420; --lane: #161d2b; --ink: #eef2f9; --text: #d5dcea; --muted: #b3bdd0; --line: #c6d0e0; --hair: #2a3447;
+  --py-blue: #6ea4e8; --py-yellow: #f5c931; --py-fill: #2a2614; --py-ink: #f5d76e;
+  --qw: #a68bff; --qw-fill: #251d42; --qw-ink: #d2c6ff;
+  --hu: #ff7aa8; --hu-fill: #3a1a29; --hu-ink: #ffc2d8;
+  --ok: #45c98b; --ok-fill: #15382a; --ok-ink: #b6f0d2;
+  --on-qw: #170d3a; --out: #94a3b8; --out-fill: #232c3b; --code-bg: #0b0f18; --code-ink: #e8edf6; --code-dim: #8d9bb3; --code-fn: #f5c931;
+  --focus: #a68bff; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f1420; --lane: #161d2b; --ink: #eef2f9; --text: #d5dcea; --muted: #b3bdd0; --line: #c6d0e0; --hair: #2a3447;
+  --py-blue: #6ea4e8; --py-yellow: #f5c931; --py-fill: #2a2614; --py-ink: #f5d76e;
+  --qw: #a68bff; --qw-fill: #251d42; --qw-ink: #d2c6ff;
+  --hu: #ff7aa8; --hu-fill: #3a1a29; --hu-ink: #ffc2d8;
+  --ok: #45c98b; --ok-fill: #15382a; --ok-ink: #b6f0d2;
+  --on-qw: #170d3a; --out: #94a3b8; --out-fill: #232c3b; --code-bg: #0b0f18; --code-ink: #e8edf6; --code-dim: #8d9bb3; --code-fn: #f5c931;
+  --focus: #a68bff; color-scheme: dark }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.5; }
+[hidden] { display: none !important; }
+::selection { background: color-mix(in srgb, var(--qw) 28%, transparent); color: var(--ink); }
+.flowwrap { scrollbar-color: color-mix(in srgb, var(--ink) 30%, transparent) transparent; scrollbar-width: thin; }
+svg.i { width: 1.15em; height: 1.15em; flex: none; vertical-align: -0.2em; }
+.page { max-width: 1100px; margin: 0 auto; padding-block: 32px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.6rem, 3.6vw, 2.4rem); line-height: 1.1; letter-spacing: -0.01em; margin: 0 0 10px; text-wrap: balance; max-width: 22ch; }
+.lede { color: var(--text); margin: 0 0 20px; max-width: 64ch; font-size: 16px; }
+.bar { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; margin-bottom: 22px;
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 10px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn { font: 600 14px var(--f-body); color: var(--ink); background: var(--lane); border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); border-radius: 5px; padding: 8px 15px; cursor: pointer; }
+.btn:not(:disabled):hover { border-color: var(--ink); }
+.btn.primary { background: var(--qw); border-color: var(--qw); color: var(--on-qw); }
+.btn.primary:not(:disabled):hover { border-color: var(--qw); filter: brightness(1.08); }
+.btn:disabled { opacity: .5; cursor: default; }
+.progress { display: inline-flex; gap: 5px; align-items: center; margin-left: 6px; }
+.progress i { width: 18px; height: 5px; border-radius: 3px; background: var(--hair); }
+.progress i.on { background: var(--c); }
+.key { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13.5px; color: var(--text); }
+.key span { display: inline-flex; align-items: center; gap: 7px; }
+.key b { font-weight: 700; color: var(--ink); }
+
+/* lanes */
+.lanes { display: grid; }
+.lane { scroll-margin-top: 96px; display: grid; grid-template-columns: 172px minmax(0, 1fr); background: var(--lane); border: 1px solid var(--hair); border-radius: 6px; overflow: hidden; }
+.rail { padding: 20px 18px; display: grid; align-content: start; gap: 8px; background: color-mix(in srgb, var(--c) 7%, var(--lane)); border-right: 1px solid color-mix(in srgb, var(--c) 35%, var(--hair)); }
+.rail .code { font-family: var(--f-display); font-weight: 800; font-size: 40px; line-height: 1; letter-spacing: -0.02em; color: var(--c); }
+.rail .name { font-family: var(--f-display); font-weight: 700; font-size: 19px; line-height: 1.2; margin: 0; hyphens: auto; overflow-wrap: break-word; }
+.rail .who { display: flex; flex-wrap: wrap; gap: 6px; }
+.actor { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 600; border-radius: 4px; padding: 2px 8px 2px 5px; }
+.actor.py { background: var(--py-fill); color: var(--py-ink); box-shadow: inset 0 0 0 1.5px var(--py-blue); }
+.actor.qw { background: var(--qw-fill); color: var(--qw-ink); box-shadow: inset 0 0 0 1.5px var(--qw); }
+.actor.hu { background: var(--hu-fill); color: var(--hu-ink); box-shadow: inset 0 0 0 1.5px var(--hu); }
+.actor.ok { background: var(--ok-fill); color: var(--ok-ink); box-shadow: inset 0 0 0 1.5px var(--ok); }
+.lane[data-actor="py"] { --c: var(--py-blue); }
+.lane[data-actor="qw"] { --c: var(--qw); }
+.lane[data-actor="hu"] { --c: var(--hu); }
+.lane[data-actor="ok"] { --c: var(--ok); }
+.body { display: grid; min-width: 0; }
+
+/* code strip: how this phase maps onto the code base */
+.codebar { background: var(--code-bg); color: var(--code-ink); font-family: var(--f-code); font-size: 13px; padding: 9px 16px; display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; }
+.codebar .cmd { color: var(--code-dim); }
+.codebar .cmd b { color: var(--code-ink); font-weight: 500; }
+.codebar .file { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: #fff; border-bottom: 1px solid rgba(255,255,255,.35); padding: 1px 0; }
+.codebar .fn { color: var(--code-fn); }
+.codebar .sep { color: var(--code-dim); }
+.flowwrap { padding: 22px 18px 24px; overflow-x: auto; }
+.flow { display: grid; justify-items: center; min-width: 660px; }
+.gap { display: grid; justify-items: center; padding-top: 4px; }
+.gap::before { content: ""; width: 2px; height: 22px; background: var(--line); opacity: .55; }
+.gap::after { content: ""; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 7px solid var(--line); opacity: .55; }
+.gap .lab { order: -1; font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 3px; background: var(--lane); padding: 0 6px; }
+@media (max-width: 720px) {
+  .lane { grid-template-columns: minmax(0, 1fr); }
+  .rail { border-right: 0; border-bottom: 1px solid color-mix(in srgb, var(--c) 35%, var(--hair)); grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 14px; }
+  .rail .code { font-size: 32px; grid-row: span 2; }
+}
+
+/* shapes */
+.pill { background: var(--ink); color: var(--bg); border-radius: 999px; padding: 11px 24px; font-weight: 600; text-align: center; }
+.box { background: var(--lane); color: var(--ink); border: 1.5px solid var(--line); border-radius: 4px; padding: 12px 15px 13px; width: 250px; font: inherit; text-align: left; }
+.box.wide { width: 340px; }
+button.box { cursor: pointer; }
+.box h3 { font-family: var(--f-display); font-size: 16.5px; font-weight: 700; margin: 0; text-align: center; }
+.box .rule { border: 0; border-top: 1.5px dotted currentColor; opacity: .4; margin: 8px 6px 9px; }
+.box ul { margin: 0; padding-left: 1.1em; display: grid; gap: 3px; font-size: 13.5px; color: var(--text); line-height: 1.4; }
+.box li::marker { color: var(--bx, var(--line)); }
+.box .num { display: block; text-align: center; font-family: var(--f-display); font-size: 26px; font-weight: 800; color: inherit; font-variant-numeric: tabular-nums; margin-top: 6px; line-height: 1.1; }
+.box .num small { font-family: var(--f-body); font-size: 13px; font-weight: 600; }
+.box.py { background: var(--py-fill); border-color: var(--py-blue); --bx: var(--py-blue); }
+.box.py h3, .box.py .num { color: var(--py-ink); }
+.box.qw { background: var(--qw-fill); border-color: var(--qw); --bx: var(--qw); }
+.box.qw h3, .box.qw .num { color: var(--qw-ink); }
+.box.hu { background: var(--hu-fill); border-color: var(--hu); --bx: var(--hu); }
+.box.hu h3, .box.hu .num { color: var(--hu-ink); }
+.box.ok { background: var(--ok-fill); border-color: var(--ok); --bx: var(--ok); }
+.box.ok h3, .box.ok .num { color: var(--ok-ink); }
+.box.out { background: var(--out-fill); border-color: var(--out); border-style: dashed; --bx: var(--out); }
+.box.out h3, .box.out .num { color: var(--ink); }
+.box .tagline { display: flex; justify-content: center; margin-bottom: 6px; }
+.diamond { width: 228px; height: 134px; background: var(--py-yellow); color: #1d3f72; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  display: grid; place-items: center; text-align: center; font-family: var(--f-display); font-weight: 700; font-size: 15px; padding: 0 44px; line-height: 1.3; }
+.diamond small { display: block; font-family: var(--f-body); font-weight: 600; font-size: 12.5px; margin-top: 3px; }
+.diamond-wrap { position: relative; }
+.diamond.hu { width: 360px; height: 190px; background: var(--hu-fill); color: var(--hu-ink); padding: 0 86px; font-size: 15px; }
+.diamond-line { position: relative; display: grid; place-items: center; }
+.diamond-line::before { content: ""; position: absolute; inset: 0; background: var(--hu); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.diamond-line .diamond { position: relative; clip-path: polygon(50% 1.2%, 98.8% 50%, 50% 98.8%, 1.2% 50%); }
+.flow.row { grid-auto-flow: column; justify-content: center; align-items: center; justify-items: stretch; min-width: 836px; }
+.hgap { position: relative; width: 44px; height: 2px; background: var(--line); opacity: .6; }
+.hgap::after { content: ""; position: absolute; right: -1px; top: -5px; border-top: 6px solid transparent; border-bottom: 6px solid transparent; border-left: 8px solid var(--line); }
+.hgap span { position: absolute; bottom: 7px; left: 50%; transform: translateX(-50%); font-size: 12px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.box.mid { width: 264px; }
+.flow.row > .box:first-child { width: 220px; }
+.diamond-wrap .badge { position: absolute; top: 6px; left: 50%; transform: translateX(-50%); }
+
+.decide { display: grid; grid-template-columns: 250px 54px auto 54px 250px; align-items: center; }
+.decide .h { position: relative; height: 2px; background: var(--line); opacity: .75; }
+.decide .h span { position: absolute; top: -22px; left: 0; right: 0; text-align: center; font-size: 13px; font-weight: 700; color: var(--ink); }
+.decide .h.toL::before { content: ""; position: absolute; left: -1px; top: -5px; border-top: 6px solid transparent; border-bottom: 6px solid transparent; border-right: 8px solid var(--line); }
+.decide .h.toR::after { content: ""; position: absolute; right: -1px; top: -5px; border-top: 6px solid transparent; border-bottom: 6px solid transparent; border-left: 8px solid var(--line); }
+
+.branch { display: grid; position: relative; padding-block: 24px; gap: 0 14px; }
+.branch::before, .branch::after { content: ""; position: absolute; height: 2px; background: var(--line); opacity: .55; left: var(--edge); right: var(--edge); }
+.branch::before { top: 0; }
+.branch::after { bottom: 0; }
+.branch > div { display: grid; justify-items: center; align-content: start; position: relative; }
+.branch > div::before, .branch > div::after { content: ""; position: absolute; height: 24px; width: 2px; background: var(--line); opacity: .55; left: calc(50% - 1px); }
+.branch > div::before { top: -24px; }
+.branch > div::after { bottom: -24px; }
+.blab { font-size: 13.5px; font-weight: 700; margin: 0 0 7px; color: var(--ink); background: var(--lane); padding: 0 6px; position: relative; z-index: 1; }
+
+.link { display: grid; justify-items: center; height: 34px; }
+.link::before { content: ""; width: 2px; height: 26px; background: var(--line); opacity: .4; }
+.link::after { content: ""; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 8px solid var(--line); opacity: .4; }
+
+/* 03V checks, grouped by the question they answer */
+.toggle { display: flex; margin: 10px auto 0; align-items: center; gap: 6px; font: 600 13.5px var(--f-body); color: var(--qw-ink); background: transparent; border: 1px solid var(--qw); border-radius: 5px; padding: 5px 12px; cursor: pointer; }
+.toggle:hover { background: color-mix(in srgb, var(--qw) 10%, transparent); }
+.toggle .chev { transition: transform .2s ease; }
+.toggle[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.checks { margin: 14px 0 2px; display: grid; }
+.group { padding: 11px 0 12px; border-top: 1px solid color-mix(in srgb, var(--qw) 30%, transparent); }
+.group h4 { margin: 0 0 7px; font-family: var(--f-display); font-size: 13.5px; font-weight: 700; color: var(--ink); }
+.group ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.group li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; align-items: start; font-size: 13px; color: var(--text); line-height: 1.35; }
+.group li b { color: var(--ink); }
+.dot { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 700 12px var(--f-body); background: var(--qw); color: #fff; }
+.dot.py { background: var(--py-yellow); color: var(--py-blue); box-shadow: inset 0 0 0 1.5px var(--py-blue); }
+.dot.warn { background: var(--out); }
+.opt { font-size: 12px; font-weight: 600; color: var(--qw-ink); background: var(--qw-fill); border-radius: 4px; padding: 0 5px; margin-left: 4px; }
+
+button.box.cue { outline: 2px solid var(--c); outline-offset: 3px; }
+button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+footer { margin-top: 30px; font-size: 13.5px; color: var(--text); max-width: 78ch; }
+.box ul.c { list-style: none; padding-left: 0; text-align: center; }
+.box ul.g { gap: 5px; }
+.box ul.g li { display: flex; justify-content: space-between; gap: 12px; }
+.box ul.g b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.box .key { display: block; text-align: right; font-size: 12px; color: var(--text); margin: 6px 0 0; }
+.what { margin: 0; padding: 14px max(22px, calc(100% - 86ch)) 18px 22px; border-top: 1px solid var(--hair); font-size: 13.5px; line-height: 1.5; color: var(--text); }
+.what b { color: var(--ink); }
+.finale { margin-top: 34px; background: var(--lane); border: 1px solid var(--hair); border-radius: 6px; overflow: hidden; border-top: 4px solid var(--ok); }
+.finale-head { padding: 20px 24px 14px; }
+.finale-head h2 { margin: 0 0 6px; font-family: var(--f-display); font-size: 22px; font-weight: 700; color: var(--ink); }
+.finale-head p { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--text); max-width: 92ch; }
+.finale-frame { display: block; width: 100%; height: 740px; border: 0; border-top: 1px solid var(--hair); background: #fff; }
+.finale-open { display: inline-block; margin: 10px 24px 16px; font-size: 13.5px; font-weight: 600; color: var(--py-ink); }
+footer code { font-family: var(--f-code); font-size: .9em; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lane[data-new] { animation: open .5s cubic-bezier(.2, .7, .2, 1) both; }
+  .link[data-new] { animation: drawY .3s ease-out both; transform-origin: top; }
+  .lane[data-new] .codebar { animation: rise .4s ease both; animation-delay: 80ms; }
+  .lane[data-new] .flow > * { animation: rise .45s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(160ms + var(--i, 0) * 85ms); }
+  .lane[data-new] .gap::before { animation: drawY .28s ease-out both; animation-delay: inherit; transform-origin: top; }
+  .lane[data-new] .branch::before, .lane[data-new] .branch::after, .lane[data-new] .decide .h { animation: drawX .35s ease-out both; animation-delay: inherit; }
+  @keyframes open { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+  @keyframes drawY { from { transform: scaleY(0); } to { transform: none; } }
+  @keyframes drawX { from { transform: scaleX(0); } to { transform: none; } }
+  button.box.cue { animation: cue 1.4s cubic-bezier(.2, .7, .2, 1) 2 .6s; }
+  @keyframes cue { 50% { outline-offset: 6px; outline-color: color-mix(in srgb, var(--c) 60%, transparent); } }
+  .btn, .toggle { transition: transform .15s ease; }
+  .btn:not(:disabled):active, .toggle:active { transform: scale(.97); }
+  .progress i { transition: background-color .3s ease; }
+  .checks:not([hidden]) .group { animation: rise .35s ease both; animation-delay: calc(var(--i, 0) * 70ms); }
+}
+</style>
+</head>
+<body>
+<!-- Icons. Python: simplified two-snake mark. Qwen: a stylised "Q", not the official logo. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-py" viewBox="0 0 24 24"><path fill="#3776AB" d="M11.9 2C7 2 7.3 4.1 7.3 4.1v2.2h4.7v.7H5.4S2 6.6 2 11.9s3 5.1 3 5.1h1.8v-2.5s-.1-3 2.9-3h4.9s2.8 0 2.8-2.7V4.5S17.8 2 11.9 2zM9.2 3.5a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8z"/><path fill="#FFD43B" d="M12.1 22c4.9 0 4.6-2.1 4.6-2.1v-2.2H12v-.7h6.6s3.4.4 3.4-4.9-3-5.1-3-5.1h-1.8v2.5s.1 3-2.9 3H9.4s-2.8 0-2.8 2.7v4.3S6.2 22 12.1 22zm2.7-1.5a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8z"/></symbol>
+  <symbol id="i-qw" viewBox="0 0 24 24"><path fill="#6D4AE0" d="M12 1.5l9.1 5.25v10.5L12 22.5l-9.1-5.25V6.75z"/><circle cx="11.6" cy="11.6" r="4.6" fill="none" stroke="#fff" stroke-width="2.3"/><path d="M14.4 14.4l3 3" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/></symbol>
+  <symbol id="i-hu" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#E0457F"/><circle cx="12" cy="8.6" r="3.2" fill="#fff"/><path d="M5.8 18.6c.9-3.3 3.4-5.2 6.2-5.2s5.3 1.9 6.2 5.2" fill="#fff"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#1E9A62"/><path d="M7 12.4l3.3 3.3L17.2 8.8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-term" viewBox="0 0 24 24"><path d="M4 7l5 5-5 5M11 17h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="page">
+  <h1>From 767 speeches to 505 AI topics and 4 macroarguments</h1>
+  <p class="lede">How the pipeline finds every substantive reference to artificial intelligence in the UN General Debate, 2022 to 2025. It opens at phase 01: choose <b>Next step</b>, or the highlighted box, to follow the speeches through each phase. The dark strip in each phase shows the command and the Python file that run it.</p>
+
+  <div class="bar">
+    <div class="btns">
+      <button class="btn primary" id="next" type="button">Next step</button>
+      <button class="btn" id="all" type="button">Show all</button>
+      <button class="btn" id="reset" type="button">Start again</button>
+      <span class="progress" id="progress" role="img"></span>
+    </div>
+    <div class="key">
+      <span><svg class="i"><use href="#i-py"/></svg><b>Python</b> deterministic code</span>
+      <span><svg class="i"><use href="#i-qw"/></svg><b>Qwen</b> local language model</span>
+      <span><svg class="i"><use href="#i-hu"/></svg><b>Person</b> written decisions</span>
+      <span><svg class="i"><use href="#i-ok"/></svg><b>Result</b></span>
+    </div>
+  </div>
+
+  <div class="lanes" id="lanes">
+
+    <section class="lane" data-actor="py" data-step="1">
+      <div class="rail"><span class="code">01</span><h2 class="name">Freeze</h2>
+        <span class="who"><span class="actor py"><svg class="i"><use href="#i-py"/></svg>Python</span></span></div>
+      <div class="body">
+        <div class="codebar"><span class="cmd"><svg class="i"><use href="#i-term"/></svg> run.py --phase <b>01</b></span>
+          <span class="file"><svg class="i"><use href="#i-file"/></svg>ffs/core.py</span><span class="fn">Project.freeze()</span></div>
+        <div class="flowwrap"><div class="flow">
+          <div class="pill">767 UN General Debate speeches, 2022–2025</div>
+          <div class="gap"></div>
+          <button class="box py" type="button" data-advance>
+            <h3>Fix the inputs</h3><hr class="rule">
+            <ul><li>Hashes the configuration, the input files and the code</li><li>The hashes form the run ID</li><li>Any change creates a new run; nothing is overwritten</li></ul>
+          </button>
+        </div></div>
+        <p class="what">Before anything runs, Python records the configuration, the input file of 767 speeches, the 100 screening expressions and the code of phases 01–02, and turns their hashes into a run ID. Every later output is stored under that ID. Changing any input or any line of that code creates a new run instead of overwriting this one.</p>
+      </div>
+    </section>
+
+    <div class="link" data-step="2" hidden></div>
+    <section class="lane" data-actor="py" data-step="2" hidden>
+      <div class="rail"><span class="code">02</span><h2 class="name">Screening</h2>
+        <span class="who"><span class="actor py"><svg class="i"><use href="#i-py"/></svg>Python</span></span></div>
+      <div class="body">
+        <div class="codebar"><span class="cmd"><svg class="i"><use href="#i-term"/></svg> run.py --phase <b>02</b></span>
+          <span class="file"><svg class="i"><use href="#i-file"/></svg>ffs/preprocess.py</span><span class="fn">match_full_speech()</span><span class="sep">with</span><span class="file"><svg class="i"><use href="#i-file"/></svg>data/screening_expressions.csv</span></div>
+        <div class="flowwrap"><div class="flow">
+          <div class="decide">
+            <div class="box out"><h3>Not analysed</h3><hr class="rule"><ul><li>No expression found</li><li>Never sent to the model</li></ul><span class="num">582</span></div>
+            <div class="h toL"><span>no</span></div>
+            <div class="diamond-wrap"><div class="diamond"><div>At least 1 of 100 expressions?<small>in the complete speech</small></div></div></div>
+            <div class="h toR"><span>yes</span></div>
+            <button class="box py" type="button" data-advance><h3>Selected</h3><hr class="rule"><ul><li>2022: 5 speeches</li><li>2023: 46</li><li>2024: 61</li><li>2025: 73</li></ul><span class="num">185</span></button>
+          </div>
+        </div></div>
+        <p class="what">Each complete speech is searched for the 100 AI-related expressions, as whole words and ignoring case. A speech is selected if at least one expression appears anywhere in it: 185 of the 767. The other 582 are never sent to the model, and the selection is not revisited later.</p>
+      </div>
+    </section>
+
+    <div class="link" data-step="3" hidden></div>
+    <section class="lane" data-actor="py" data-step="3" hidden>
+      <div class="rail"><span class="code">02</span><h2 class="name">Segmentation</h2>
+        <span class="who"><span class="actor py"><svg class="i"><use href="#i-py"/></svg>Python</span></span></div>
+      <div class="body">
+        <div class="codebar"><span class="cmd"><svg class="i"><use href="#i-term"/></svg> run.py --phase <b>02</b></span>
+          <span class="file"><svg class="i"><use href="#i-file"/></svg>ffs/preprocess.py</span><span class="fn">segment_candidate()</span><span class="sep">·</span><span class="file"><svg class="i"><use href="#i-file"/></svg>ffs/refinement.py</span><span class="fn">evidence_units()</span></div>
+        <div class="flowwrap"><div class="flow">
+          <button class="box py wide" type="button" data-advance>
+            <h3>Number every sentence</h3><hr class="rule">
+            <ul><li>Each speech is cut into segments of about 160 words</li><li>Every sentence gets an ID, for example <b>S316-005#06</b> = speech S316, segment 005, sentence 06</li><li>Evidence is later cited by ID and copied word for word</li></ul>
+            <span class="num">2,854 <small>segments</small></span>
+          </button>
+        </div></div>
+        <p class="what">The 185 selected speeches are cut into segments of about 160 words at sentence boundaries, and every sentence gets a stable ID such as S316-005#06 (speech, segment, sentence). From here on the model only points to IDs; Python copies the exact text, so evidence cannot be invented.</p>
+      </div>
+    </section>
+
+    <div class="link" data-step="4" hidden></div>
+    <section class="lane" data-actor="qw" data-step="4" hidden>
+      <div class="rail"><span class="code">03R</span><h2 class="name">Candidate inventory</h2>
+        <span class="who"><span class="actor qw"><svg class="i"><use href="#i-qw"/></svg>Qwen</span><span class="actor py"><svg class="i"><use href="#i-py"/></svg>checks</span></span></div>
+      <div class="body">
+        <div class="codebar"><span class="cmd"><svg class="i"><use href="#i-term"/></svg> run.py --phase <b>03R</b></span>
+          <span class="file"><svg class="i"><use href="#i-file"/></svg>ffs/refinement.py</span><span class="fn">Workflow.discovery()</span><span class="fn">Workflow.recover()</span><span class="sep">model client</span><span class="file"><svg class="i"><use href="#i-file"/></svg>ffs/qwen.py</span></div>
+        <div class="flowwrap"><div class="flow">
+          <div class="box qw wide"><h3>Three independent readings</h3><hr class="rule"><ul><li>Qwen proposes AI assertions with a short label</li><li>Python checks the format and every ID</li></ul></div>
+          <div class="gap"></div>
+          <div class="branch" style="grid-template-columns: repeat(3, 214px); --edge: 107px;">
+            <div><span class="blab">D: the whole speech</span><div class="box qw" style="width:214px"><ul><li>One reading of the complete text</li></ul><span class="num">382</span></div></div>
+            <div><span class="blab">B: every block</span><div class="box qw" style="width:214px"><ul><li>2 segments plus a neighbour on each side</li><li>Looks for omissions</li></ul><span class="num">255</span></div></div>
+            <div><span class="blab">R: every AI sentence</span><div class="box qw" style="width:214px"><ul><li>Each sentence naming AI, re-read alone</li></ul><span class="num">72</span></div></div>
+          </div>
+          <div class="gap"></div>
+          <button class="box py" type="button" data-advance><h3>Candidates</h3><hr class="rule"><ul><li>Every one goes to validation</li></ul><span class="num">709</span></button>
+        </div></div>
+        <p class="what">Qwen, running locally, proposes candidate AI topics in three passes: the whole speech, every block of two segments with their neighbours, and every sentence that names AI. Each call is independent and must answer in JSON, which Python checks. Result: 709 candidates.</p>
+      </div>
+    </section>
+
+    <div class="link" data-step="5" hidden></div>
+    <section class="lane" data-actor="qw" data-step="5" hidden>
+      <div class="rail"><span class="code">03V</span><h2 class="name">Validation</h2>
+        <span class="who"><span class="actor qw"><svg class="i"><use href="#i-qw"/></svg>Qwen</span><span class="actor py"><svg class="i"><use href="#i-py"/></svg>decides</span></span></div>
+      <div class="body">
+        <div class="codebar"><span class="cmd"><svg class="i"><use href="#i-term"/></svg> run.py --phase <b>03V</b></span>
+          <span class="file"><svg class="i"><use href="#i-file"/></svg>ffs/validation.py</span><span class="fn">validate_one()</span><span class="fn">final_disposition()</span><span class="fn">export()</span><span class="sep">prompts</span><span class="file"><svg class="i"><use href="#i-file"/></svg>prompts/03_validation_*_v4.txt</span></div>
+        <div class="flowwrap"><div class="flow">
+          <div class="box qw wide">
+            <h3>Up to 10 narrow checks per candidate</h3><hr class="rule">
+            <ul><li>Each check is a separate call with one task</li><li>Qwen picks sentence IDs; Python copies the text</li><li>Python, not the model, makes the decision</li></ul>
+            <button class="toggle" type="button" id="toggleChecks" aria-expanded="false" aria-controls="checks"><span id="toggleText">Show the checks</span><span class="chev" aria-hidden="true">▾</span></button>
+            <div class="checks" id="checks" hidden>
+              <div class="group"><h4>1. Is the candidate faithful to the speech?</h4><ol>
+                <li><span class="dot">a</span><span><b>Fidelity.</b> Does the source say what the label says, and in which sentences? A negative answer is checked a second time.</span></li></ol></div>
+              <div class="group"><h4>2. Which sentences, and are they about AI?</h4><ol>
+                <li><span class="dot">b</span><span><b>Locator.</b> Finds the claim sentences and the sentences that name AI.</span></li>
+                <li><span class="dot">c</span><span><b>Claim scope.</b> Separates the claim from context sentences.<span class="opt">only if a and b disagree</span></span></li>
+                <li><span class="dot">d</span><span><b>Referent.</b> For a claim without "AI": what does "it" or "this" refer to?</span></li>
+                <li><span class="dot">e</span><span><b>Bridge.</b> Is that claim linked to the nearest sentence naming AI?</span></li></ol></div>
+              <div class="group"><h4>3. Include or exclude?</h4><ol>
+                <li><span class="dot">f</span><span><b>Adjudication.</b> Qwen proposes include or exclude.</span></li>
+                <li><span class="dot py"><svg class="i"><use href="#i-py"/></svg></span><span><b>Inclusion rule.</b> Python decides with 6 conditions, including at least one sentence that names AI explicitly.</span></li></ol></div>
+              <div class="group"><h4>4. Is the label right?</h4><ol>
+                <li><span class="dot">g</span><span><b>Label check.</b> At most 10 words and names AI; a rejected label is repaired.</span></li>
+                <li><span class="dot">h</span><span><b>Label guard.</b> Faithful to the AI point only, nothing added.</span></li>
+                <li><span class="dot">i</span><span><b>Label coverage.</b> One check per claim sentence: nothing important left out.</span></li></ol></div>
+              <div class="group"><ol>
+                <li><span class="dot warn">!</span><span>Any check that gets <b>3 invalid replies</b> in a row ends in a technical failure (9 cases), never in a silent exclusion.</span></li></ol></div>
+            </div>
+          </div>
+          <div class="gap"></div>
+          <div class="decide">
+            <div class="box out"><h3>Excluded</h3><hr class="rule"><ul><li>The inclusion rule is not met</li></ul><span class="num">174</span></div>
+            <div class="h toL"><span>no</span></div>
+            <div class="diamond-wrap"><div class="diamond"><div>Inclusion rule met?<small>final_disposition()</small></div></div></div>
+            <div></div><div></div>
+          </div>
+          <div class="gap"><span class="lab">yes</span></div>
+          <div class="decide">
+            <div class="box out"><h3>Label not verified</h3><hr class="rule"><ul><li>The rule is met</li><li>No label passed the guard and coverage checks</li></ul><span class="num">51</span></div>
+            <div class="h toL"><span>no</span></div>
+            <div class="diamond-wrap"><div class="diamond"><div>Label verified?<small>up to 3 proposals</small></div></div></div>
+            <div class="h toR"><span>yes</span></div>
+            <div class="box ok"><h3>Included</h3><hr class="rule"><ul><li>Label kept, or rewritten and verified, or original confirmed</li></ul><span class="num">475</span></div>
+          </div>
+          <div class="gap"><span class="lab">51 unverified labels and 9 technical failures</span></div>
+          <button class="box py" type="button" data-advance><h3>Left for a person</h3><hr class="rule"><ul><li>Cases the model could not resolve</li></ul><span class="num">60</span></button>
+        </div></div>
+        <p class="what">Each candidate goes through up to ten narrow Qwen checks: is the label faithful, which sentences state the claim, which one names AI, do pronouns refer to AI, is the label precise. Python then applies the inclusion rule; a positive answer from the model is never enough on its own.</p>
+      </div>
+    </section>
+
+    <div class="link" data-step="6" hidden></div>
+    <section class="lane" data-actor="hu" data-step="6" hidden>
+      <div class="rail"><span class="code">03H</span><h2 class="name">Human check</h2>
+        <span class="who"><span class="actor hu"><svg class="i"><use href="#i-hu"/></svg>Person</span><span class="actor py"><svg class="i"><use href="#i-py"/></svg>checks</span></span></div>
+      <div class="body">
+        <div class="codebar"><span class="cmd"><svg class="i"><use href="#i-term"/></svg> run.py --phase <b>03H</b> --decisions …</span>
+          <span class="file"><svg class="i"><use href="#i-file"/></svg>ffs/human_adjudication.py</span><span class="fn">adjudicate()</span><span class="fn">check_include()</span><span class="sep">decisions</span><span class="file"><svg class="i"><use href="#i-file"/></svg>adjudication/h1.yaml, h2.yaml</span><span class="sep">final check</span><span class="file"><svg class="i"><use href="#i-file"/></svg>ffs/verification.py</span><span class="file"><svg class="i"><use href="#i-file"/></svg>adjudication/verification_r2.yaml</span></div>
+        <div class="flowwrap"><div class="flow">
+          <div class="box hu wide">
+            <h3>One written decision per case</h3><hr class="rule">
+            <ul><li>Only the cases 03V could not close</li><li>Decision and reason in a versioned file</li><li>Python re-applies the inclusion rule</li></ul>
+          </div>
+          <div class="gap"></div>
+          <div class="branch" style="grid-template-columns: repeat(2, 250px); --edge: 125px;">
+            <div><span class="blab">h1: technical failures</span><div class="box hu"><span class="num">9</span><ul class="c"><li>4 included</li><li>5 excluded</li></ul></div></div>
+            <div><span class="blab">h2: unverified labels</span><div class="box hu"><span class="num">51</span><ul class="c"><li>30 included</li><li>21 excluded (mostly duplicates)</li></ul></div></div>
+          </div>
+          <div class="gap"><span class="lab">34 more included, 26 more excluded</span></div>
+          <div class="box py"><h3>Every candidate decided</h3><hr class="rule"><ul class="c"><li>509 included · 200 excluded</li></ul><span class="num">709</span></div>
+          <div class="gap"><span class="lab">506 topics</span></div>
+          <div class="diamond-line"><div class="diamond hu"><span>Final human check<small>all labels re-read · 7 inaccurate labels rewritten · 1 duplicate removed (Malta)</small></span></div></div>
+          <div class="gap"></div>
+          <button class="box py" type="button" data-advance><h3>Dataset for 04C</h3><hr class="rule"><ul class="c"><li>changes.csv lists every edit</li></ul><span class="num">505</span></button>
+        </div></div>
+        <p class="what">A person decides the 60 cases the validation could not close: 9 technical failures, where the model kept giving invalid answers, and 51 candidates whose label could not be verified (files h1, h2). The check ends with a final reading of every label against its sentences: 7 inaccurate labels are rewritten and one duplicate row (Malta) drops out. Every decision and its reason are in versioned files; Python re-applies the rules.</p>
+      </div>
+    </section>
+
+    <div class="link" data-step="7" hidden></div>
+    <section class="lane" data-actor="py" data-step="7" hidden>
+      <div class="rail"><span class="code">04C</span><h2 class="name">Macro&shy;arguments</h2>
+        <span class="who"><span class="actor qw"><svg class="i"><use href="#i-qw"/></svg>Qwen embedding</span><span class="actor py"><svg class="i"><use href="#i-py"/></svg>Python</span><span class="actor hu"><svg class="i"><use href="#i-hu"/></svg>names</span></span></div>
+      <div class="body">
+        <div class="codebar"><span class="cmd"><svg class="i"><use href="#i-term"/></svg> run.py --phase <b>04C</b> --validation …</span>
+          <span class="file"><svg class="i"><use href="#i-file"/></svg>ffs/clustering.py</span><span class="fn">prepare()</span><span class="fn">analyse()</span><span class="file"><svg class="i"><use href="#i-file"/></svg>ffs/embedding.py</span><span class="sep">names</span><span class="file"><svg class="i"><use href="#i-file"/></svg>adjudication/macroarguments_r2.yaml</span></div>
+        <div class="flowwrap"><div class="flow row">
+          <div class="box qw"><h3>Label → vector</h3><hr class="rule"><ul><li>Qwen3-Embedding 0.6B, local</li><li>1024 numbers, reduced to 20 (PCA)</li><li>Cached; 30/30 equal to the model</li></ul></div>
+          <div class="hgap"></div>
+          <div class="box py mid"><h3>k-means, k = 2…40</h3><hr class="rule"><ul><li>Refit on 80% of the speeches, 50–100 times</li><li>Kept if ARI ≥ 0.80, each group Jaccard ≥ 0.75, no tiny group</li><li>k = 2, 3, 4 pass; k ≥ 5 fail</li><li>k = 4: most stable vs random data, ARI 0.91</li></ul><span class="num">4 <small>groups</small></span></div>
+          <div class="hgap"></div>
+          <div class="box hu mid"><h3>Names (human)</h3><hr class="rule"><ul class="g"><li><span>AI for development and economic opportunity</span><b>142 · 0.93</b></li><li><span>Risks and threats of AI</span><b>136 · 0.99</b></li><li><span>Global and multilateral governance of AI</span><b>120 · 0.88</b></li><li><span>Human-centred, ethical and inclusive AI</span><b>107 · 0.93</b></li></ul><span class="key">topics · Jaccard</span></div>
+        </div></div>
+        <p class="what">Each label becomes a vector with a local embedding model; the vectors are reduced to 20 dimensions and grouped with k-means for every k from 2 to 40. A k is accepted only if its groups come back when part of the speeches is left out. The rule picks k = 4; a person only gives the groups their names.</p>
+      </div>
+    </section>
+
+  </div>
+
+  <section class="finale" aria-labelledby="finale-title">
+    <div class="finale-head">
+      <h2 id="finale-title">The 4 macroarguments, in 3D</h2>
+      <p>Each point is one of the 505 AI topics, placed by the meaning of its label and coloured by its group (k = 4).
+         Drag to rotate, scroll to zoom, hover a point to read its label, country and year; click a name in the legend to hide or show a group.
+         The axes are a 3D projection for display only: the groups were computed in 20 dimensions.</p>
+    </div>
+    <iframe class="finale-frame" scrolling="no" src="macroarguments_3d_k4.html" title="Interactive 3D view of the 505 AI topics in 4 macroarguments" loading="lazy"></iframe>
+    <a class="finale-open" href="macroarguments_3d_k4.html" target="_blank" rel="noopener">Open full screen</a>
+  </section>
+
+</div>
+
+<script>
+const lanes = [...document.querySelectorAll(".lane")];
+const links = [...document.querySelectorAll(".link")];
+const total = lanes.length;
+let shown = 1;
+const nextBtn = document.getElementById("next"), progress = document.getElementById("progress");
+const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+progress.innerHTML = lanes.map(l => `<i style="--c: var(--${{py: "py-blue", qw: "qw", hu: "hu", ok: "ok"}[l.dataset.actor]})"></i>`).join("");
+lanes.forEach(l => [...l.querySelector(".flow").children].forEach((c, i) => c.style.setProperty("--i", i)));
+document.querySelectorAll(".checks .group").forEach((g, i) => g.style.setProperty("--i", i));
+
+// Count a revealed number up from zero; any words after it (in <small>) stay in place.
+function countUp(el) {
+  const node = el.firstChild;
+  if (!node || node.nodeType !== 3 || calm()) return;
+  const m = node.textContent.match(/^([\d,]+)(\s*)$/);
+  if (!m) return;
+  const target = Number(m[1].replace(/,/g, "")), t0 = performance.now() + 250, dur = 700;
+  const step = now => {
+    const p = Math.max(0, Math.min(1, (now - t0) / dur)), eased = 1 - Math.pow(1 - p, 3);
+    node.textContent = Math.round(target * eased).toLocaleString("en-US") + m[2];
+    if (p < 1) requestAnimationFrame(step); else node.textContent = m[1] + m[2];
+  };
+  requestAnimationFrame(step);
+}
+
+function render(animate) {
+  lanes.forEach((lane, i) => {
+    const visible = i < shown, isNew = visible && lane.hidden;
+    [lane, links.find(l => l.dataset.step === lane.dataset.step)].forEach(el => {
+      if (!el) return;
+      if (isNew && animate) el.setAttribute("data-new", ""); else el.removeAttribute("data-new");
+      el.hidden = !visible;
+    });
+    if (isNew && animate) lane.querySelectorAll(".num").forEach(countUp);
+  });
+  // On narrow screens each flow scrolls sideways: open it on its centre line, where the main path runs.
+  lanes.forEach(lane => { if (!lane.hidden) { const w = lane.querySelector(".flowwrap"); w.scrollLeft = (w.scrollWidth - w.clientWidth) / 2; } });
+  [...progress.children].forEach((d, i) => d.classList.toggle("on", i < shown));
+  progress.setAttribute("aria-label", `Phase ${shown} of ${total}`);
+  nextBtn.disabled = shown >= total;
+  nextBtn.textContent = shown >= total ? "End of the pipeline" : "Next step";
+  document.querySelectorAll("button.box.cue").forEach(b => b.classList.remove("cue"));
+  if (shown < total) {
+    const leads = lanes[shown - 1].querySelectorAll("[data-advance]");
+    if (leads.length) leads[leads.length - 1].classList.add("cue");
+  }
+  if (animate && shown > 1) lanes[shown - 1].scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" });
+}
+function advance() { if (shown < total) { shown += 1; render(true); } }
+nextBtn.addEventListener("click", advance);
+document.getElementById("all").addEventListener("click", () => { shown = total; render(false); });
+document.getElementById("reset").addEventListener("click", () => { shown = 1; render(false); window.scrollTo({ top: 0, behavior: calm() ? "auto" : "smooth" }); });
+document.querySelectorAll("[data-advance]").forEach(b => b.addEventListener("click", () => {
+  if (lanes.indexOf(b.closest(".lane")) === shown - 1) advance();
+}));
+const toggle = document.getElementById("toggleChecks"), checks = document.getElementById("checks"), toggleText = document.getElementById("toggleText");
+toggle.addEventListener("click", () => {
+  checks.hidden = !checks.hidden;
+  toggle.setAttribute("aria-expanded", String(!checks.hidden));
+  toggleText.textContent = checks.hidden ? "Show the checks" : "Hide the checks";
+});
+render(false);
+</script>
+</body>
+</html>

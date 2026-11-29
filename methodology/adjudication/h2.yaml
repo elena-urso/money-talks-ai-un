@@ -1,0 +1,481 @@
+# Phase 03H, pass h2: human decision on the 51 UNRESOLVED_LABEL candidates of validation_v4_08b695f85aeb (first applied to validation_v4_62f73468ba3c, whose model replies it reuses)
+# (they passed the inclusion rule; only their label could not be verified). Chained on pass h1.
+# Proposals by Claude Code, each approved one by one by the user on 2026-11-24: 30 INCLUDE, 21 EXCLUDE.
+validation_id: 08b695f85aeb9b43cdbd9a3be21601df11202b0446074033ca1931eaca3d3be1
+source_export: human_adjudication/h1
+source_ledger_sha256: b6aa79da7135469132d0fc5366ed2a873107a54a60076675cf34f87ea3b618e4
+tag: h2
+reviewer: FFS Research (approvazione caso per caso in sessione)
+date: '2026-11-24'
+decisions:
+- topic_id: S255-D006
+  decision: INCLUDE
+  label: 'Dangers AI can pose: hacking, deepfakes, bots, state repression'
+  segment_ids:
+  - S255-007
+  claim_sentence_ids:
+  - S255-007#01
+  - S255-007#02
+  ai_anchor_sentence_ids:
+  - S255-007#01
+  rationale: The source lists state suppression among 'the dangers AI can pose'; content not covered elsewhere.
+- topic_id: S255-B007-T002
+  decision: INCLUDE
+  label: Daily AI breakthroughs require convening more regularly
+  segment_ids:
+  - S255-012
+  claim_sentence_ids:
+  - S255-012#06
+  ai_anchor_sentence_ids:
+  - S255-012#01
+  - S255-012#04
+  rationale: Paragraph on AI; 'new breakthroughs' refers to AI by context (medium confidence).
+- topic_id: S276-D002
+  decision: INCLUDE
+  label: 'AI perils: disruption of democracy and manipulation of minds'
+  segment_ids:
+  - S276-014
+  - S276-015
+  claim_sentence_ids:
+  - S276-015#01
+  ai_anchor_sentence_ids:
+  - S276-014#04
+  - S276-014#05
+  - S276-014#08
+  rationale: Perils of the AI revolution; jobs and hacking are separate topics (T021, T023), these two are not covered.
+- topic_id: S276-B008-T022
+  decision: INCLUDE
+  label: AI perils include proliferation of crime
+  segment_ids:
+  - S276-014
+  - S276-015
+  claim_sentence_ids:
+  - S276-015#01
+  ai_anchor_sentence_ids:
+  - S276-014#04
+  - S276-014#05
+  - S276-014#08
+  rationale: Same list of AI perils; crime not covered, same granularity as T021/T023.
+- topic_id: S276-B008-T001
+  decision: INCLUDE
+  label: Confidence that AI developed by Israel will help humankind
+  segment_ids:
+  - S276-017
+  claim_sentence_ids:
+  - S276-017#05
+  - S276-017#06
+  - S276-017#07
+  ai_anchor_sentence_ids:
+  - S276-017#07
+  rationale: S276-017#07 states it explicitly; not covered elsewhere.
+- topic_id: S276-B008-T015
+  decision: INCLUDE
+  label: 'Goal: AI ensuring healthier, more productive and peaceful lives'
+  segment_ids:
+  - S276-017
+  claim_sentence_ids:
+  - S276-017#10
+  - S276-017#11
+  ai_anchor_sentence_ids:
+  - S276-017#10
+  rationale: S276-D006 covers freedom, wars and longer life; healthier, productive, peaceful lives are not covered.
+- topic_id: S276-B008-T004
+  decision: INCLUDE
+  label: 'AI promise: predictive medicine preventing diseases before they occur'
+  segment_ids:
+  - S276-015
+  - S276-016
+  claim_sentence_ids:
+  - S276-016#01
+  ai_anchor_sentence_ids:
+  - S276-015#06
+  rationale: '''Let us imagine'' list introduced by ''the promise of an AI utopia... We have so much to gain'' (S276-015#06-07);
+    personalized education from the same list is already included.'
+- topic_id: S276-B008-T009
+  decision: INCLUDE
+  label: 'AI promise: precision agriculture and automated factories ending hunger'
+  segment_ids:
+  - S276-015
+  - S276-016
+  claim_sentence_ids:
+  - S276-016#06
+  ai_anchor_sentence_ids:
+  - S276-015#06
+  rationale: Same 'AI utopia' list as S276-B008-T004.
+- topic_id: S276-B008-T013
+  decision: INCLUDE
+  label: Call on world leaders to shape AI change responsibly, ethically
+  segment_ids:
+  - S276-017
+  claim_sentence_ids:
+  - S276-017#08
+  - S276-017#09
+  ai_anchor_sentence_ids:
+  - S276-017#07
+  rationale: Call that follows the AI passage; not covered elsewhere.
+- topic_id: S287-D003
+  decision: INCLUDE
+  label: Curb fake news from misuse of AI and digital technologies
+  segment_ids:
+  - S287-007
+  claim_sentence_ids:
+  - S287-007#05
+  ai_anchor_sentence_ids:
+  - S287-007#05
+  rationale: Explicit; not covered elsewhere. The speech defines artificial intelligence (Al).
+- topic_id: S316-D001
+  decision: INCLUDE
+  label: Technology, quantum computing and AI transforming the global landscape
+  segment_ids:
+  - S316-005
+  claim_sentence_ids:
+  - S316-005#05
+  ai_anchor_sentence_ids:
+  - S316-005#05
+  rationale: Explicit; until now only the anchor of S316-D002.
+- topic_id: S318-B006-T001
+  decision: INCLUDE
+  label: Nicaragua demands peoples' full participation in AI and its benefits
+  segment_ids:
+  - S318-013
+  claim_sentence_ids:
+  - S318-013#03
+  - S318-013#04
+  ai_anchor_sentence_ids:
+  - S318-013#03
+  rationale: Only AI reference of the speech.
+- topic_id: S353-D001
+  decision: INCLUDE
+  label: AI and social media need democratic regulation as crisis accelerants
+  segment_ids:
+  - S353-006
+  claim_sentence_ids:
+  - S353-006#05
+  - S353-006#06
+  ai_anchor_sentence_ids:
+  - S353-006#05
+  rationale: Demand for democratic regulation (#06) not covered by S353-B003-T001.
+- topic_id: S374-D001
+  decision: INCLUDE
+  label: AI holds enormous potential and peril; must not oppress
+  segment_ids:
+  - S374-009
+  claim_sentence_ids:
+  - S374-009#02
+  - S374-009#03
+  ai_anchor_sentence_ids:
+  - S374-009#02
+  rationale: '#02-#03 not covered; #04-#05 already in S374-B004-T001/T002.'
+- topic_id: S378-D001
+  decision: INCLUDE
+  label: Regulating AI and new technologies as UN strategic priority
+  segment_ids:
+  - S378-008
+  claim_sentence_ids:
+  - S378-008#01
+  ai_anchor_sentence_ids:
+  - S378-008#01
+  rationale: '#01 not covered; #02 already in S378-B004-T001.'
+- topic_id: S452-B007-T004
+  decision: INCLUDE
+  label: Those driving AI and society-reshaping technologies lack accountability
+  segment_ids:
+  - S452-015
+  claim_sentence_ids:
+  - S452-015#05
+  ai_anchor_sentence_ids:
+  - S452-015#02
+  rationale: Paragraph on generative AI; the sentence says 'technologies' (medium confidence).
+- topic_id: S478-D001
+  decision: INCLUDE
+  label: AI and social media used to incite hate, spread disinformation
+  segment_ids:
+  - S478-004
+  claim_sentence_ids:
+  - S478-004#04
+  ai_anchor_sentence_ids:
+  - S478-004#04
+  rationale: Only AI reference of the speech.
+- topic_id: S491-D001
+  decision: INCLUDE
+  label: Monaco commits to safe, secure, trustworthy AI for sustainable development
+  segment_ids:
+  - S491-008
+  claim_sentence_ids:
+  - S491-008#05
+  ai_anchor_sentence_ids:
+  - S491-008#05
+  rationale: Explicit commitment; not covered elsewhere.
+- topic_id: S526-D001
+  decision: INCLUDE
+  label: Dangers of irresponsible application of artificial intelligence
+  segment_ids:
+  - S526-001
+  claim_sentence_ids:
+  - S526-001#03
+  ai_anchor_sentence_ids:
+  - S526-001#03
+  rationale: Explicit; the guard had accepted an equivalent label.
+- topic_id: S526-D002
+  decision: INCLUDE
+  label: Urgent need for ethical application of AI and technology
+  segment_ids:
+  - S526-018
+  claim_sentence_ids:
+  - S526-018#01
+  - S526-018#03
+  ai_anchor_sentence_ids:
+  - S526-018#01
+  rationale: Explicit; not covered elsewhere.
+- topic_id: S568-B008-T001
+  decision: INCLUDE
+  label: AI as exciting and fearsome tool demanding reflection
+  segment_ids:
+  - S568-015
+  claim_sentence_ids:
+  - S568-015#02
+  ai_anchor_sentence_ids:
+  - S568-015#02
+  rationale: Label no longer attributes the societal divide to AI; not covered elsewhere.
+- topic_id: S592-B007-T001
+  decision: INCLUDE
+  label: Unfairly shared AI and tech benefits risk excluding a generation
+  segment_ids:
+  - S592-014
+  claim_sentence_ids:
+  - S592-014#04
+  - S592-014#05
+  ai_anchor_sentence_ids:
+  - S592-014#04
+  rationale: Risk for a generation (#05) not covered by S592-R9f0d77493595-T001.
+- topic_id: S601-D002
+  decision: INCLUDE
+  label: Priority to regulate AI to avoid inequality and exploitation
+  segment_ids:
+  - S601-015
+  claim_sentence_ids:
+  - S601-015#01
+  ai_anchor_sentence_ids:
+  - S601-015#01
+  rationale: Explicit; not covered elsewhere.
+- topic_id: S617-D001
+  decision: INCLUDE
+  label: AI can strengthen economies, optimize resources, accelerate medical research
+  segment_ids:
+  - S617-008
+  claim_sentence_ids:
+  - S617-008#04
+  - S617-008#05
+  ai_anchor_sentence_ids:
+  - S617-008#04
+  rationale: 'Restricted to #04-#05, the parts not covered by S617-D002/S617-B004-T002.'
+- topic_id: S617-B004-T001
+  decision: INCLUDE
+  label: AI-driven revolution risks dividing those with and without access
+  segment_ids:
+  - S617-008
+  claim_sentence_ids:
+  - S617-008#03
+  - S617-008#06
+  ai_anchor_sentence_ids:
+  - S617-008#03
+  rationale: Not covered elsewhere.
+- topic_id: S634-D001
+  decision: INCLUDE
+  label: New risks posed by AI, cyber, space and quantum technology
+  segment_ids:
+  - S634-020
+  claim_sentence_ids:
+  - S634-020#02
+  ai_anchor_sentence_ids:
+  - S634-020#02
+  rationale: Only AI reference of the speech.
+- topic_id: S635-D002
+  decision: INCLUDE
+  label: Global cooperation to keep AI safe, secure and trustworthy
+  segment_ids:
+  - S635-010
+  claim_sentence_ids:
+  - S635-010#01
+  - S635-010#03
+  ai_anchor_sentence_ids:
+  - S635-010#01
+  - S635-010#03
+  rationale: Explicit; not covered elsewhere.
+- topic_id: S669-D002
+  decision: INCLUDE
+  label: Passivity in the AI era risks polarization and inequality dystopia
+  segment_ids:
+  - S669-010
+  claim_sentence_ids:
+  - S669-010#01
+  ai_anchor_sentence_ids:
+  - S669-010#01
+  rationale: Label no longer attributes rights abuses to AI (the source says 'technology').
+- topic_id: S682-D006
+  decision: INCLUDE
+  label: Need to adopt AI to reshape labor market responsibly
+  segment_ids:
+  - S682-011
+  claim_sentence_ids:
+  - S682-011#01
+  ai_anchor_sentence_ids:
+  - S682-011#01
+  rationale: Explicit; not covered elsewhere.
+- topic_id: S756-D001
+  decision: INCLUDE
+  label: Administration to pioneer AI verification system enforcing Bioweapons Convention
+  segment_ids:
+  - S756-022
+  claim_sentence_ids:
+  - S756-022#09
+  ai_anchor_sentence_ids:
+  - S756-022#09
+  rationale: Only AI reference of the speech.
+- topic_id: S237-B006-T003
+  decision: EXCLUDE
+  label: null
+  segment_ids: []
+  claim_sentence_ids: []
+  ai_anchor_sentence_ids: []
+  rationale: 'Duplicate: claim covered by S237-D001.'
+- topic_id: S255-D015
+  decision: EXCLUDE
+  label: null
+  segment_ids: []
+  claim_sentence_ids: []
+  ai_anchor_sentence_ids: []
+  rationale: 'Duplicate: covered by S255-B005-T004 and S255-B006-T001/T002.'
+- topic_id: S276-B008-T002
+  decision: EXCLUDE
+  label: null
+  segment_ids: []
+  claim_sentence_ids: []
+  ai_anchor_sentence_ids: []
+  rationale: 'Duplicate: covered by S276-D006 and S276-B008-T015; ''reduce old age'' not in the source.'
+- topic_id: S276-B008-T011
+  decision: EXCLUDE
+  label: null
+  segment_ids: []
+  claim_sentence_ids: []
+  ai_anchor_sentence_ids: []
+  rationale: 'Duplicate: covered by S276-B008-T012.'
+- topic_id: S300-Rd409da48e78e-T001
+  decision: EXCLUDE
+  label: null
+  segment_ids: []
+  claim_sentence_ids: []
+  ai_anchor_sentence_ids: []
+  rationale: Duplicate of S300-Rd409da48e78e-T003; optimism is attributed to scientific progress, not AI.
+- topic_id: S300-Rd409da48e78e-T002
+  decision: EXCLUDE
+  label: null
+  segment_ids: []
+  claim_sentence_ids: []
+  ai_anchor_sentence_ids: []
+  rationale: Duplicate of S300-Rd409da48e78e-T003; label inverts the source.
+- topic_id: S316-D003
+  decision: EXCLUDE
+  label: null
+  segment_ids: []
+  claim_sentence_ids: []
+  ai_anchor_sentence_ids: []
+  rationale: Generic technology access, no AI attribution.
+- topic_id: S336-D001
+  decision: EXCLUDE
+  label: null
+  segment_ids: []
+  claim_sentence_ids: []
+  ai_anchor_sentence_ids: []
+  rationale: Duplicate of S336-B001-T001 (identical label).
+- topic_id: S343-D001
+  decision: EXCLUDE
+  label: null
+  segment_ids: []
+  claim_sentence_ids: []
+  ai_anchor_sentence_ids: []
+  rationale: Duplicate of S343-B004-T008.
+- topic_id: S343-B004-T005
+  decision: EXCLUDE
+  label: null
+  segment_ids: []
+  claim_sentence_ids: []
+  ai_anchor_sentence_ids: []
+  rationale: '#04 covered by S343-D002/S343-B004-T004; #02 concerns critical technologies in general.'
+- topic_id: S417-D002
+  decision: EXCLUDE
+  label: null
+  segment_ids: []
+  claim_sentence_ids: []
+  ai_anchor_sentence_ids: []
+  rationale: 'Duplicate: covered by S417-D001 and S417-D003.'
+- topic_id: S437-R3cce748cf18f-T002
+  decision: EXCLUDE
+  label: null
+  segment_ids: []
+  claim_sentence_ids: []
+  ai_anchor_sentence_ids: []
+  rationale: Duplicate of S437-R3cce748cf18f-T001; oppression is not attributed to AI.
+- topic_id: S467-D001
+  decision: EXCLUDE
+  label: null
+  segment_ids: []
+  claim_sentence_ids: []
+  ai_anchor_sentence_ids: []
+  rationale: Duplicate of S467-B001-T001.
+- topic_id: S494-B002-T001
+  decision: EXCLUDE
+  label: null
+  segment_ids: []
+  claim_sentence_ids: []
+  ai_anchor_sentence_ids: []
+  rationale: Digital economy GDP target, not AI; 'AI-driven' is not in the source.
+- topic_id: S566-B009-T004
+  decision: EXCLUDE
+  label: null
+  segment_ids: []
+  claim_sentence_ids: []
+  ai_anchor_sentence_ids: []
+  rationale: 'Duplicate: covered by S566-D005 and S566-D009.'
+- topic_id: S576-D001
+  decision: EXCLUDE
+  label: null
+  segment_ids: []
+  claim_sentence_ids: []
+  ai_anchor_sentence_ids: []
+  rationale: '#02 covered by S576-B004-T001; #03 concerns technology in general.'
+- topic_id: S599-R9c19604a151b-T001
+  decision: EXCLUDE
+  label: null
+  segment_ids: []
+  claim_sentence_ids: []
+  ai_anchor_sentence_ids: []
+  rationale: 'Duplicate: covered by S599-D001 and S599-R9c19604a151b-T002.'
+- topic_id: S601-B007-T001
+  decision: EXCLUDE
+  label: null
+  segment_ids: []
+  claim_sentence_ids: []
+  ai_anchor_sentence_ids: []
+  rationale: Duplicate of S601-D002 (same claim sentence).
+- topic_id: S647-B006-T006
+  decision: EXCLUDE
+  label: null
+  segment_ids: []
+  claim_sentence_ids: []
+  ai_anchor_sentence_ids: []
+  rationale: Duplicate of S647-D001.
+- topic_id: S697-D002
+  decision: EXCLUDE
+  label: null
+  segment_ids: []
+  claim_sentence_ids: []
+  ai_anchor_sentence_ids: []
+  rationale: 'Duplicate: claims covered by S697-B005-T001/T002/T003/T004 and S697-D003; #06 is a generic introduction.'
+- topic_id: S756-B011-T001
+  decision: EXCLUDE
+  label: null
+  segment_ids: []
+  claim_sentence_ids: []
+  ai_anchor_sentence_ids: []
+  rationale: Duplicate of S756-D001 (same claim sentence).

@@ -1,0 +1,258 @@
+---
+output:
+  html_document:
+    df_print: kable
+  pdf_document:
+    latex_engine: xelatex
+---
+
+```{r setup, message=FALSE}
+options(knitr.kable.NA = "")
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE, fig.width = 9, fig.height = 5,
+                      dpi = 200, dev = "png", fig.align = "center")
+library(readxl); library(dplyr); library(tidyr); library(ggplot2); library(scales); library(patchwork); library(knitr); library(sandwich); library(lmtest); library(sandwich); library(lmtest)
+ARGS_FILE  <- "../final/delivery_macroarguments/results/topics_final_macroarguments_k4.csv"
+CLASS_FILE <- "CLASS_hist_2026_11_11.xlsx"
+SPEECH_FILE <- "../final/runs/ffs-v3.1-e0f0c71fcdae88/02/master_speeches.csv"
+INC_ORDER  <- c("L", "LM", "UM", "H")
+INC_LABEL  <- c(L = "Low", LM = "Lower-middle", UM = "Upper-middle", H = "High")
+INC_COL    <- c(L = "#6da7ec", LM = "#3987e5", UM = "#1c5cab", H = "#0d366b")
+INC_SHAPE  <- c(L = 16, LM = 15, UM = 18, H = 17)
+M_ORDER    <- c("M01", "M02", "M03", "M04")
+M_COL      <- c(M01 = "#2a78d6", M02 = "#eb6834", M03 = "#1baf7a", M04 = "#eda100")
+INK <- "#1f1f1e"; MUTED <- "#6b6a63"; GRID <- "#e6e5e0"
+
+theme_paper <- function(base = 11) {
+  theme_minimal(base_size = base) +
+    theme(panel.grid.minor = element_blank(),
+          panel.grid.major = element_line(colour = GRID, linewidth = 0.4),
+          axis.text = element_text(colour = MUTED),
+          axis.title = element_text(colour = INK),
+          plot.title = element_text(colour = INK, face = "bold", size = base + 1),
+          plot.caption = element_text(colour = MUTED, hjust = 0, size = base - 3),
+          plot.title.position = "plot", plot.caption.position = "plot",
+          strip.text = element_text(colour = INK, face = "bold", hjust = 0),
+          legend.position = "top", legend.justification = "left")
+}
+
+pct <- function(x) sprintf("%.0f%%", 100 * x)
+```
+
+```{r data}
+args <- read.csv(ARGS_FILE) %>% select(speech_id, country_code, year, macroargument) %>%
+  mutate(M = substr(macroargument, 1, 3))
+M_LABEL <- args %>% distinct(M, macroargument) %>% arrange(M) %>%
+  mutate(lab = sub("^M0[0-9]: ", "", macroargument)) %>% { setNames(.$lab, .$M) }
+all_sp <- read.csv(SPEECH_FILE) %>%
+  mutate(cc = sapply(metadata, function(x) jsonlite::fromJSON(x)$speaker),
+         year = as.integer(sapply(metadata, function(x) jsonlite::fromJSON(x)$date))) %>%
+  select(speech_id, cc, year)
+tibble(all_speeches = nrow(all_sp), arguments = nrow(args), ai_speeches = n_distinct(args$speech_id))
+```
+
+```{r income}
+class_hist <- read_excel(CLASS_FILE, sheet = "list") %>% filter(year %in% 2022:2025) %>%
+  transmute(cc = country, year, income)
+all_sp <- all_sp %>% left_join(class_hist, by = c("cc", "year")) %>%
+  mutate(inc = recode(income, "Low income" = "L", "Lower middle income" = "LM",
+                      "Upper middle income" = "UM", "High income" = "H", .default = NA_character_))
+filter(all_sp, is.na(inc)) %>% count(cc, year)        # unclassified, excluded
+all_sp <- filter(all_sp, !is.na(inc)) %>% mutate(inc = factor(inc, levels = INC_ORDER))
+count(all_sp, inc)
+```
+
+```{r per-speech}
+n_sg <- args %>% count(speech_id, M) %>% pivot_wider(names_from = M, values_from = n, values_fill = 0)
+sp <- all_sp %>% left_join(n_sg, by = "speech_id") %>%
+  mutate(across(all_of(M_ORDER), ~ replace_na(.x, 0)),
+         a = M01 + M02 + M03 + M04, ai = as.integer(a > 0),
+         across(all_of(M_ORDER), ~ as.integer(.x > 0), .names = "Y_{.col}"),
+         r = Y_M01 + Y_M02 + Y_M03 + Y_M04)
+speeches <- sp %>% filter(ai == 1) %>%
+  mutate(across(all_of(M_ORDER), ~ .x / a, .names = "w_{.col}"))
+stopifnot(sum(speeches$a) == nrow(args) - sum(!args$speech_id %in% sp$speech_id))
+count(speeches, inc)
+count(speeches, cc, name = "speeches") %>% count(speeches, name = "delegations")
+```
+
+```{r table-s1}
+s1 <- sp %>% group_by(inc) %>% summarise(speeches = n(), ai_speeches = sum(ai), share_ai = mean(ai), .groups = "drop") %>%
+  left_join(speeches %>% group_by(inc) %>%
+              summarise(mean_attention = mean(a), median_attention = median(a), share_5plus = mean(a >= 5),
+                        mean_diversity = mean(r), .groups = "drop"), by = "inc")
+s1 %>% mutate(across(where(is.double), ~ round(.x, 2)))
+```
+
+```{r test-function}
+# Difference in group means (lower-middle, upper-middle vs high), SEs clustered by delegation, joint Wald test
+test_means <- function(y, d, control = NULL) {
+  d <- d %>% filter(inc != "L") %>% mutate(g = relevel(factor(as.character(inc)), "H"))
+  d$y <- y[match(d$speech_id, names(y))]
+  f <- if (is.null(control)) lm(y ~ g, data = d) else lm(as.formula(paste("y ~ g +", control)), data = d)
+  V <- vcovCL(f, cluster = d$cc, type = "HC1"); ct <- coeftest(f, vcov. = V); tm <- c("gLM", "gUM")
+  W <- as.numeric(t(coef(f)[tm]) %*% solve(V[tm, tm]) %*% coef(f)[tm])
+  tibble(diff_LM = coef(f)["gLM"], se_LM = ct["gLM", 2], diff_UM = coef(f)["gUM"], se_UM = ct["gUM", 2],
+         p_joint = pchisq(W, 2, lower.tail = FALSE), clusters = n_distinct(d$cc), n = nrow(d))
+}
+yv <- function(d, x) setNames(d[[x]], d$speech_id)
+```
+
+```{r tests-attention}
+t_att <- bind_rows(
+  `Share of speeches with an AI argument` = test_means(yv(sp, "ai"), sp),
+  `Attention (AI speeches)` = test_means(yv(speeches, "a"), speeches),
+  `Attention diversity at equal attention` = test_means(yv(speeches, "r"), speeches, "log(a)"), .id = "measure")
+t_att %>% mutate(across(where(is.double), ~ round(.x, 3)))
+```
+
+```{r tests-macroarguments}
+holm_block <- function(d, prefix, label) {
+  out <- lapply(M_ORDER, function(m) test_means(yv(d, paste0(prefix, m)), d)) %>% bind_rows() %>%
+    mutate(M = M_ORDER, measure = label, .before = 1)
+  mutate(out, p_holm = p.adjust(p_joint, "holm"))
+}
+t_prev <- holm_block(speeches, "Y_", "Speech prevalence")
+t_ra   <- holm_block(speeches, "w_", "Relative attention")
+long   <- filter(speeches, a >= 3)
+t_long <- holm_block(long, "Y_", "Speech prevalence, speeches with 3+ arguments")
+bind_rows(t_prev, t_ra, t_long) %>% mutate(across(where(is.double), ~ round(.x, 3)))
+```
+
+```{r shares}
+share_tab <- function(d, prefix) d %>% group_by(inc) %>%
+  summarise(across(all_of(paste0(prefix, M_ORDER)), mean), n = n(), .groups = "drop")
+share_tab(speeches, "Y_") %>% mutate(across(starts_with("Y_"), ~ round(100 * .x)))
+share_tab(speeches, "w_") %>% mutate(across(starts_with("w_"), ~ round(100 * .x)))
+share_tab(long, "Y_") %>% mutate(across(starts_with("Y_"), ~ round(100 * .x)))
+speeches %>% mutate(nb = pmin(a, 5)) %>% group_by(nb, inc) %>% summarise(div = round(mean(r), 2), n = n(), .groups = "drop") %>%
+  mutate(cell = paste0(div, " (", n, ")")) %>% select(-div, -n) %>% pivot_wider(names_from = inc, values_from = cell, values_fill = "")
+```
+
+```{r bootstrap}
+set.seed(2026)
+dels <- unique(speeches$cc); pos <- match(speeches$cc, dels)
+boot_mean <- function(v) {
+  b <- replicate(1000, { wt <- tabulate(sample.int(length(dels), replace = TRUE), length(dels))[pos]
+                         tapply(v * wt, speeches$inc, sum) / tapply(wt, speeches$inc, sum) })
+  tibble(inc = factor(INC_ORDER, levels = INC_ORDER), mean = as.numeric(tapply(v, speeches$inc, mean)[INC_ORDER]),
+         lo = apply(b, 1, quantile, 0.025, na.rm = TRUE)[INC_ORDER], hi = apply(b, 1, quantile, 0.975, na.rm = TRUE)[INC_ORDER])
+}
+att_means <- boot_mean(speeches$a)
+prev_ci <- lapply(M_ORDER, function(m) boot_mean(speeches[[paste0("Y_", m)]]) %>% mutate(M = m)) %>% bind_rows()
+ra_ci <- lapply(M_ORDER, function(m) boot_mean(speeches[[paste0("w_", m)]]) %>% mutate(M = m)) %>% bind_rows()
+att_means %>% mutate(across(c(mean, lo, hi), ~ round(.x, 2)))
+prev_ci %>% mutate(across(c(mean, lo, hi), ~ round(100 * .x)))
+ra_ci %>% mutate(across(c(mean, lo, hi), ~ round(100 * .x)))
+```
+
+```{r fig1, fig.height=4.8}
+set.seed(1)
+pA <- ggplot(speeches, aes(inc, a)) +
+  geom_jitter(aes(colour = inc), width = 0.22, height = 0.12, alpha = 0.35, size = 1.4) +
+  geom_linerange(data = att_means, aes(y = mean, ymin = lo, ymax = hi), linewidth = 1.1, colour = INK) +
+  geom_point(data = att_means, aes(y = mean), shape = 23, size = 3.3, fill = "white", colour = INK, stroke = 1) +
+  geom_text(data = att_means, aes(y = mean, label = sprintf("%.2f", mean)), nudge_x = 0.38, size = 3, colour = INK) +
+  scale_y_continuous(trans = "log2", breaks = c(1, 2, 3, 5, 10, 20, 30)) +
+  scale_x_discrete(labels = function(x) sub("-", "-\n", INC_LABEL[x])) +
+  scale_colour_manual(values = INC_COL, guide = "none") +
+  labs(title = "A. Attention: AI arguments per AI speech", x = NULL, y = "AI arguments per speech (log scale)") +
+  theme_paper(10) + theme(panel.grid.major.x = element_blank())
+pB <- speeches %>% mutate(nb = pmin(a, 5)) %>% group_by(inc, nb) %>% summarise(div = mean(r), n = n(), .groups = "drop") %>%
+  ggplot(aes(nb, div, colour = inc, shape = inc)) +
+  geom_abline(intercept = 0, slope = 1, linetype = "dotted", colour = MUTED) +
+  geom_line(linewidth = 0.9) + geom_point(aes(size = n)) +
+  scale_x_continuous(breaks = 1:5, labels = c("1", "2", "3", "4", "5+")) +
+  scale_y_continuous(limits = c(1, 4), breaks = 1:4) +
+  scale_colour_manual(values = INC_COL, labels = INC_LABEL[INC_ORDER], name = NULL) +
+  scale_shape_manual(values = INC_SHAPE, labels = INC_LABEL[INC_ORDER], name = NULL) +
+  scale_size_area(max_size = 5, guide = "none") +
+  labs(title = "B. Attention diversity at equal attention", x = "Arguments per speech", y = "Distinct macroarguments (1-4)") +
+  theme_paper(10)
+(pA | pB) + plot_annotation(caption = paste0(
+  "A: dots = speeches that discuss AI; diamonds = group mean with 95% interval from 1,000 bootstrap resamples of delegations.\n",
+  "B: mean attention diversity among speeches with the same number of arguments; point size = number of speeches; dotted line = maximum possible."),
+  theme = theme(plot.caption = element_text(colour = MUTED, hjust = 0, size = 7.5)))
+```
+
+```{r fig2, fig.height=8.6}
+panel_plot <- function(d, ylab, ymax) d %>%
+  mutate(panel = factor(paste0(M, "  ", M_LABEL[M]), levels = paste0(M_ORDER, "  ", M_LABEL[M_ORDER])),
+         x = factor(inc, levels = INC_ORDER, labels = INC_LABEL[INC_ORDER])) %>%
+  ggplot(aes(x, mean)) +
+  geom_linerange(aes(ymin = lo, ymax = hi, colour = inc), linewidth = 1.1) +
+  geom_point(aes(colour = inc, shape = inc), size = 3) +
+  geom_text(aes(label = pct(mean)), hjust = -0.35, size = 3, colour = INK) +
+  facet_wrap(~panel, nrow = 1, labeller = label_wrap_gen(24)) +
+  scale_colour_manual(values = INC_COL, guide = "none") +
+  scale_shape_manual(values = INC_SHAPE, guide = "none") +
+  scale_y_continuous(labels = percent, limits = c(0, ymax), breaks = seq(0, 1, 0.2)) +
+  scale_x_discrete(labels = function(x) sub("-", "-\n", x), expand = expansion(add = c(0.5, 0.9))) +
+  labs(x = NULL, y = ylab) + theme_paper(10) + theme(panel.grid.major.x = element_blank())
+(panel_plot(prev_ci, "Speech prevalence", 1) + labs(title = "A. Speech prevalence: share of speeches that raise the macroargument")) /
+  (panel_plot(ra_ci, "Relative attention", 1) + labs(title = "B. Relative attention: average share of a speech's arguments in the macroargument")) +
+  plot_annotation(caption = "Speeches that discuss AI. Bars: 95% intervals from 1,000 bootstrap resamples of delegations. Low income: 9 speeches, not tested.",
+                  theme = theme(plot.caption = element_text(colour = MUTED, hjust = 0, size = 8)))
+```
+
+```{r paper-table-1}
+# Table 1: speech prevalence (%) among all AI speeches and among speeches with 3+ arguments, Holm-corrected p
+fmt3 <- function(d) d %>% filter(inc != "L") %>% group_by(inc) %>%
+  summarise(across(all_of(paste0("Y_", M_ORDER)), ~ round(100 * mean(.x))), n = n(), .groups = "drop") %>%
+  arrange(match(inc, c("LM", "UM", "H")))
+all3 <- fmt3(speeches); long3 <- fmt3(long)
+fp <- function(p) ifelse(is.na(p), "", ifelse(p < 0.001, "< 0.001", ifelse(p < 0.1, sprintf("%.3f", p), sprintf("%.2f", p))))
+tibble(Macroargument = M_LABEL[M_ORDER],
+       `All AI speeches: LM / UM / H` = sapply(M_ORDER, function(m) paste(all3[[paste0("Y_", m)]], collapse = " / ")),
+       `Corrected p (all)` = fp(t_prev$p_holm),
+       `3+ arguments: LM / UM / H` = sapply(M_ORDER, function(m) paste(long3[[paste0("Y_", m)]], collapse = " / ")),
+       `Corrected p (3+)` = fp(t_long$p_holm)) %>%
+  bind_rows(tibble(Macroargument = "Speeches", `All AI speeches: LM / UM / H` = paste(all3$n, collapse = " / "),
+                   `3+ arguments: LM / UM / H` = paste(long3$n, collapse = " / ")))
+```
+
+```{r governance-by-length}
+# Governance (M03) speech prevalence by attention (1, 2, 3+ arguments), and the test for 1 and 2 arguments
+speeches %>% filter(inc != "L") %>% mutate(len = cut(a, c(0, 1, 2, Inf), labels = c("1", "2", "3+"))) %>%
+  group_by(len, inc) %>% summarise(gov = round(100 * mean(Y_M03)), raised = sum(Y_M03), n = n(), .groups = "drop") %>%
+  pivot_wider(names_from = inc, values_from = c(gov, raised, n))
+sapply(1:2, function(k) { d <- filter(speeches, a == k); fp(test_means(yv(d, "Y_M03"), d)$p_joint) })
+```
+
+
+```{r paper-table-s1}
+# Table S1: speeches and attention by income group
+s1 %>% transmute(`Income group` = INC_LABEL[as.character(inc)], Speeches = speeches, `With an AI argument` = ai_speeches,
+                 Share = pct(share_ai), `Mean attention (AI speeches)` = sprintf("%.2f", mean_attention),
+                 Median = median_attention, `5+ arguments` = pct(share_5plus), `Mean attention diversity` = sprintf("%.2f", mean_diversity))
+```
+
+```{r paper-table-s2}
+# Table S2: speech prevalence and relative attention (%) among AI speeches, all four groups
+bind_rows(share_tab(speeches, "Y_") %>% rename_with(~ sub("Y_", "", .x)) %>% mutate(Measure = "Speech prevalence"),
+          share_tab(speeches, "w_") %>% rename_with(~ sub("w_", "", .x)) %>% mutate(Measure = "Relative attention")) %>%
+  pivot_longer(all_of(M_ORDER), names_to = "M") %>% mutate(value = round(100 * value)) %>%
+  select(M, Measure, inc, value) %>% pivot_wider(names_from = inc, values_from = value) %>% arrange(M)
+```
+
+```{r paper-table-s3}
+# Table S3: differences from high-income speeches (SE), joint p, Holm-corrected p
+f2 <- function(x, se) sprintf("%.2f (%.2f)", x, se)
+bind_rows(t_att %>% mutate(p_holm = NA),
+          t_prev %>% mutate(measure = paste("Prevalence:", M)),
+          t_ra   %>% mutate(measure = paste("Relative attention:", M)),
+          t_long %>% mutate(measure = paste("Prevalence, 3+ arguments:", M))) %>%
+  transmute(Outcome = measure, `Lower-middle` = f2(diff_LM, se_LM), `Upper-middle` = f2(diff_UM, se_UM),
+            `Joint p` = fp(p_joint), `Corrected p` = ifelse(is.na(p_holm), "", fp(p_holm)), Delegations = clusters, Speeches = n)
+```
+
+```{r paper-numbers}
+# Numbers quoted in the text
+tibble(claim = c("Share with an AI argument L / LM / UM / H", "Mean attention LM / UM / H", "5+ arguments LM / UM / H",
+                 "Mean diversity LM / UM / H", "Attention 95% interval H", "Relative attention governance LM / UM / H"),
+       value = c(paste(pct(s1$share_ai), collapse = " / "),
+                 paste(sprintf("%.2f", s1$mean_attention[2:4]), collapse = " / "),
+                 paste(pct(s1$share_5plus[2:4]), collapse = " / "),
+                 paste(sprintf("%.2f", s1$mean_diversity[2:4]), collapse = " / "),
+                 paste(sprintf("%.2f", unlist(att_means[att_means$inc == "H", c("lo", "hi")])), collapse = " - "),
+                 paste(round(100 * tapply(speeches$w_M03, speeches$inc, mean)[c("LM", "UM", "H")]), collapse = " / ")))
+```

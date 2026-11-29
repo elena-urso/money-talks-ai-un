@@ -1,0 +1,510 @@
+{
+ "calls": [
+  {
+   "attempt": 1,
+   "finish_reason": "stop",
+   "messages_digest": "54bffb3ef812d21cab0a51c965f4c355ebe5bdffe71b42530c39e6db56cf94d3",
+   "preflight": {
+    "counting_backend": "HF Qwen chat template; verify MLX correspondence in pilot",
+    "input_tokens_exact": 770,
+    "minimum_output_tokens": 0,
+    "output_budget": 550,
+    "safety_margin_tokens": 256,
+    "tokenizer": {
+     "mode": "transformers_local",
+     "path": "tokenizers/qwen3.5-9b",
+     "tokenizer_files": [
+      "chat_template.jinja",
+      "merges.txt",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+     ]
+    },
+    "verified_context_tokens": 32768
+   },
+   "raw": "{\n  \"disposition\": \"INCLUDE_ORIGINAL\",\n  \"label\": \"Warning against negating disruptive technologies like AI\",\n  \"segment_ids\": [\n    \"S202-003\"\n  ],\n  \"claim_sentence_ids\": [\n    \"S202-003#01\"\n  ],\n  \"ai_anchor_sentence_ids\": [\n    \"S202-003#01\"\n  ]\n}",
+   "relative_path": "adjudication_attempt_001.json",
+   "stage": "adjudication",
+   "status": "accepted",
+   "system_digest": "5210c257127cf33aa7b5d2c162a04ab36f0c130ea8a0dce15f8ee101272debe4",
+   "user_digest": "d43705262556a612ff4b04be3cb5b28f61d68f8c3366cf82b8ade6e20dee8dd1"
+  },
+  {
+   "attempt": 1,
+   "finish_reason": "stop",
+   "messages_digest": "44927f5fdf8aed2e46ffc2eb343d8621e14d035793ebca87dcd24aac854c05cf",
+   "preflight": {
+    "counting_backend": "HF Qwen chat template; verify MLX correspondence in pilot",
+    "input_tokens_exact": 3929,
+    "minimum_output_tokens": 0,
+    "output_budget": 500,
+    "safety_margin_tokens": 256,
+    "tokenizer": {
+     "mode": "transformers_local",
+     "path": "tokenizers/qwen3.5-9b",
+     "tokenizer_files": [
+      "chat_template.jinja",
+      "merges.txt",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+     ]
+    },
+    "verified_context_tokens": 32768
+   },
+   "raw": "{\n  \"decision\": \"SUPPORTED\",\n  \"label\": \"Warning against negating disruptive technologies like AI\",\n  \"segment_ids\": [\n    \"S202-003\"\n  ],\n  \"claim_sentence_ids\": [\n    \"S202-003#01\"\n  ]\n}",
+   "relative_path": "fidelity_attempt_001.json",
+   "stage": "fidelity",
+   "status": "accepted",
+   "system_digest": "ca1ef22cb2af94b3dbc81e1d151f8ba467a0b52daa35e2f74fad83cafa9ce7eb",
+   "user_digest": "4b6a34627a9dbedf6f015da726488c881fd8fafa1907860c0138b7dc93e75cc3"
+  },
+  {
+   "attempt": 1,
+   "finish_reason": "stop",
+   "messages_digest": "8f8150bb4172f17641c7fef3af59677ce65c41ab6bf0a386cb104728bdda15e4",
+   "preflight": {
+    "counting_backend": "HF Qwen chat template; verify MLX correspondence in pilot",
+    "input_tokens_exact": 668,
+    "minimum_output_tokens": 0,
+    "output_budget": 180,
+    "safety_margin_tokens": 256,
+    "tokenizer": {
+     "mode": "transformers_local",
+     "path": "tokenizers/qwen3.5-9b",
+     "tokenizer_files": [
+      "chat_template.jinja",
+      "merges.txt",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+     ]
+    },
+    "verified_context_tokens": 32768
+   },
+   "raw": "{\n\"accept\": false,\n\"reason\": \"The revised label incorrectly attributes the warning against negating disruptive technologies to AI itself, whereas the source sentence states that the warning is directed at polarizing populists who advocate for such negation.\"\n}",
+   "relative_path": "label_guard_attempt_001.json",
+   "stage": "label_guard",
+   "status": "accepted",
+   "system_digest": "5cb734e77e27e961ca38707b94d6f3a6d70fe88dfc37c948094494c6e077df5b",
+   "user_digest": "f60e56640db0eaf72f5b618c5b613707b7ffee49d6db0232f4eb5eadbf948f9a"
+  },
+  {
+   "attempt": 1,
+   "finish_reason": "stop",
+   "messages_digest": "aebe4cf782661be3443921ab816a709a95a361132489452f7749c96cbab4c3cd",
+   "preflight": {
+    "counting_backend": "HF Qwen chat template; verify MLX correspondence in pilot",
+    "input_tokens_exact": 757,
+    "minimum_output_tokens": 0,
+    "output_budget": 250,
+    "safety_margin_tokens": 256,
+    "tokenizer": {
+     "mode": "transformers_local",
+     "path": "tokenizers/qwen3.5-9b",
+     "tokenizer_files": [
+      "chat_template.jinja",
+      "merges.txt",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+     ]
+    },
+    "verified_context_tokens": 32768
+   },
+   "raw": "{\n  \"decision\": \"REVISE\",\n  \"label\": \"Warning against negating disruptive technologies like AI\"\n}",
+   "relative_path": "label_qa_attempt_001.json",
+   "stage": "label_qa",
+   "status": "accepted",
+   "system_digest": "81a7c4f0b9d1a7afdf8fe0aac2c9b9ac13c186d78c363e023f3f8fa317024b11",
+   "user_digest": "6ff8b3f837afc3a2f16d5256e6b82ced944a737b2b5961413b0c94283b11e6b5"
+  },
+  {
+   "attempt": 1,
+   "finish_reason": "stop",
+   "messages_digest": "bfd9f9865e44e95256d5692f128ad88386cd436f1df5ea2dfba1a8165949d475",
+   "preflight": {
+    "counting_backend": "HF Qwen chat template; verify MLX correspondence in pilot",
+    "input_tokens_exact": 651,
+    "minimum_output_tokens": 0,
+    "output_budget": 180,
+    "safety_margin_tokens": 256,
+    "tokenizer": {
+     "mode": "transformers_local",
+     "path": "tokenizers/qwen3.5-9b",
+     "tokenizer_files": [
+      "chat_template.jinja",
+      "merges.txt",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+     ]
+    },
+    "verified_context_tokens": 32768
+   },
+   "raw": "{\n  \"covered\": true,\n  \"reason\": \"\"\n}",
+   "relative_path": "label_repair_2/label_coverage/S202-003#01/label_coverage_attempt_001.json",
+   "stage": "label_coverage",
+   "status": "accepted",
+   "system_digest": "60bec7dcba1d100dab216a51e29fc25ed55f67da5fcbe9422ddb9e95cd7bdef2",
+   "user_digest": "1a993f00504abea5a755ee6cea07ceb9dd7ba39e450b88879deca09574ea18f2"
+  },
+  {
+   "attempt": 1,
+   "finish_reason": "stop",
+   "messages_digest": "216b7667cc7618306a489382107497435e0644032082182969a003e2c0e3f963",
+   "preflight": {
+    "counting_backend": "HF Qwen chat template; verify MLX correspondence in pilot",
+    "input_tokens_exact": 701,
+    "minimum_output_tokens": 0,
+    "output_budget": 180,
+    "safety_margin_tokens": 256,
+    "tokenizer": {
+     "mode": "transformers_local",
+     "path": "tokenizers/qwen3.5-9b",
+     "tokenizer_files": [
+      "chat_template.jinja",
+      "merges.txt",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+     ]
+    },
+    "verified_context_tokens": 32768
+   },
+   "raw": "{\n\"accept\": true,\n\"reason\": \"The revised label accurately isolates the specific risk attributed to AI (negation/disruption) from the other parallel items in the source sentence.\"\n}",
+   "relative_path": "label_repair_2/label_guard_attempt_001.json",
+   "stage": "label_guard",
+   "status": "accepted",
+   "system_digest": "5cb734e77e27e961ca38707b94d6f3a6d70fe88dfc37c948094494c6e077df5b",
+   "user_digest": "7cf3bae436986ac29bd04a5c4b9b2c873a828f8383e091b492c58fffc1946beb"
+  },
+  {
+   "attempt": 1,
+   "finish_reason": "stop",
+   "messages_digest": "da5811555f13008b9efcafa70d643cee75e5e87e06847801572056938a75b39b",
+   "preflight": {
+    "counting_backend": "HF Qwen chat template; verify MLX correspondence in pilot",
+    "input_tokens_exact": 560,
+    "minimum_output_tokens": 0,
+    "output_budget": 250,
+    "safety_margin_tokens": 256,
+    "tokenizer": {
+     "mode": "transformers_local",
+     "path": "tokenizers/qwen3.5-9b",
+     "tokenizer_files": [
+      "chat_template.jinja",
+      "merges.txt",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+     ]
+    },
+    "verified_context_tokens": 32768
+   },
+   "raw": "{\n  \"label\": \"Warning against populists negating disruptive technologies like AI\"\n}",
+   "relative_path": "label_repair_2/label_repair_attempt_001.json",
+   "stage": "label_repair",
+   "status": "accepted",
+   "system_digest": "2e819a5bb172c5e790ec2577d6b975bca2ea1849637996411a6fd1fb8cbde375",
+   "user_digest": "975e55900c83dd00167f2c8103e01b285adbad2aec499a7e950ad5a8aff95c50"
+  },
+  {
+   "attempt": 1,
+   "finish_reason": "stop",
+   "messages_digest": "c5b64b1912bd5f16a8227997fb579f8362f8f74be5ed11c8bd7fa22eff78968d",
+   "preflight": {
+    "counting_backend": "HF Qwen chat template; verify MLX correspondence in pilot",
+    "input_tokens_exact": 3257,
+    "minimum_output_tokens": 0,
+    "output_budget": 450,
+    "safety_margin_tokens": 256,
+    "tokenizer": {
+     "mode": "transformers_local",
+     "path": "tokenizers/qwen3.5-9b",
+     "tokenizer_files": [
+      "chat_template.jinja",
+      "merges.txt",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+     ]
+    },
+    "verified_context_tokens": 32768
+   },
+   "raw": "{\n  \"claim_sentence_ids\": [\n    \"S202-003#01\"\n  ],\n  \"ai_anchor_sentence_ids\": [\n    \"S202-003#01\"\n  ]\n}",
+   "relative_path": "link_locator_attempt_001.json",
+   "stage": "link_locator",
+   "status": "accepted",
+   "system_digest": "e5da8f7d05080c886c164ccd7323159500f3e77c9ae0db1ab6a5eb9bea31c304",
+   "user_digest": "c92399e103b69443b40667f586bb128887c8961d9cf9039aed9c6a4dad695402"
+  }
+ ],
+ "candidate": {
+  "label": "Warning against negating disruptive technologies like AI",
+  "occurrence_id": "S202-D001",
+  "origin": "discovery",
+  "segment_ids": [
+   "S202-003"
+  ],
+  "speech_id": "S202"
+ },
+ "fixture_version": 1,
+ "recorded_result": {
+  "adjudication": {
+   "ai_anchor_sentence_ids": [
+    "S202-003#01"
+   ],
+   "claim_sentence_ids": [
+    "S202-003#01"
+   ],
+   "disposition": "INCLUDE_ORIGINAL",
+   "label": "Warning against negating disruptive technologies like AI",
+   "segment_ids": [
+    "S202-003"
+   ]
+  },
+  "bridges": {},
+  "candidate": {
+   "label": "Warning against negating disruptive technologies like AI",
+   "occurrence_id": "S202-D001",
+   "origin": "discovery",
+   "segment_ids": [
+    "S202-003"
+   ],
+   "speech_id": "S202"
+  },
+  "claim_scope": null,
+  "fidelity": {
+   "claim_sentence_ids": [
+    "S202-003#01"
+   ],
+   "decision": "SUPPORTED",
+   "label": "Warning against negating disruptive technologies like AI",
+   "segment_ids": [
+    "S202-003"
+   ]
+  },
+  "fidelity_raw": {
+   "claim_sentence_ids": [
+    "S202-003#01"
+   ],
+   "decision": "SUPPORTED",
+   "label": "Warning against negating disruptive technologies like AI",
+   "segment_ids": [
+    "S202-003"
+   ]
+  },
+  "final": {
+   "ai_anchor_sentence_ids": [
+    "S202-003#01"
+   ],
+   "claim_sentence_ids": [
+    "S202-003#01"
+   ],
+   "disposition": "INCLUDE",
+   "label": "Warning against populists negating disruptive technologies like AI",
+   "label_status": "REVISED_VERIFIED",
+   "segment_ids": [
+    "S202-003"
+   ]
+  },
+  "label_coverage": {
+   "S202-003#01": {
+    "covered": true,
+    "reason": ""
+   }
+  },
+  "label_guard": {
+   "accept": true,
+   "reason": "The revised label accurately isolates the specific risk attributed to AI (negation/disruption) from the other parallel items in the source sentence."
+  },
+  "label_qa": {
+   "decision": "REVISE",
+   "label": "Warning against populists negating disruptive technologies like AI"
+  },
+  "links": {
+   "S202-003#01": true
+  },
+  "locator": {
+   "ai_anchor_sentence_ids": [
+    "S202-003#01"
+   ],
+   "claim_sentence_ids": [
+    "S202-003#01"
+   ]
+  },
+  "referents": {}
+ },
+ "segments": [
+  {
+   "end_offset": 758,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S202-001",
+   "segment_index": 1,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S202",
+   "start_offset": 0,
+   "text": "We are meeting in this Hall today at a time that is undeniably one of the most challenging in recent history. One look at the news, and we see the highest number of violent conflicts since the Second World War. including a full-scale war of aggression by Russia against Ukraine, an intensifying global climate crisis with extreme weather events causing devastation around the world, rising poverty, social divisions and a backsliding of human rights and development gains that were hard-earned over the past decades. The world seems to be in a sad state of affairs, and one wonders whether the worst is yet to come. We are indeed living in a time of uncertainty — in a time between times, so to speak. The old order is fading and a new one is yet to emerge. "
+  },
+  {
+   "end_offset": 1540,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S202-002",
+   "segment_index": 2,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S202",
+   "start_offset": 758,
+   "text": "Sometimes I compare our current situation to an earthquake: the entire Earth is still shaking, the tectonic plates are still moving, and we do not know yet where they will come to rest. But we instinctively feel that the fault lines will be deeper and wider in the end. We are already seeing shifts and cracks in our trade systems, security systems and multilateral systems — no wonder that has led to a sense of insecurity and unease and to the feeling of living in a permanent state of emergency. In this era of transformation, our citizens are rightly expecting answers. I deeply believe that, as politicians, it is our responsibility to formulate hopeful yet realistic visions. That means we must look at the world as it is. lucid and clear-headed, without rose-tinted glasses. "
+  },
+  {
+   "end_offset": 2405,
+   "keyword_match": "YES",
+   "matched_expression_ids": [
+    "K001"
+   ],
+   "normalization_version": "identity_v1",
+   "segment_id": "S202-003",
+   "segment_index": 3,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S202",
+   "start_offset": 1540,
+   "text": "It also means that we have to be on our guard against those polarizing populists who spread fake news and offer seemingly easy answers to complex questions, who want us to believe that we can solve problems by simply negating them, by pulling up the drawbridge and decoupling from reality, be it on climate change, disruptive technologies like artificial intelligence, mutual political and economic dependencies or the growing multipolarity in geopolitics. We cannot close our eyes to the complex realities of our modern world. There are simply no silver bullets or quick fixes. That would be another and very dangerous form of wishful thinking. After all. we should know — and especially. I would claim, in Europe — that wishful thinking is never a solid basis for policy. That was painfully proven to us on 24 February 2022. when Russia brutally invaded Ukraine. "
+  },
+  {
+   "end_offset": 3273,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S202-004",
+   "segment_index": 4,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S202",
+   "start_offset": 2405,
+   "text": "For a country like Austria — militarily neutral, export-oriented and at the heart of the European continent — the answer clearly lies in cooperation. We understand that, in order to deliver for our own citizens — to make their lives more secure, create economic opportunities and tackle global challenges — we need to work in partnership with others. That is why we are so deeply invested in multilateralism. It is part of Austria’s ONA. in fact — not least because Vienna is the proud home of one of the United Nations headquarters and over 50 international organizations. We know that the rules-based international order is our only protective shield against a world where might makes right and where unilateralism and the use of force rule. Frankly. I believe that no one in this Hall can deny that the rules-based international order — with all its imperfections. "
+  },
+  {
+   "end_offset": 4096,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S202-005",
+   "segment_index": 5,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S202",
+   "start_offset": 3273,
+   "text": "I agree — has served us all pretty well over the past eight decades: through a free and open global economy; through preventive diplomacy and peacekeeping, which have brought stability to our neighbourhoods, an effort which Austrian Blue Helmets have been supporting since 1960; through a web of international treaties and agreements addressing such diverse issues as disarmament and climate change; and through a system of human rights established 75 years ago in the Universal Declaration of Human Rights and confirmed 30 years ago in the Vienna Declaration and Programme of Action. However, we must ask ourselves honestly: is the multilateral system still fit for purpose? Can it last for another 80 years? The answer is simple and sobering: no. it cannot, and it will not. We need to reform it in order to preserve it. "
+  },
+  {
+   "end_offset": 5051,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S202-006",
+   "segment_index": 6,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S202",
+   "start_offset": 4096,
+   "text": "Because what we are seeing, and what I am hearing loudly in this very Hall, is that the rules-based international order is not inclusive enough. The Security Council no longer reflects today’s world. It needs to offer a seat to more of the countries left out at the time of its establishment, including from Africa. I can assure members that Austria will continue to push for reform, including in our candidature for a non-permanent seat on the Council in 2026. The multilateral system is not proactive or effective enough. It has made little impact in places like Afghanistan, where women are systematically denied their most basic rights to education and to participate in public life, and in the Sahel region, where a series of coups d’etat serve only the generals, not the citizens. It has not been able to stop Russia, one of the Council’s five permanent members, from invading its sovereign neighbour Ukraine in a fit of neo-imperialist aggression. "
+  },
+  {
+   "end_offset": 5946,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S202-007",
+   "segment_index": 7,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S202",
+   "start_offset": 5051,
+   "text": "What I am talking about is enlightened self-interest. I stand here today as a representative of a smaller country with a great history. After the First World War. my country shrank from an empire with over 50 million inhabitants to a State of fewer than 10 million people today and a fraction of its former territory. Yet where do we stand today in Austria? Today Austria is a successful and flourishing country, with a high degree of social stability, economic prosperity and environmental protection. It capital city. Vienna, has been voted again and again as the world’s most liveable city. I believe that there is a message there for those countries and leaders who want to turn back the clock and who abuse history as a pretext to justify their violence today. They are on the wrong track. We cannot build a future while being stuck in the past. We Austrians have learned from our history. "
+  },
+  {
+   "end_offset": 6892,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S202-008",
+   "segment_index": 8,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S202",
+   "start_offset": 5946,
+   "text": "It is precisely those experiences of the past that make us care so strongly about multilateralism. There is simply no better alternative for safeguarding our prosperity and security and for tackling global challenges. That is why we are deeply invested in our partnerships with our friends and neighbours in Europe and within the European Union, with organizations such as the United Nations and the Organization for Security and Cooperation in Europe, with our strategic partners around the globe and with engaged civil society organizations and the private sector. We have also increased our outreach to the Asia-Pacific region, and we are engaging with African partners, very importantly, in the spirit of mutual respect and common interests. In the beginning. I said that we should look at the world as it is. The bitter truth is that we are more divided than ever. All too often, even in this Hall, we talk at. rather than with, each other. "
+  },
+  {
+   "end_offset": 7715,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S202-009",
+   "segment_index": 9,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S202",
+   "start_offset": 6892,
+   "text": "We speak instead of listening. Therefore, today I would like us all to remember why this Hall was built in the first place — as a space for real dialogue, not an echo chamber or a club for like-minded countries, a place where we advocate for our principles and values, without denying other points of view. Yes. it is where we have heated debates and difficult negotiations, but in the end. it is where we can always reach a compromise. Let me be very clear: I am not championing nihilism nor moral reductionism. We know exactly where we stand. Austria will always speak out for the values and principles that we hold dear, proudly and resolutely. I am deeply convinced that our societies based on freedom, pluralism and individual rights are the best guarantee for our citizens’ security and prosperity. At the same time. "
+  },
+  {
+   "end_offset": 8600,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S202-010",
+   "segment_index": 10,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S202",
+   "start_offset": 7715,
+   "text": "I clearly reject the notion of being “either with us or against us”, the idea of cancelling entire societies and cultures and reverting to moralizing, finger-pointing or self-righteousness. That is a lesson that we Europeans also have to learn, and quickly. Let us not kid ourselves: the world is simply not black and white. It is simply not that easy. To me. that would not be responsible statecraft. It might play well with the social media bubble, but it does not reflect reality. It will only strengthen the fringes of our societies, not the centre. That is why Austria will continue to be a champion of sensible and pragmatic multilateralism as we adapt, innovate and recalibrate our international cooperation. All of that is difficult and requires endurance, strategic patience, a lot of explaining and a healthy dose of realism, but if we succeed, all of us will be better off. "
+  },
+  {
+   "end_offset": 8692,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S202-011",
+   "segment_index": 11,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S202",
+   "start_offset": 8600,
+   "text": "We will emerge from this era of transformation stronger, more prosperous and more resilient."
+  }
+ ],
+ "source": {
+  "code_sha256": "d4829be156bc3a13a14fd02f8357ed7a71807fcdc720df69883a36e11aa7f11f",
+  "decision_file": "runs/ffs-v3.1-33dad485f082af/03/validation_v4_7f29b3b437b7/subsets/da4ac1dd4c8d/decisions/S202.json",
+  "decision_file_sha256": "e46b27b2395a6d7f92f90032ba8a5aed9428549b70b731c9163be3b2e44e17c3",
+  "model": {
+   "base_url": "http://127.0.0.1:1234/v1",
+   "context_verified": true,
+   "max_context_tokens": 32768,
+   "model_id": "qwen35-local",
+   "model_revision": "qwen/qwen3.5-9b@4bit",
+   "safety_margin_tokens": 256,
+   "seed": 42,
+   "temperature": 0.0,
+   "timeout_seconds": 300,
+   "tokenizer_mode": "transformers_local",
+   "tokenizer_path": "tokenizers/qwen3.5-9b",
+   "top_p": 1.0
+  },
+  "prompt_hashes": {
+   "adjudication": "33c49aa81bd9d38b755a1d32922e11ec28be004cd25e9f6ca5de02c7dc5119a6",
+   "bridge_qa": "6c8dfa4dc2cda3cafba4c1b6e31106d2fcae9ddfc9df0a0effdfbcb39e2d226b",
+   "claim_scope": "16b8f11450ae1af8e3a84fc8e087ae19da9f7103d33e011cc076fca549a3781a",
+   "fidelity": "99d398846d3b73423880b114746546b8a3b07c946bfa702c6296d21d2e3bc942",
+   "label_coverage": "defa8ee62e6bf6ca40f94eb3ac9fb9ab02ddd0f8aedd1b5ce555c15ec5906f13",
+   "label_guard": "317ee39f51e56fdffa848c722e74882eaf4bc8e25e24038fe3dcd1add92ffcaa",
+   "label_qa": "44da21a4f933d76da3ec286adef44194ea1bd2b4f45436d707080da1427bab69",
+   "label_repair": "4faf7d2d9230373231915c10e0d90c91a5f478c227b653930e3b7aa4a18e8975",
+   "link_locator": "981949154d8298e6ec9ec9a725a1ecac658b0ce9705f547799b88ac56d1e12a7",
+   "referent": "fb94b6eab764f510df05bb70b6511a30e43b78e1ca7224d1e5460bdd2b5f9c88"
+  },
+  "run": "ffs-v3.1-33dad485f082af",
+  "subset": "da4ac1dd4c8d",
+  "validation_id": "7f29b3b437b7ded00c071e152ee989d335ca1de98ea00947f74985b58fd680d2"
+ }
+}

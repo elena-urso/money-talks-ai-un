@@ -1,0 +1,61 @@
+# Phase 04V, verification r2: human check of the labels of the 03H pass h2 dataset before phase 04C.
+# Claude Code read all 506 labels against their claim and anchor sentences (and the speech text where in doubt)
+# and proposed a correction for the labels the evidence does not support; the user approved all 8 on 2026-11-25.
+# Only these labels change; every other row is identical to h2.
+phase: 04V
+validation_id: 08b695f85aeb9b43cdbd9a3be21601df11202b0446074033ca1931eaca3d3be1
+source_pass: h2
+source_topics_sha256: f2f2668b9b177ba919157e36c9484976142d656ffe12d6c6e2c7ff40157483d2
+tag: r2
+reviewer: FFS Research (proposals by Claude Code from reading every label against its claim and anchor sentences;
+  each approved by the user)
+date: '2026-11-25'
+decisions:
+- topic_id: S308-D001
+  decision: REVISE_LABEL
+  previous_label: AI risk of job displacement and fear of obsolescence
+  label: Media headlines spread fear of AI taking jobs
+  rationale: The speaker criticises lurid media headlines that spread fear of AI taking jobs; the label presented
+    that fear as a risk asserted by the speaker, who goes on to say the impact can be positive.
+- topic_id: S308-B011-T001
+  decision: REVISE_LABEL
+  previous_label: AI risk of job loss and human effort obsolescence
+  label: Media headlines spread fear of AI taking jobs
+  rationale: 'Same claim sentence as S308-D001: the speaker criticises media headlines spreading fear of AI taking
+    jobs, not asserting the risk.'
+- topic_id: S349-R25bfe490d98b-T001
+  decision: REVISE_LABEL
+  previous_label: Speaker loves AI institute more than anything
+  label: AI institute cited among Serbia's national achievements
+  rationale: '''I love it more than anything'' refers to the speaker''s country; the AI institute is only listed
+    among national achievements he will not praise.'
+- topic_id: S658-D002
+  decision: REVISE_LABEL
+  previous_label: Israel and US cooperation on AI for defense
+  label: Cooperation with Israel offers Arab states AI technologies
+  rationale: 'The sentence mentions no cooperation with the United States and no AI for defense: Arab and Muslim
+    leaders cooperating with Israel would obtain Israeli technologies, including defense and AI.'
+- topic_id: S689-R2f3c0517207c-T001
+  decision: REVISE_LABEL
+  previous_label: AI is one of multiple challenges driving post-Hobbesian war
+  label: AI among urgent challenges states fail to address together
+  rationale: 'The label inverted the causal link: the drift towards a state of war comes from not acting together
+    on the challenges, AI among them, not from AI.'
+- topic_id: S452-D001
+  decision: REVISE_LABEL
+  previous_label: AI risks include deep fakes, disinformation, and weaponization
+  label: Generative AI used for deep fakes and disinformation
+  rationale: The claim sentence speaks only of deep fakes and disinformation; weaponization comes from the previous
+    sentence, a separate topic (S452-B007-T001).
+- topic_id: S343-B004-T006
+  decision: REVISE_LABEL
+  previous_label: Commitment to convene high-level advisory body on AI
+  label: Singapore welcomes UN high-level advisory body on AI
+  rationale: The Secretary-General convenes the advisory body; Singapore welcomes the decision and makes no commitment
+    to convene it.
+- topic_id: S637-D007
+  decision: REVISE_LABEL
+  previous_label: Commitment to partner globally on AI governance
+  label: Support for UN AI scientific panel and governance dialogue
+  rationale: The text commends the scientific panel on AI and welcomes the global dialogue on AI governance; it
+    states no commitment to partner globally.

@@ -1,0 +1,503 @@
+{
+ "calls": [
+  {
+   "attempt": 1,
+   "finish_reason": "stop",
+   "messages_digest": "3950b487dca1b33913c241529624ba27b433a97751cc42769a7ba121a1fad8d1",
+   "preflight": {
+    "counting_backend": "HF Qwen chat template; verify MLX correspondence in pilot",
+    "input_tokens_exact": 1833,
+    "minimum_output_tokens": 0,
+    "output_budget": 550,
+    "safety_margin_tokens": 256,
+    "tokenizer": {
+     "mode": "transformers_local",
+     "path": "tokenizers/qwen3.5-9b",
+     "tokenizer_files": [
+      "chat_template.jinja",
+      "merges.txt",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+     ]
+    },
+    "verified_context_tokens": 32768
+   },
+   "raw": "{\n  \"disposition\": \"INCLUDE_REVISED\",\n  \"label\": \"Commitment to preserve human empathy against AI\",\n  \"segment_ids\": [\n    \"S276-014#04\",\n    \"S276-014#05\",\n    \"S276-014#08\",\n    \"S276-017#15\"\n  ],\n  \"claim_sentence_ids\": [\n    \"S276-017#15\"\n  ],\n  \"ai_anchor_sentence_ids\": [\n    \"S276-014#04\",\n    \"S276-014#05\",\n    \"S276-014#08\"\n  ]\n}",
+   "relative_path": "adjudication_attempt_001.json",
+   "stage": "adjudication",
+   "status": "accepted",
+   "system_digest": "5210c257127cf33aa7b5d2c162a04ab36f0c130ea8a0dce15f8ee101272debe4",
+   "user_digest": "db6db2c2930e1409cc70088e5f9f17afd9e030f1b26a91522396f53396d33468"
+  },
+  {
+   "attempt": 1,
+   "finish_reason": "stop",
+   "messages_digest": "1ee35cfe314f43cb6c807db1d65bdbd178856573ee66dcad46d8660a7c88ebc9",
+   "preflight": {
+    "counting_backend": "HF Qwen chat template; verify MLX correspondence in pilot",
+    "input_tokens_exact": 1389,
+    "minimum_output_tokens": 0,
+    "output_budget": 300,
+    "safety_margin_tokens": 256,
+    "tokenizer": {
+     "mode": "transformers_local",
+     "path": "tokenizers/qwen3.5-9b",
+     "tokenizer_files": [
+      "chat_template.jinja",
+      "merges.txt",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+     ]
+    },
+    "verified_context_tokens": 32768
+   },
+   "raw": "{\n  \"linked\": true,\n  \"competing_sentence_ids\": []\n}",
+   "relative_path": "claim_links/S276-017#15/bridge_qa_attempt_001.json",
+   "stage": "bridge_qa",
+   "status": "accepted",
+   "system_digest": "9b4edde427b4cd9eb4f911d6370910793706813041f8c269553c8d157b59dff2",
+   "user_digest": "48bd25cebe135d3cb968b09fa495e01f8e44f6079b290bdb79c68cee7f5a42fd"
+  },
+  {
+   "attempt": 1,
+   "finish_reason": "stop",
+   "messages_digest": "b6c16dac6f44e567b5b4c91dfa5575bd8d05441af5b37ff0783f100528355fb7",
+   "preflight": {
+    "counting_backend": "HF Qwen chat template; verify MLX correspondence in pilot",
+    "input_tokens_exact": 536,
+    "minimum_output_tokens": 0,
+    "output_budget": 350,
+    "safety_margin_tokens": 256,
+    "tokenizer": {
+     "mode": "transformers_local",
+     "path": "tokenizers/qwen3.5-9b",
+     "tokenizer_files": [
+      "chat_template.jinja",
+      "merges.txt",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+     ]
+    },
+    "verified_context_tokens": 32768
+   },
+   "raw": "{\n  \"relation\": \"NONE\",\n  \"referring_expression\": \"\",\n  \"antecedent_sentence_ids\": []\n}",
+   "relative_path": "claim_links/S276-017#15/referent_attempt_001.json",
+   "stage": "referent",
+   "status": "accepted",
+   "system_digest": "c93c7bf3b7d6a3c5615492d5c2da095364379d9178fc6fd1c373ad4d9ef53bd0",
+   "user_digest": "0a829596b14daf85427b6bcb1f4b10d835718eac3b2d96ba938a412b58102191"
+  },
+  {
+   "attempt": 1,
+   "finish_reason": "stop",
+   "messages_digest": "ac7c115a68fd029b0f8c5b6a0d3a2aa32f377ec2ad4a66584761a1a3f011d09a",
+   "preflight": {
+    "counting_backend": "HF Qwen chat template; verify MLX correspondence in pilot",
+    "input_tokens_exact": 7219,
+    "minimum_output_tokens": 0,
+    "output_budget": 500,
+    "safety_margin_tokens": 256,
+    "tokenizer": {
+     "mode": "transformers_local",
+     "path": "tokenizers/qwen3.5-9b",
+     "tokenizer_files": [
+      "chat_template.jinja",
+      "merges.txt",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+     ]
+    },
+    "verified_context_tokens": 32768
+   },
+   "raw": "{\n  \"decision\": \"SUPPORTED\",\n  \"label\": \"Commitment to preserve human empathy against AI\",\n  \"segment_ids\": [\n    \"S276-017\"\n  ],\n  \"claim_sentence_ids\": [\n    \"S276-017#15\"\n  ]\n}",
+   "relative_path": "fidelity_attempt_001.json",
+   "stage": "fidelity",
+   "status": "accepted",
+   "system_digest": "ca1ef22cb2af94b3dbc81e1d151f8ba467a0b52daa35e2f74fad83cafa9ce7eb",
+   "user_digest": "04a6e7c8d0626c32d560f93e97b8efac30a521e829108f29f934c4630ed86673"
+  },
+  {
+   "attempt": 1,
+   "finish_reason": "stop",
+   "messages_digest": "25e5052e24c8fbc727a5f3bbbc289fb53c15c7224b40d2a1de38a88b6740421d",
+   "preflight": {
+    "counting_backend": "HF Qwen chat template; verify MLX correspondence in pilot",
+    "input_tokens_exact": 6359,
+    "minimum_output_tokens": 0,
+    "output_budget": 450,
+    "safety_margin_tokens": 256,
+    "tokenizer": {
+     "mode": "transformers_local",
+     "path": "tokenizers/qwen3.5-9b",
+     "tokenizer_files": [
+      "chat_template.jinja",
+      "merges.txt",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+     ]
+    },
+    "verified_context_tokens": 32768
+   },
+   "raw": "{\n  \"claim_sentence_ids\": [\n    \"S276-017#15\"\n  ],\n  \"ai_anchor_sentence_ids\": [\n    \"S276-014#04\",\n    \"S276-014#05\",\n    \"S276-014#08\"\n  ]\n}",
+   "relative_path": "link_locator_attempt_001.json",
+   "stage": "link_locator",
+   "status": "accepted",
+   "system_digest": "e5da8f7d05080c886c164ccd7323159500f3e77c9ae0db1ab6a5eb9bea31c304",
+   "user_digest": "9f9c54e9838273eb5a95d0f2c4e487e11c76cf7a0ac68ba9f469f94fcfd7aa9a"
+  }
+ ],
+ "candidate": {
+  "label": "Commitment to preserve human empathy against AI",
+  "occurrence_id": "S276-D007",
+  "origin": "discovery",
+  "segment_ids": [
+   "S276-017"
+  ],
+  "speech_id": "S276"
+ },
+ "fixture_version": 1,
+ "recorded_result": {
+  "adjudication": {
+   "ai_anchor_sentence_ids": [
+    "S276-014#04",
+    "S276-014#05",
+    "S276-014#08"
+   ],
+   "claim_sentence_ids": [
+    "S276-017#15"
+   ],
+   "disposition": "INCLUDE_REVISED",
+   "label": "Commitment to preserve human empathy against AI",
+   "segment_ids": [
+    "S276-014",
+    "S276-017"
+   ]
+  },
+  "bridges": {
+   "S276-017#15": {
+    "competing_sentence_ids": [],
+    "linked": true
+   }
+  },
+  "candidate": {
+   "label": "Commitment to preserve human empathy against AI",
+   "occurrence_id": "S276-D007",
+   "origin": "discovery",
+   "segment_ids": [
+    "S276-017"
+   ],
+   "speech_id": "S276"
+  },
+  "claim_scope": null,
+  "fidelity": {
+   "claim_sentence_ids": [
+    "S276-017#15"
+   ],
+   "decision": "SUPPORTED",
+   "label": "Commitment to preserve human empathy against AI",
+   "segment_ids": [
+    "S276-017"
+   ]
+  },
+  "fidelity_raw": {
+   "claim_sentence_ids": [
+    "S276-017#15"
+   ],
+   "decision": "SUPPORTED",
+   "label": "Commitment to preserve human empathy against AI",
+   "segment_ids": [
+    "S276-017"
+   ]
+  },
+  "final": {
+   "ai_anchor_sentence_ids": [],
+   "claim_sentence_ids": [],
+   "disposition": "EXCLUDE",
+   "label": null,
+   "label_status": "NOT_INCLUDED",
+   "segment_ids": []
+  },
+  "label_coverage": {},
+  "label_guard": null,
+  "label_qa": null,
+  "links": {
+   "S276-017#15": true
+  },
+  "locator": {
+   "ai_anchor_sentence_ids": [
+    "S276-014#04",
+    "S276-014#05",
+    "S276-014#08"
+   ],
+   "claim_sentence_ids": [
+    "S276-017#15"
+   ]
+  },
+  "referents": {
+   "S276-017#15": {
+    "antecedent_sentence_ids": [],
+    "referring_expression": "",
+    "relation": "NONE"
+   }
+  }
+ },
+ "segments": [
+  {
+   "end_offset": 823,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S276-001",
+   "segment_index": 1,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S276",
+   "start_offset": 0,
+   "text": "Over three millenniums ago. our great leader Moses addressed the people of Israel as they were about to enter the Promised Land. He said that they would find there two mountains facing one another: Mount Gerizim. the site on which a great blessing would be proclaimed, and Mount Ebal. the site of a great curse. Moses said that the people’s fate would be determined by the choice they made between the blessing and the curse. That same choice has echoed down the ages not just for the people of Israel but for all humankind. We face such a choice today. It will determine whether we enjoy the blessings of a historic peace of boundless prosperity and hope or suffer the curse of a horrific war. terrorism and despair. When I last spoke at this rostrum five years ago (see A/73/PV.10). I warned about the tyrants of Tehran. "
+  },
+  {
+   "end_offset": 1673,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S276-002",
+   "segment_index": 2,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S276",
+   "start_offset": 823,
+   "text": "They have been nothing but a curse — a curse to their own people, to our region and to the entire world. But at that time. I also spoke about a great blessing that I could see on the horizon. I said that the common threat of Iran had “brought Israel and many Arab States closer than ever before, in [a] .. friendship that I have not seen in my lifetime” (A/73/PV.10. p.39). I said that the day would “soon arrive when Israel [would] be able to expand peace ... beyond Egypt and Jordan to other Arab neighbours” (ibid.). Now. in countless meetings with world leaders. I made the case that Israel and the Arab States shared many common interests and that I believed that those many common interests could facilitate a breakthrough for a broader peace in our region. Some may applaud now. but at the time many dismissed my optimism as wishful thinking. "
+  },
+  {
+   "end_offset": 2524,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S276-003",
+   "segment_index": 3,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S276",
+   "start_offset": 1673,
+   "text": "Their pessimism was based on a quarter-century of good intentions and failed peacemaking. Why were those good intentions? Why did they always meet failure? Because they were based on one false idea — that unless we first concluded a peace agreement with the Palestinians, no other Arab State would normalize its relations with Israel. I have long sought to make peace with the Palestinians, but I also believe that we must not give the Palestinians a veto over new peace treaties with Arab States. The Palestinians could greatly benefit from a broader peace. They should be part of the process, but they should not have a veto over the process. And I also believe that making peace with more Arab States would actually increase the prospects of making peace between Israel and the Palestinians. The Palestinians are only 2 per cent of the Arab world. "
+  },
+  {
+   "end_offset": 3462,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S276-004",
+   "segment_index": 4,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S276",
+   "start_offset": 2524,
+   "text": "As long as they believe that the other 98 per cent will remain in a warlike State with Israel, that larger mass, that larger Arab world, could eventually choke, dissolve and destroy the Jewish State. So when the Palestinians see that most of the Arab world has reconciled itself to the Jewish State, they too will be more likely to abandon the fantasy of destroying Israel and finally embrace a path of genuine peace with it. For years, my approach to peace was rejected by the so-called experts. Well, they were wrong. Under their approach, we did not forge a single peace treaty for a quarter-century. Yet in 2020. under the approach that I advocated, we tried something different, and in no time we achieved a remarkable breakthrough. We achieved four peace treaties, working with the United States. Israel forged four peace agreements in four months with four Arab countries: the United Arab Emirates. Bahrain, the Sudan and Morocco. "
+  },
+  {
+   "end_offset": 4305,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S276-005",
+   "segment_index": 5,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S276",
+   "start_offset": 3462,
+   "text": "The Abraham Accords were a pivot of history. And today, we all see the blessings of those accords. Trade and investment with our new peace partners are booming. Our nations cooperate in commerce, energy, water, agriculture, medicine, climate and many, many other fields. Close to a million Israelis have visited the United Arab Emirates in the past three years. Every day. Israelis save time and money by doing something they could not do for 70 years. They fly over the Arabian peninsula to destinations in the Gulf. India, the Far East and Australia. The Abraham Accords ushered in another dramatic change. They brought Arabs and Jews closer together. We see it in the frequent Jewish weddings in Dubai, in the dedication of a Torah scroll in a synagogue in Bahrain, in the visitors flocking to the Museum of Moroccan Judaism in Casablanca. "
+  },
+  {
+   "end_offset": 5123,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S276-006",
+   "segment_index": 6,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S276",
+   "start_offset": 4305,
+   "text": "We see it in lessons that are given to Arab students about the Holocaust in the United Arab Emirates. There is no question, the Abraham Accords heralded the dawn of a new age of peace. But I believe that we are at the cusp of an even more dramatic breakthrough — an historic peace between Israel and Saudi Arabia. Such a peace will go a long way to ending the Arab-Israeli conflict. It will encourage other Arab States to normalize relations with Israel. It will enhance the prospects of peace with the Palestinians. It will encourage a broader reconciliation between Judaism and Islam, between Jerusalem and Mecca, between the descendants of Isaac and the descendants of Ishmael. All those are tremendous blessings. Two weeks ago. we saw another blessing already in sight. At the Group of 20 Summit. President Biden. "
+  },
+  {
+   "end_offset": 6069,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S276-007",
+   "segment_index": 7,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S276",
+   "start_offset": 5123,
+   "text": "Prime Minister Modi and European and Arab leaders announced plans for a visionary corridor that will stretch across the Arabian peninsula and Israel. It will connect India to Europe with maritime links, rail links, energy pipelines and fibre-optic cables. That corridor will bypass maritime chokepoints and dramatically lower the costs of goods, communication and energy for over 2 billion people. That is an historic change for my country. The land of Israel is situated on the crossroads between Africa. Asia and Europe, and for centuries my country was repeatedly invaded by empires passing through it on their campaigns of plunder and conquest elsewhere. But today, as we tear down walls of enmity. Israel can become a bridge of peace and prosperity between those continents. Peace between Israel and Saudi Arabia will truly create a new Middle East. So everyone should understand the magnitude of the transformation that we seek to advance. "
+  },
+  {
+   "end_offset": 6880,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S276-008",
+   "segment_index": 8,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S276",
+   "start_offset": 6069,
+   "text": "Here I display a map of the Middle East in 1948. the year Israel was established. Here is Israel in 1948. It is a tiny country, isolated and surrounded by a hostile Arab world. In our first 70 years, we made peace with Egypt and Jordan. And then in 2020. we made the Abraham Accords, peace with another four Arab States. Now let us look at what happens when we make peace between Israel and Saudi Arabia. The whole Middle East changes. We tear down the walls of enmity. We bring the possibility of peace to the entire region. But we do something else. A few years ago. I stood here with a red marker to show the curse — a great curse, the curse of a nuclear Iran. But today. I bring this marker to show a great blessing — the blessing of a new Middle East between Israel. Saudi Arabia and our other neighbours. "
+  },
+  {
+   "end_offset": 7829,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S276-009",
+   "segment_index": 9,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S276",
+   "start_offset": 6880,
+   "text": "We will not only bring down barriers between Israel and our neighbours; we will build a new corridor of peace and prosperity that connects Asia through the United Arab Emirates. Saudi Arabia. Jordan and Israel to Europe. That is an extraordinary change, a monumental change, another pivot of history. As the circle of peace expands. I believe that a real path towards a genuine peace with our Palestinian neighbours can finally be achieved. But there is a caveat. It has to be said here forcefully. Peace can be achieved only if it is based on truth. It cannot be based on lies. It cannot be based on the endless vilification of the Jewish people. Palestinian leader Mahmoud Abbas must stop spreading the horrible antisemitic conspiracies against the Jewish people and the Jewish State. He recently said that Hitler was not an antisemite. You cannot make this up. But he did. He said that. The Palestinian Authority must stop glorifying terrorists. "
+  },
+  {
+   "end_offset": 8699,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S276-010",
+   "segment_index": 10,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S276",
+   "start_offset": 7829,
+   "text": "It must stop its ghoulish pay-to- slay policy of giving money to Palestinian terrorists for the murder of Jews. That is all outrageous. It must stop for peace to prevail. Antisemitism must be rejected wherever it appears, whether on the left or on the right, whether in the halls of universities or in the halls of the United Nations. For peace to prevail, the Palestinians must stop spewing Jew-hatred and finally reconcile themselves to the Jewish State. By that I mean not only to the existence of the Jewish State but to the right of the Jewish people to have a State of their own in their historic homeland, the land of Israel. And let me say. the people of Israel yearn for such a peace. I yearn for such a peace. As a young soldier over half a century ago. my comrades and I in Israel’s Special Forces faced mortal danger on many fronts and on many battlefields. "
+  },
+  {
+   "end_offset": 9572,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S276-011",
+   "segment_index": 11,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S276",
+   "start_offset": 8699,
+   "text": "From the warm waters of the Suez Canal to the frozen slopes of Mount Hermon, from the banks of the Jordan river to the tarmac of Beirut airport. Those experiences and other experiences taught me the cost of war. A fellow soldier was killed next to me. Another died in my arms. I buried my older brother. Those who have personally suffered the curse of war can best appreciate the blessings of peace. There are many hurdles on the path of peace. There are many hurdles on the extraordinary path to peace that I have just described. But I am committed to doing everything I can to overcome those hurdles, to forge a better future for Israel and all the peoples in our region. Two days ago. I discussed that vision of peace with President Biden. We share the same optimism for what can be achieved, and I deeply appreciate his commitment to seizing this historic opportunity. "
+  },
+  {
+   "end_offset": 10463,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S276-012",
+   "segment_index": 12,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S276",
+   "start_offset": 9572,
+   "text": "The United States of America is indispensable in that effort. Just as we achieved the Abraham Accords with the leadership of President Trump. I believe we can achieve peace with Saudi Arabia with the leadership of President Biden. Working together with the leadership of Crown Prince Mohammed bin Salman, we can shape a future of great blessings for all our peoples. Now we all know that there is a fly in that ointment, because we may rest assured that the fanatics ruling Iran will do everything they can to thwart this historic peace. Iran continues to spend billions to arm its terror proxies. It continues to extend its terror tentacles in the Middle East. Europe. Asia. South America and even North America. It even tried to assassinate the Secretary of State of the United States of America. It even tried to assassinate the National Security Advisor of the United States of America. "
+  },
+  {
+   "end_offset": 11449,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S276-013",
+   "segment_index": 13,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S276",
+   "start_offset": 10463,
+   "text": "That tells us all we need to know about Iran’s murderous intentions and Iran’s murderous nature. Iran continues to threaten international shipping lanes, hold foreign nationals for ransom and engage in nuclear blackmail. Over the past year, its murderous goons have killed hundreds and arrested thousands of Iran’s brave citizens. Iran’s drones and missile programme threaten Israel and our Arab neighbours. And Iran’s drones have brought and bring death and destruction to innocent people in the Ukraine. Yet the regime’s aggression is largely met by indifference in the international community. Eight years ago. the Western Powers promised that if Iran violated the nuclear deal, the sanctions would be snapped back. Well. Iran is violating the deal but the sanctions have not been snapped back. To stop its nuclear ambitions, that policy must change. Sanctions must be snapped back and. above all. Iran must face a credible military threat. As long as I am Prime Minister of Israel. "
+  },
+  {
+   "end_offset": 12254,
+   "keyword_match": "YES",
+   "matched_expression_ids": [
+    "K001"
+   ],
+   "normalization_version": "identity_v1",
+   "segment_id": "S276-014",
+   "segment_index": 14,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S276",
+   "start_offset": 11449,
+   "text": "I will do everything in my power to prevent Iran from getting nuclear weapons. Equally, we should support the brave women and men of Iran who despise the regime and yearn for freedom, who have gone out bravely on the sidewalks of Tehran and Iran’s other cities and faced death. It is the people of Iran, not their oppressors, who are our real partners for a better future. Whether our future will prove to be a blessing or a curse will also depend on how we address perhaps the most consequential development of our time — the rise of artificial intelligence (Al). The Al revolution is progressing at lightning speed. It took centuries for humankind to adapt to the agricultural revolution. It took decades to adapt to the industrial revolution. We may have but a few years to adapt to the Al revolution. "
+  },
+  {
+   "end_offset": 13145,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S276-015",
+   "segment_index": 15,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S276",
+   "start_offset": 12254,
+   "text": "The perils are great, and they are before us: the disruption of democracy, the manipulation of minds, the decimation of jobs, the proliferation of crime and the hacking of all the systems that facilitate modern life. Yet even more disturbing is the potential eruption of Al-driven wars that could achieve an unimaginable scale. Behind that perhaps looms an even greater threat, once the stuff of science fiction — that self-taught machines could eventually control humans instead of the other way around. The world’s leading nations, however competitive, must address those dangers. We must do so quickly, and we must do so together. We must ensure that the promise of an Al utopia does not turn into an Al dystopia. We have so much to gain. Let us imagine the blessings of finally cracking the genetic code, extending human life by decades and dramatically reducing the ravages of old age. "
+  },
+  {
+   "end_offset": 14052,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S276-016",
+   "segment_index": 16,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S276",
+   "start_offset": 13145,
+   "text": "Let us imagine health care tailored to each individual’s genetic composition and predictive medicine that prevents diseases long before they occur. Let us imagine robots helping to care for the elderly. Let us imagine the end of traffic jams with self-driving vehicles on the ground, below the ground and in the air. Let us imagine personalized education that cultivates each person’s full potential throughout their lifetime. Let us imagine a world with boundless clean energy and natural resources for all nations. Let us imagine precision agriculture and automated factories that yield food and goods in an abundance that ends hunger and want. I know that sounds like a John Lennon song, but it could all happen. Let us imagine that we can achieve the end of scarcity, something that has eluded humankind for all history. It is all within our reach. And here is something else within our reach. With Al. "
+  },
+  {
+   "end_offset": 14986,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S276-017",
+   "segment_index": 17,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S276",
+   "start_offset": 14052,
+   "text": "we can explore the heavens as never before and extend humankind beyond our blue planet. For good or bad. the developments of Al will be spearheaded by a handful of nations. And my country. Israel, is already among them. Just as Israel’s technological revolution provided the world with breathtaking innovations. I am confident that Al developed by Israel will once again help all humankind. I call upon world leaders to come together to shape the great changes before us. but to do so in a responsible and ethical way. Our goal must be to ensure that Al brings more freedom and not less, prevents wars instead of starting them, and ensures that people live longer. healthier, more productive and peaceful lives. That is in our reach. As we harness the powers of Al. let us always remember the irreplaceable value of human intuition and wisdom. Let us cherish and preserve the human capacity for empathy, which no machine can replace. "
+  },
+  {
+   "end_offset": 15716,
+   "keyword_match": "NO",
+   "matched_expression_ids": [],
+   "normalization_version": "identity_v1",
+   "segment_id": "S276-018",
+   "segment_index": 18,
+   "segmentation_version": "spacy_sentencizer_160word_v1",
+   "speech_id": "S276",
+   "start_offset": 14986,
+   "text": "Thousands of years ago. Moses presented the children of Israel with a timeless and universal choice. “Behold. I set before you this day a blessing and a curse” (The Holy Bible, Deuteronomy, 11-26). May we choose wisely between the curse and the blessings that stand before us this day. Let us harness our resolve and our courage to stop the curse of a nuclear Iran and roll back its fanaticism and aggression. Let us bring forth the blessings of a new Middle East that will transform lands once ridden with conflict and chaos into fields of prosperity and peace. And may we avoid the perils of Al by combining the forces of human and machine intelligence to usher in a brilliant future for our world, in our time and for all time."
+  }
+ ],
+ "source": {
+  "code_sha256": "d4829be156bc3a13a14fd02f8357ed7a71807fcdc720df69883a36e11aa7f11f",
+  "decision_file": "runs/ffs-v3.1-33dad485f082af/03/validation_v4_7f29b3b437b7/subsets/da4ac1dd4c8d/decisions/S276.json",
+  "decision_file_sha256": "590d008897ce1b34933f2881aba8afbdda9e6e30b0a5b98be63834cc3c40196e",
+  "model": {
+   "base_url": "http://127.0.0.1:1234/v1",
+   "context_verified": true,
+   "max_context_tokens": 32768,
+   "model_id": "qwen35-local",
+   "model_revision": "qwen/qwen3.5-9b@4bit",
+   "safety_margin_tokens": 256,
+   "seed": 42,
+   "temperature": 0.0,
+   "timeout_seconds": 300,
+   "tokenizer_mode": "transformers_local",
+   "tokenizer_path": "tokenizers/qwen3.5-9b",
+   "top_p": 1.0
+  },
+  "prompt_hashes": {
+   "adjudication": "33c49aa81bd9d38b755a1d32922e11ec28be004cd25e9f6ca5de02c7dc5119a6",
+   "bridge_qa": "6c8dfa4dc2cda3cafba4c1b6e31106d2fcae9ddfc9df0a0effdfbcb39e2d226b",
+   "claim_scope": "16b8f11450ae1af8e3a84fc8e087ae19da9f7103d33e011cc076fca549a3781a",
+   "fidelity": "99d398846d3b73423880b114746546b8a3b07c946bfa702c6296d21d2e3bc942",
+   "label_coverage": "defa8ee62e6bf6ca40f94eb3ac9fb9ab02ddd0f8aedd1b5ce555c15ec5906f13",
+   "label_guard": "317ee39f51e56fdffa848c722e74882eaf4bc8e25e24038fe3dcd1add92ffcaa",
+   "label_qa": "44da21a4f933d76da3ec286adef44194ea1bd2b4f45436d707080da1427bab69",
+   "label_repair": "4faf7d2d9230373231915c10e0d90c91a5f478c227b653930e3b7aa4a18e8975",
+   "link_locator": "981949154d8298e6ec9ec9a725a1ecac658b0ce9705f547799b88ac56d1e12a7",
+   "referent": "fb94b6eab764f510df05bb70b6511a30e43b78e1ca7224d1e5460bdd2b5f9c88"
+  },
+  "run": "ffs-v3.1-33dad485f082af",
+  "subset": "da4ac1dd4c8d",
+  "validation_id": "7f29b3b437b7ded00c071e152ee989d335ca1de98ea00947f74985b58fd680d2"
+ }
+}

@@ -1,0 +1,101 @@
+MACROARGUMENTS OF AI ARGUMENTS: STABILITY REPORT
+====================================================================================================
+
+Clustering: clustering_d567dcae8b56 (phase 04C of the speech-analysis pipeline; see clustering_manifest.json)
+Source: topics_final.csv, final output (after human adjudication) of the speech-analysis pipeline:
+        505 validated AI arguments in 177 UN General Assembly speeches. All rows kept.
+Method: the label of each argument is turned into a sentence embedding (text-embedding-qwen3-embedding-0.6b, local,
+        no instruction), reduced to 20 dimensions (PCA) and grouped with k-means
+        (50 restarts, fixed seed).
+Files:  topics_final_macroarguments_k4.csv, topics_final_macroarguments_k5.csv, topics_final_macroarguments_k6.csv:
+        same columns as topics_final.csv plus `macroargument` (code and name, e.g. 'M01: ...') right after
+        `topic`. Codes are ordered by group size within each k: the same code does not mean the same
+        theme at different k.
+
+HOW STABILITY IS MEASURED
+----------------------------------------------------------------------------------------------------
+Each of 100 replicates draws 80% of the 177 speeches (all their arguments together), refits
+k-means and compares it with the partition on all data.
+ARI     = agreement of the whole partition with each refit (1 = identical, 0 = chance).
+          Steinley (2004): >= 0.90 excellent, >= 0.80 good, >= 0.65 moderate, < 0.65 poor.
+Jaccard = for each group, its best overlap with a group of each refit.
+          Hennig (2007): >= 0.75 valid, 0.60-0.75 pattern but uncertain, < 0.50 the group dissolves.
+Reported: mean and 10th-90th percentile over the replicates.
+
+Choice of k: mean ARI >= 0.80, 10th-percentile ARI >= 0.65, every group Jaccard >= 0.75,
+smallest group >= 5%; among admissible k, the most stable above random data. These criteria were defined
+during the exploratory analysis and then applied unchanged; every k from 2 to 40 is reported in report.md.
+The rule picks k = 4. k = 5, 6 are exported as more detailed, exploratory levels.
+
+k = 4  (chosen by the rule)
+====================================================================================================
+Partition ARI: 0.91  (10th-90th percentile 0.87-0.96)  -> excellent
+
+code  Jaccard   10th-90th  stability   args speeches countries  name
+----------------------------------------------------------------------------------------------------
+M01     0.93  0.89-0.98   valid        142       74        59  AI for development and economic opportunity
+M02     0.99  0.97-1.00   valid        136       71        56  Risks and threats of AI
+M03     0.88  0.81-0.96   valid        120       73        55  Global and multilateral governance of AI
+M04     0.93  0.87-0.96   valid        107       75        54  Human-centred, ethical and inclusive AI
+
+Definitions:
+  M01  AI for development and economic opportunity
+        AI as a means of growth, development and access: sustainable development goals, the digital divide, innovation, and applications in agriculture, health and education.
+  M02  Risks and threats of AI
+        AI framed as a source of risk: disinformation and deepfakes, cyberattacks, autonomous weapons and conflict, misuse, and loss of human control.
+  M03  Global and multilateral governance of AI
+        Calls for, commitments to and proposals of international AI governance: the UN role, multilateral cooperation, new international bodies, norms and rules.
+  M04  Human-centred, ethical and inclusive AI
+        Normative conditions on AI: ethics, human dignity and rights, responsible and transparent use, guardrails, and fair and inclusive development.
+
+k = 5  (exploratory)
+====================================================================================================
+Partition ARI: 0.77  (10th-90th percentile 0.56-0.95)  -> moderate
+
+code  Jaccard   10th-90th  stability   args speeches countries  name
+----------------------------------------------------------------------------------------------------
+M01     0.74  0.46-0.98   uncertain    122       66        52  AI for development and growth
+M02     0.90  0.82-0.97   valid        114       66        54  Risks and threats of AI
+M03     0.79  0.52-0.96   valid        102       64        48  Global and multilateral governance of AI
+M04     0.86  0.70-0.98   valid         98       70        51  Ethical and responsible AI
+M05     0.59  0.20-0.94   dissolves     69       43        38  AI and humanity: human control, replacement and the pace of change
+
+Definitions:
+  M01  AI for development and growth
+        AI as a driver of development, growth and innovation: sustainable development goals, the digital divide, education and productivity.
+  M02  Risks and threats of AI
+        AI framed as a source of risk: disinformation and deepfakes, cyberattacks, autonomous weapons and conflict, and misuse.
+  M03  Global and multilateral governance of AI
+        Calls for, commitments to and proposals of international AI governance: the UN role, multilateral cooperation, new international bodies and rules.
+  M04  Ethical and responsible AI
+        Normative conditions on AI: ethics, human dignity, responsible use, guardrails, and regulation for fair and inclusive development.
+  M05  AI and humanity: human control, replacement and the pace of change
+        The relationship between AI and human beings: machines replacing or imitating people, loss of human control, AI that must serve humans, and change faster than societies can react.
+
+k = 6  (exploratory)
+====================================================================================================
+Partition ARI: 0.84  (10th-90th percentile 0.66-0.95)  -> good
+
+code  Jaccard   10th-90th  stability   args speeches countries  name
+----------------------------------------------------------------------------------------------------
+M01     0.92  0.82-0.97   valid        118       65        53  Risks and threats of AI
+M02     0.91  0.82-0.98   valid         88       65        48  Human-centred, ethical and inclusive AI
+M03     0.86  0.69-0.95   valid         86       50        40  AI as an engine of growth and transformation
+M04     0.76  0.53-0.94   valid         82       52        44  Concrete AI initiatives and cooperation (regional centres, summits, partnerships)
+M05     0.80  0.61-0.97   valid         67       48        39  Calls for global AI governance (frameworks, dialogue, multilateralism)
+M06     0.85  0.76-0.95   valid         64       40        36  AI and humanity: human control, replacement and the pace of change
+
+Definitions:
+  M01  Risks and threats of AI
+        AI framed as a source of risk: disinformation and deepfakes, cyberattacks, autonomous weapons and conflict, and misuse.
+  M02  Human-centred, ethical and inclusive AI
+        Normative conditions on AI: ethics, human dignity and rights, responsible use, guardrails, and fair and inclusive development.
+  M03  AI as an engine of growth and transformation
+        AI as a transformative force for the economy and society: growth, productivity, innovation and opportunities across sectors.
+  M04  Concrete AI initiatives and cooperation (regional centres, summits, partnerships)
+        Announcements and proposals of specific AI initiatives: regional AI centres, summits, cooperation programmes, partnerships for development, and new offices.
+  M05  Calls for global AI governance (frameworks, dialogue, multilateralism)
+        General calls for international AI governance: global frameworks, intergovernmental dialogue, multilateral cooperation and common rules.
+  M06  AI and humanity: human control, replacement and the pace of change
+        The relationship between AI and human beings: machines replacing or imitating people, loss of human control, AI that must serve humans, and change faster than societies can react.
+
