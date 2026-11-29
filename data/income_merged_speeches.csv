@@ -1,0 +1,756 @@
+"speech_id","country_code","year","income_group","attention","attention_diversity","discusses_ai","n_M01_development","n_M02_risks","n_M03_governance","n_M04_ethics"
+"S001","AGO",2022,"Lower middle income",0,0,0,0,0,0,0
+"S002","ALB",2022,"Upper middle income",0,0,0,0,0,0,0
+"S003","AND",2022,"High income",0,0,0,0,0,0,0
+"S004","ARE",2022,"High income",0,0,0,0,0,0,0
+"S005","ARG",2022,"Upper middle income",0,0,0,0,0,0,0
+"S006","ARM",2022,"Upper middle income",0,0,0,0,0,0,0
+"S007","ATG",2022,"High income",0,0,0,0,0,0,0
+"S008","AUS",2022,"High income",0,0,0,0,0,0,0
+"S009","AUT",2022,"High income",0,0,0,0,0,0,0
+"S010","AZE",2022,"Upper middle income",0,0,0,0,0,0,0
+"S011","BDI",2022,"Low income",0,0,0,0,0,0,0
+"S012","BEL",2022,"High income",0,0,0,0,0,0,0
+"S013","BEN",2022,"Lower middle income",0,0,0,0,0,0,0
+"S014","BFA",2022,"Low income",0,0,0,0,0,0,0
+"S015","BGD",2022,"Lower middle income",0,0,0,0,0,0,0
+"S016","BGR",2022,"Upper middle income",0,0,0,0,0,0,0
+"S017","BHR",2022,"High income",0,0,0,0,0,0,0
+"S018","BHS",2022,"High income",0,0,0,0,0,0,0
+"S019","BIH",2022,"Upper middle income",0,0,0,0,0,0,0
+"S020","BLR",2022,"Upper middle income",0,0,0,0,0,0,0
+"S021","BLZ",2022,"Upper middle income",0,0,0,0,0,0,0
+"S022","BOL",2022,"Lower middle income",0,0,0,0,0,0,0
+"S023","BRA",2022,"Upper middle income",0,0,0,0,0,0,0
+"S024","BRB",2022,"High income",0,0,0,0,0,0,0
+"S025","BRN",2022,"High income",0,0,0,0,0,0,0
+"S026","BTN",2022,"Lower middle income",0,0,0,0,0,0,0
+"S027","BWA",2022,"Upper middle income",0,0,0,0,0,0,0
+"S028","CAF",2022,"Low income",0,0,0,0,0,0,0
+"S029","CAN",2022,"High income",0,0,0,0,0,0,0
+"S030","CHE",2022,"High income",0,0,0,0,0,0,0
+"S031","CHL",2022,"High income",0,0,0,0,0,0,0
+"S032","CHN",2022,"Upper middle income",0,0,0,0,0,0,0
+"S033","CIV",2022,"Lower middle income",0,0,0,0,0,0,0
+"S034","CMR",2022,"Lower middle income",0,0,0,0,0,0,0
+"S035","COD",2022,"Low income",0,0,0,0,0,0,0
+"S036","COG",2022,"Lower middle income",0,0,0,0,0,0,0
+"S037","COL",2022,"Upper middle income",0,0,0,0,0,0,0
+"S038","COM",2022,"Lower middle income",0,0,0,0,0,0,0
+"S039","CPV",2022,"Lower middle income",0,0,0,0,0,0,0
+"S040","CRI",2022,"Upper middle income",0,0,0,0,0,0,0
+"S041","CUB",2022,"Upper middle income",0,0,0,0,0,0,0
+"S042","CYP",2022,"High income",0,0,0,0,0,0,0
+"S043","CZE",2022,"High income",0,0,0,0,0,0,0
+"S044","DEU",2022,"High income",0,0,0,0,0,0,0
+"S045","DJI",2022,"Lower middle income",0,0,0,0,0,0,0
+"S046","DMA",2022,"Upper middle income",0,0,0,0,0,0,0
+"S047","DNK",2022,"High income",0,0,0,0,0,0,0
+"S048","DOM",2022,"Upper middle income",0,0,0,0,0,0,0
+"S049","DZA",2022,"Lower middle income",0,0,0,0,0,0,0
+"S050","ECU",2022,"Upper middle income",0,0,0,0,0,0,0
+"S051","EGY",2022,"Lower middle income",0,0,0,0,0,0,0
+"S052","ERI",2022,"Low income",0,0,0,0,0,0,0
+"S053","ESP",2022,"High income",0,0,0,0,0,0,0
+"S054","EST",2022,"High income",0,0,0,0,0,0,0
+"S055","ETH",2022,"Low income",0,0,0,0,0,0,0
+"S057","FIN",2022,"High income",0,0,0,0,0,0,0
+"S058","FJI",2022,"Upper middle income",0,0,0,0,0,0,0
+"S059","FRA",2022,"High income",0,0,0,0,0,0,0
+"S060","FSM",2022,"Lower middle income",0,0,0,0,0,0,0
+"S061","GAB",2022,"Upper middle income",0,0,0,0,0,0,0
+"S062","GBR",2022,"High income",1,1,1,0,0,0,1
+"S063","GEO",2022,"Upper middle income",0,0,0,0,0,0,0
+"S064","GHA",2022,"Lower middle income",0,0,0,0,0,0,0
+"S065","GIN",2022,"Low income",0,0,0,0,0,0,0
+"S066","GMB",2022,"Low income",0,0,0,0,0,0,0
+"S067","GNB",2022,"Low income",0,0,0,0,0,0,0
+"S068","GNQ",2022,"Upper middle income",0,0,0,0,0,0,0
+"S069","GRC",2022,"High income",0,0,0,0,0,0,0
+"S070","GRD",2022,"Upper middle income",0,0,0,0,0,0,0
+"S071","GTM",2022,"Upper middle income",0,0,0,0,0,0,0
+"S072","GUY",2022,"Upper middle income",0,0,0,0,0,0,0
+"S073","HND",2022,"Lower middle income",0,0,0,0,0,0,0
+"S074","HRV",2022,"High income",0,0,0,0,0,0,0
+"S075","HTI",2022,"Lower middle income",0,0,0,0,0,0,0
+"S076","HUN",2022,"High income",0,0,0,0,0,0,0
+"S077","IDN",2022,"Lower middle income",0,0,0,0,0,0,0
+"S078","IND",2022,"Lower middle income",0,0,0,0,0,0,0
+"S079","IRL",2022,"High income",0,0,0,0,0,0,0
+"S080","IRN",2022,"Lower middle income",0,0,0,0,0,0,0
+"S081","IRQ",2022,"Upper middle income",0,0,0,0,0,0,0
+"S082","ISL",2022,"High income",0,0,0,0,0,0,0
+"S083","ISR",2022,"High income",0,0,0,0,0,0,0
+"S084","ITA",2022,"High income",0,0,0,0,0,0,0
+"S085","JAM",2022,"Upper middle income",0,0,0,0,0,0,0
+"S086","JOR",2022,"Upper middle income",0,0,0,0,0,0,0
+"S087","JPN",2022,"High income",0,0,0,0,0,0,0
+"S088","KAZ",2022,"Upper middle income",0,0,0,0,0,0,0
+"S089","KEN",2022,"Lower middle income",0,0,0,0,0,0,0
+"S090","KGZ",2022,"Lower middle income",0,0,0,0,0,0,0
+"S091","KHM",2022,"Lower middle income",0,0,0,0,0,0,0
+"S092","KIR",2022,"Lower middle income",0,0,0,0,0,0,0
+"S093","KNA",2022,"High income",0,0,0,0,0,0,0
+"S094","KOR",2022,"High income",0,0,0,0,0,0,0
+"S095","KWT",2022,"High income",0,0,0,0,0,0,0
+"S096","LAO",2022,"Lower middle income",0,0,0,0,0,0,0
+"S097","LBN",2022,"Lower middle income",0,0,0,0,0,0,0
+"S098","LBR",2022,"Low income",0,0,0,0,0,0,0
+"S099","LBY",2022,"Upper middle income",0,0,0,0,0,0,0
+"S100","LCA",2022,"Upper middle income",0,0,0,0,0,0,0
+"S101","LIE",2022,"High income",0,0,0,0,0,0,0
+"S102","LKA",2022,"Lower middle income",1,1,1,0,1,0,0
+"S103","LSO",2022,"Lower middle income",0,0,0,0,0,0,0
+"S104","LTU",2022,"High income",0,0,0,0,0,0,0
+"S105","LUX",2022,"High income",0,0,0,0,0,0,0
+"S106","LVA",2022,"High income",0,0,0,0,0,0,0
+"S107","MAR",2022,"Lower middle income",0,0,0,0,0,0,0
+"S108","MCO",2022,"High income",1,1,1,0,0,0,1
+"S109","MDA",2022,"Upper middle income",0,0,0,0,0,0,0
+"S110","MDG",2022,"Low income",0,0,0,0,0,0,0
+"S111","MDV",2022,"Upper middle income",0,0,0,0,0,0,0
+"S112","MEX",2022,"Upper middle income",0,0,0,0,0,0,0
+"S113","MHL",2022,"Upper middle income",0,0,0,0,0,0,0
+"S114","MKD",2022,"Upper middle income",0,0,0,0,0,0,0
+"S115","MLI",2022,"Low income",0,0,0,0,0,0,0
+"S116","MLT",2022,"High income",0,0,0,0,0,0,0
+"S117","MNE",2022,"Upper middle income",0,0,0,0,0,0,0
+"S118","MNG",2022,"Lower middle income",0,0,0,0,0,0,0
+"S119","MOZ",2022,"Low income",0,0,0,0,0,0,0
+"S120","MRT",2022,"Lower middle income",0,0,0,0,0,0,0
+"S121","MUS",2022,"Upper middle income",0,0,0,0,0,0,0
+"S122","MWI",2022,"Low income",0,0,0,0,0,0,0
+"S123","MYS",2022,"Upper middle income",0,0,0,0,0,0,0
+"S124","NAM",2022,"Upper middle income",0,0,0,0,0,0,0
+"S125","NER",2022,"Low income",0,0,0,0,0,0,0
+"S126","NGA",2022,"Lower middle income",0,0,0,0,0,0,0
+"S127","NIC",2022,"Lower middle income",0,0,0,0,0,0,0
+"S128","NLD",2022,"High income",0,0,0,0,0,0,0
+"S129","NOR",2022,"High income",0,0,0,0,0,0,0
+"S130","NPL",2022,"Lower middle income",0,0,0,0,0,0,0
+"S131","NRU",2022,"High income",0,0,0,0,0,0,0
+"S132","NZL",2022,"High income",0,0,0,0,0,0,0
+"S133","OMN",2022,"High income",0,0,0,0,0,0,0
+"S134","PAK",2022,"Lower middle income",0,0,0,0,0,0,0
+"S135","PAN",2022,"High income",0,0,0,0,0,0,0
+"S136","PER",2022,"Upper middle income",0,0,0,0,0,0,0
+"S137","PHL",2022,"Lower middle income",1,1,1,0,0,0,1
+"S138","PLW",2022,"Upper middle income",0,0,0,0,0,0,0
+"S139","PNG",2022,"Lower middle income",0,0,0,0,0,0,0
+"S140","POL",2022,"High income",0,0,0,0,0,0,0
+"S141","PRK",2022,"Low income",0,0,0,0,0,0,0
+"S142","PRT",2022,"High income",0,0,0,0,0,0,0
+"S143","PRY",2022,"Upper middle income",0,0,0,0,0,0,0
+"S144","PSE",2022,"Lower middle income",0,0,0,0,0,0,0
+"S145","QAT",2022,"High income",0,0,0,0,0,0,0
+"S146","ROU",2022,"High income",0,0,0,0,0,0,0
+"S147","RUS",2022,"Upper middle income",0,0,0,0,0,0,0
+"S148","RWA",2022,"Low income",1,1,1,1,0,0,0
+"S149","SAU",2022,"High income",0,0,0,0,0,0,0
+"S150","SDN",2022,"Low income",0,0,0,0,0,0,0
+"S151","SEN",2022,"Lower middle income",0,0,0,0,0,0,0
+"S152","SGP",2022,"High income",0,0,0,0,0,0,0
+"S153","SLB",2022,"Lower middle income",0,0,0,0,0,0,0
+"S154","SLE",2022,"Low income",0,0,0,0,0,0,0
+"S155","SLV",2022,"Lower middle income",0,0,0,0,0,0,0
+"S156","SMR",2022,"High income",0,0,0,0,0,0,0
+"S157","SOM",2022,"Low income",0,0,0,0,0,0,0
+"S158","SRB",2022,"Upper middle income",0,0,0,0,0,0,0
+"S159","SSD",2022,"Low income",0,0,0,0,0,0,0
+"S160","SUR",2022,"Upper middle income",0,0,0,0,0,0,0
+"S161","SVK",2022,"High income",0,0,0,0,0,0,0
+"S162","SVN",2022,"High income",0,0,0,0,0,0,0
+"S163","SWE",2022,"High income",0,0,0,0,0,0,0
+"S164","SWZ",2022,"Lower middle income",0,0,0,0,0,0,0
+"S165","SYC",2022,"High income",0,0,0,0,0,0,0
+"S166","SYR",2022,"Low income",0,0,0,0,0,0,0
+"S167","TCD",2022,"Low income",0,0,0,0,0,0,0
+"S168","TGO",2022,"Low income",0,0,0,0,0,0,0
+"S169","THA",2022,"Upper middle income",0,0,0,0,0,0,0
+"S170","TJK",2022,"Lower middle income",0,0,0,0,0,0,0
+"S171","TKM",2022,"Upper middle income",0,0,0,0,0,0,0
+"S172","TLS",2022,"Lower middle income",0,0,0,0,0,0,0
+"S173","TON",2022,"Upper middle income",0,0,0,0,0,0,0
+"S174","TTO",2022,"High income",0,0,0,0,0,0,0
+"S175","TUN",2022,"Lower middle income",0,0,0,0,0,0,0
+"S176","TUR",2022,"Upper middle income",0,0,0,0,0,0,0
+"S177","TUV",2022,"Upper middle income",0,0,0,0,0,0,0
+"S178","TZA",2022,"Lower middle income",0,0,0,0,0,0,0
+"S179","UGA",2022,"Low income",0,0,0,0,0,0,0
+"S180","UKR",2022,"Lower middle income",0,0,0,0,0,0,0
+"S181","URY",2022,"High income",0,0,0,0,0,0,0
+"S182","USA",2022,"High income",0,0,0,0,0,0,0
+"S183","UZB",2022,"Lower middle income",0,0,0,0,0,0,0
+"S185","VCT",2022,"Upper middle income",0,0,0,0,0,0,0
+"S187","VNM",2022,"Lower middle income",0,0,0,0,0,0,0
+"S188","VUT",2022,"Lower middle income",0,0,0,0,0,0,0
+"S189","WSM",2022,"Lower middle income",0,0,0,0,0,0,0
+"S190","YEM",2022,"Low income",0,0,0,0,0,0,0
+"S191","ZAF",2022,"Upper middle income",0,0,0,0,0,0,0
+"S192","ZMB",2022,"Low income",0,0,0,0,0,0,0
+"S193","ZWE",2022,"Lower middle income",0,0,0,0,0,0,0
+"S194","AGO",2023,"Lower middle income",0,0,0,0,0,0,0
+"S195","ALB",2023,"Upper middle income",0,0,0,0,0,0,0
+"S196","AND",2023,"High income",0,0,0,0,0,0,0
+"S197","ARE",2023,"High income",0,0,0,0,0,0,0
+"S198","ARG",2023,"Upper middle income",1,1,1,1,0,0,0
+"S199","ARM",2023,"Upper middle income",0,0,0,0,0,0,0
+"S200","ATG",2023,"High income",0,0,0,0,0,0,0
+"S201","AUS",2023,"High income",0,0,0,0,0,0,0
+"S202","AUT",2023,"High income",1,1,1,0,1,0,0
+"S203","AZE",2023,"Upper middle income",0,0,0,0,0,0,0
+"S204","BDI",2023,"Low income",0,0,0,0,0,0,0
+"S205","BEL",2023,"High income",0,0,0,0,0,0,0
+"S206","BEN",2023,"Lower middle income",0,0,0,0,0,0,0
+"S207","BFA",2023,"Low income",0,0,0,0,0,0,0
+"S208","BGD",2023,"Lower middle income",0,0,0,0,0,0,0
+"S209","BGR",2023,"Upper middle income",1,1,1,0,0,0,1
+"S210","BHR",2023,"High income",0,0,0,0,0,0,0
+"S211","BHS",2023,"High income",0,0,0,0,0,0,0
+"S212","BIH",2023,"Upper middle income",0,0,0,0,0,0,0
+"S213","BLR",2023,"Upper middle income",0,0,0,0,0,0,0
+"S214","BLZ",2023,"Upper middle income",0,0,0,0,0,0,0
+"S215","BOL",2023,"Lower middle income",0,0,0,0,0,0,0
+"S216","BRA",2023,"Upper middle income",0,0,0,0,0,0,0
+"S217","BRB",2023,"High income",1,1,1,0,0,0,1
+"S218","BRN",2023,"High income",0,0,0,0,0,0,0
+"S219","BTN",2023,"Lower middle income",0,0,0,0,0,0,0
+"S220","BWA",2023,"Upper middle income",0,0,0,0,0,0,0
+"S221","CAF",2023,"Low income",0,0,0,0,0,0,0
+"S222","CAN",2023,"High income",1,1,1,0,1,0,0
+"S223","CHE",2023,"High income",0,0,0,0,0,0,0
+"S224","CHL",2023,"High income",3,3,1,1,1,0,1
+"S225","CHN",2023,"Upper middle income",1,1,1,0,0,1,0
+"S226","CIV",2023,"Lower middle income",0,0,0,0,0,0,0
+"S227","CMR",2023,"Lower middle income",1,1,1,1,0,0,0
+"S228","COD",2023,"Low income",0,0,0,0,0,0,0
+"S229","COG",2023,"Lower middle income",0,0,0,0,0,0,0
+"S230","COL",2023,"Upper middle income",0,0,0,0,0,0,0
+"S231","COM",2023,"Lower middle income",0,0,0,0,0,0,0
+"S232","CPV",2023,"Lower middle income",0,0,0,0,0,0,0
+"S233","CRI",2023,"Upper middle income",2,1,1,0,0,2,0
+"S234","CUB",2023,"Upper middle income",0,0,0,0,0,0,0
+"S235","CYP",2023,"High income",0,0,0,0,0,0,0
+"S236","CZE",2023,"High income",0,0,0,0,0,0,0
+"S237","DEU",2023,"High income",3,1,1,0,3,0,0
+"S238","DJI",2023,"Lower middle income",0,0,0,0,0,0,0
+"S239","DMA",2023,"Upper middle income",0,0,0,0,0,0,0
+"S240","DNK",2023,"High income",0,0,0,0,0,0,0
+"S241","DOM",2023,"Upper middle income",0,0,0,0,0,0,0
+"S242","DZA",2023,"Lower middle income",0,0,0,0,0,0,0
+"S243","ECU",2023,"Upper middle income",0,0,0,0,0,0,0
+"S244","EGY",2023,"Lower middle income",0,0,0,0,0,0,0
+"S245","ERI",2023,"Low income",0,0,0,0,0,0,0
+"S246","ESP",2023,"High income",2,2,1,0,0,1,1
+"S247","EST",2023,"High income",0,0,0,0,0,0,0
+"S248","ETH",2023,"Low income",1,1,1,0,0,0,1
+"S250","FIN",2023,"High income",0,0,0,0,0,0,0
+"S251","FJI",2023,"Upper middle income",0,0,0,0,0,0,0
+"S252","FRA",2023,"High income",0,0,0,0,0,0,0
+"S253","FSM",2023,"Lower middle income",0,0,0,0,0,0,0
+"S254","GAB",2023,"Upper middle income",0,0,0,0,0,0,0
+"S255","GBR",2023,"High income",33,4,1,13,8,9,3
+"S256","GEO",2023,"Upper middle income",0,0,0,0,0,0,0
+"S257","GHA",2023,"Lower middle income",0,0,0,0,0,0,0
+"S258","GIN",2023,"Lower middle income",0,0,0,0,0,0,0
+"S259","GMB",2023,"Low income",0,0,0,0,0,0,0
+"S260","GNB",2023,"Low income",0,0,0,0,0,0,0
+"S261","GNQ",2023,"Upper middle income",0,0,0,0,0,0,0
+"S262","GRC",2023,"High income",0,0,0,0,0,0,0
+"S263","GRD",2023,"Upper middle income",0,0,0,0,0,0,0
+"S264","GTM",2023,"Upper middle income",0,0,0,0,0,0,0
+"S265","GUY",2023,"High income",0,0,0,0,0,0,0
+"S266","HND",2023,"Lower middle income",0,0,0,0,0,0,0
+"S267","HRV",2023,"High income",0,0,0,0,0,0,0
+"S268","HTI",2023,"Lower middle income",0,0,0,0,0,0,0
+"S269","HUN",2023,"High income",0,0,0,0,0,0,0
+"S270","IDN",2023,"Upper middle income",2,1,1,2,0,0,0
+"S271","IND",2023,"Lower middle income",1,1,1,0,0,0,1
+"S272","IRL",2023,"High income",0,0,0,0,0,0,0
+"S273","IRN",2023,"Lower middle income",0,0,0,0,0,0,0
+"S274","IRQ",2023,"Upper middle income",0,0,0,0,0,0,0
+"S275","ISL",2023,"High income",3,2,1,0,2,1,0
+"S276","ISR",2023,"High income",29,4,1,9,13,3,4
+"S277","ITA",2023,"High income",1,1,1,0,1,0,0
+"S278","JAM",2023,"Upper middle income",0,0,0,0,0,0,0
+"S279","JOR",2023,"Lower middle income",0,0,0,0,0,0,0
+"S280","JPN",2023,"High income",2,2,1,1,0,0,1
+"S281","KAZ",2023,"Upper middle income",0,0,0,0,0,0,0
+"S282","KEN",2023,"Lower middle income",0,0,0,0,0,0,0
+"S283","KGZ",2023,"Lower middle income",0,0,0,0,0,0,0
+"S284","KHM",2023,"Lower middle income",0,0,0,0,0,0,0
+"S285","KIR",2023,"Lower middle income",0,0,0,0,0,0,0
+"S286","KNA",2023,"High income",0,0,0,0,0,0,0
+"S287","KOR",2023,"High income",5,3,1,0,1,3,1
+"S288","KWT",2023,"High income",0,0,0,0,0,0,0
+"S289","LAO",2023,"Lower middle income",0,0,0,0,0,0,0
+"S290","LBN",2023,"Lower middle income",0,0,0,0,0,0,0
+"S291","LBR",2023,"Low income",0,0,0,0,0,0,0
+"S292","LBY",2023,"Upper middle income",0,0,0,0,0,0,0
+"S293","LCA",2023,"Upper middle income",0,0,0,0,0,0,0
+"S294","LIE",2023,"High income",0,0,0,0,0,0,0
+"S295","LKA",2023,"Lower middle income",0,0,0,0,0,0,0
+"S296","LSO",2023,"Lower middle income",1,1,1,0,1,0,0
+"S297","LTU",2023,"High income",0,0,0,0,0,0,0
+"S298","LUX",2023,"High income",0,0,0,0,0,0,0
+"S299","LVA",2023,"High income",0,0,0,0,0,0,0
+"S300","MAR",2023,"Lower middle income",1,1,1,0,0,1,0
+"S301","MCO",2023,"High income",8,3,1,2,4,2,0
+"S302","MDA",2023,"Upper middle income",0,0,0,0,0,0,0
+"S303","MDV",2023,"Upper middle income",0,0,0,0,0,0,0
+"S304","MEX",2023,"Upper middle income",0,0,0,0,0,0,0
+"S305","MHL",2023,"Upper middle income",0,0,0,0,0,0,0
+"S306","MKD",2023,"Upper middle income",0,0,0,0,0,0,0
+"S307","MLI",2023,"Low income",0,0,0,0,0,0,0
+"S308","MLT",2023,"High income",7,4,1,2,2,2,1
+"S309","MNE",2023,"Upper middle income",0,0,0,0,0,0,0
+"S310","MNG",2023,"Lower middle income",0,0,0,0,0,0,0
+"S311","MOZ",2023,"Low income",0,0,0,0,0,0,0
+"S312","MRT",2023,"Lower middle income",0,0,0,0,0,0,0
+"S313","MUS",2023,"Upper middle income",0,0,0,0,0,0,0
+"S314","MWI",2023,"Low income",0,0,0,0,0,0,0
+"S315","MYS",2023,"Upper middle income",0,0,0,0,0,0,0
+"S316","NAM",2023,"Upper middle income",2,2,1,1,0,1,0
+"S317","NGA",2023,"Lower middle income",0,0,0,0,0,0,0
+"S318","NIC",2023,"Lower middle income",1,1,1,0,0,1,0
+"S319","NLD",2023,"High income",0,0,0,0,0,0,0
+"S320","NOR",2023,"High income",0,0,0,0,0,0,0
+"S321","NPL",2023,"Lower middle income",2,1,1,0,0,2,0
+"S322","NRU",2023,"High income",0,0,0,0,0,0,0
+"S323","NZL",2023,"High income",1,1,1,0,0,1,0
+"S324","OMN",2023,"High income",0,0,0,0,0,0,0
+"S325","PAK",2023,"Lower middle income",0,0,0,0,0,0,0
+"S326","PAN",2023,"High income",0,0,0,0,0,0,0
+"S327","PER",2023,"Upper middle income",0,0,0,0,0,0,0
+"S328","PHL",2023,"Lower middle income",0,0,0,0,0,0,0
+"S329","PLW",2023,"Upper middle income",0,0,0,0,0,0,0
+"S330","PNG",2023,"Lower middle income",0,0,0,0,0,0,0
+"S331","POL",2023,"High income",0,0,0,0,0,0,0
+"S332","PRK",2023,"Low income",0,0,0,0,0,0,0
+"S333","PRT",2023,"High income",0,0,0,0,0,0,0
+"S334","PRY",2023,"Upper middle income",0,0,0,0,0,0,0
+"S335","PSE",2023,"Upper middle income",0,0,0,0,0,0,0
+"S336","QAT",2023,"High income",1,1,1,1,0,0,0
+"S337","ROU",2023,"High income",0,0,0,0,0,0,0
+"S338","RUS",2023,"Upper middle income",0,0,0,0,0,0,0
+"S339","RWA",2023,"Low income",0,0,0,0,0,0,0
+"S340","SAU",2023,"High income",0,0,0,0,0,0,0
+"S341","SDN",2023,"Low income",0,0,0,0,0,0,0
+"S342","SEN",2023,"Lower middle income",0,0,0,0,0,0,0
+"S343","SGP",2023,"High income",15,4,1,3,6,4,2
+"S344","SLB",2023,"Lower middle income",0,0,0,0,0,0,0
+"S345","SLE",2023,"Low income",0,0,0,0,0,0,0
+"S346","SLV",2023,"Upper middle income",0,0,0,0,0,0,0
+"S347","SMR",2023,"High income",0,0,0,0,0,0,0
+"S348","SOM",2023,"Low income",2,1,1,0,2,0,0
+"S349","SRB",2023,"Upper middle income",3,2,1,1,0,2,0
+"S350","SSD",2023,"Low income",0,0,0,0,0,0,0
+"S351","STP",2023,"Lower middle income",0,0,0,0,0,0,0
+"S352","SUR",2023,"Upper middle income",0,0,0,0,0,0,0
+"S353","SVK",2023,"High income",2,1,1,0,2,0,0
+"S354","SVN",2023,"High income",5,3,1,0,1,1,3
+"S355","SWE",2023,"High income",4,3,1,2,1,1,0
+"S356","SWZ",2023,"Lower middle income",0,0,0,0,0,0,0
+"S357","SYC",2023,"High income",0,0,0,0,0,0,0
+"S358","SYR",2023,"Low income",0,0,0,0,0,0,0
+"S359","TCD",2023,"Low income",0,0,0,0,0,0,0
+"S360","TGO",2023,"Low income",0,0,0,0,0,0,0
+"S361","THA",2023,"Upper middle income",0,0,0,0,0,0,0
+"S362","TJK",2023,"Lower middle income",0,0,0,0,0,0,0
+"S363","TKM",2023,"Upper middle income",0,0,0,0,0,0,0
+"S364","TLS",2023,"Lower middle income",0,0,0,0,0,0,0
+"S365","TON",2023,"Upper middle income",0,0,0,0,0,0,0
+"S366","TTO",2023,"High income",0,0,0,0,0,0,0
+"S367","TUN",2023,"Lower middle income",0,0,0,0,0,0,0
+"S368","TUR",2023,"Upper middle income",0,0,0,0,0,0,0
+"S369","TUV",2023,"Upper middle income",0,0,0,0,0,0,0
+"S370","TZA",2023,"Lower middle income",0,0,0,0,0,0,0
+"S371","UGA",2023,"Low income",0,0,0,0,0,0,0
+"S372","UKR",2023,"Lower middle income",2,1,1,2,0,0,0
+"S373","URY",2023,"High income",1,1,1,1,0,0,0
+"S374","USA",2023,"High income",3,2,1,0,1,0,2
+"S375","UZB",2023,"Lower middle income",0,0,0,0,0,0,0
+"S377","VCT",2023,"Upper middle income",2,1,1,0,2,0,0
+"S379","VNM",2023,"Lower middle income",0,0,0,0,0,0,0
+"S380","VUT",2023,"Lower middle income",0,0,0,0,0,0,0
+"S381","WSM",2023,"Lower middle income",0,0,0,0,0,0,0
+"S382","YEM",2023,"Low income",0,0,0,0,0,0,0
+"S383","ZAF",2023,"Upper middle income",0,0,0,0,0,0,0
+"S384","ZMB",2023,"Lower middle income",3,1,1,3,0,0,0
+"S385","ZWE",2023,"Lower middle income",0,0,0,0,0,0,0
+"S386","AGO",2024,"Lower middle income",0,0,0,0,0,0,0
+"S387","ALB",2024,"Upper middle income",0,0,0,0,0,0,0
+"S388","AND",2024,"High income",0,0,0,0,0,0,0
+"S389","ARE",2024,"High income",2,1,1,2,0,0,0
+"S390","ARG",2024,"Upper middle income",0,0,0,0,0,0,0
+"S391","ARM",2024,"Upper middle income",0,0,0,0,0,0,0
+"S392","ATG",2024,"High income",0,0,0,0,0,0,0
+"S393","AUS",2024,"High income",0,0,0,0,0,0,0
+"S394","AUT",2024,"High income",1,1,1,1,0,0,0
+"S395","AZE",2024,"Upper middle income",0,0,0,0,0,0,0
+"S396","BDI",2024,"Low income",1,1,1,0,0,0,1
+"S397","BEL",2024,"High income",0,0,0,0,0,0,0
+"S398","BEN",2024,"Lower middle income",0,0,0,0,0,0,0
+"S399","BFA",2024,"Low income",0,0,0,0,0,0,0
+"S400","BGD",2024,"Lower middle income",4,3,1,2,1,0,1
+"S401","BGR",2024,"High income",0,0,0,0,0,0,0
+"S402","BHR",2024,"High income",2,1,1,0,0,2,0
+"S403","BHS",2024,"High income",0,0,0,0,0,0,0
+"S404","BIH",2024,"Upper middle income",0,0,0,0,0,0,0
+"S405","BLR",2024,"Upper middle income",0,0,0,0,0,0,0
+"S406","BLZ",2024,"Upper middle income",0,0,0,0,0,0,0
+"S407","BOL",2024,"Lower middle income",1,1,1,0,0,0,1
+"S408","BRA",2024,"Upper middle income",5,2,1,0,0,4,1
+"S409","BRB",2024,"High income",0,0,0,0,0,0,0
+"S410","BTN",2024,"Lower middle income",0,0,0,0,0,0,0
+"S411","BWA",2024,"Upper middle income",0,0,0,0,0,0,0
+"S412","CAF",2024,"Low income",0,0,0,0,0,0,0
+"S413","CAN",2024,"High income",0,0,0,0,0,0,0
+"S414","CHE",2024,"High income",0,0,0,0,0,0,0
+"S415","CHL",2024,"High income",3,3,1,0,1,1,1
+"S416","CHN",2024,"Upper middle income",6,3,1,1,0,2,3
+"S417","CIV",2024,"Lower middle income",3,3,1,1,1,0,1
+"S418","CMR",2024,"Lower middle income",2,1,1,2,0,0,0
+"S419","COD",2024,"Low income",0,0,0,0,0,0,0
+"S420","COG",2024,"Lower middle income",0,0,0,0,0,0,0
+"S421","COL",2024,"Upper middle income",3,3,1,1,0,1,1
+"S422","COM",2024,"Lower middle income",3,2,1,2,0,0,1
+"S423","CPV",2024,"Lower middle income",0,0,0,0,0,0,0
+"S424","CRI",2024,"Upper middle income",3,2,1,0,0,2,1
+"S425","CUB",2024,"Upper middle income",0,0,0,0,0,0,0
+"S426","CYP",2024,"High income",0,0,0,0,0,0,0
+"S427","CZE",2024,"High income",1,1,1,0,0,0,1
+"S428","DEU",2024,"High income",0,0,0,0,0,0,0
+"S429","DJI",2024,"Lower middle income",1,1,1,0,0,0,1
+"S430","DNK",2024,"High income",0,0,0,0,0,0,0
+"S431","DOM",2024,"Upper middle income",0,0,0,0,0,0,0
+"S432","DZA",2024,"Upper middle income",1,1,1,1,0,0,0
+"S433","ECU",2024,"Upper middle income",0,0,0,0,0,0,0
+"S434","EGY",2024,"Lower middle income",1,1,1,0,0,1,0
+"S435","ERI",2024,"Low income",0,0,0,0,0,0,0
+"S436","ESP",2024,"High income",4,2,1,0,1,0,3
+"S437","EST",2024,"High income",1,1,1,0,0,0,1
+"S438","ETH",2024,"Low income",0,0,0,0,0,0,0
+"S440","FIN",2024,"High income",1,1,1,0,1,0,0
+"S441","FJI",2024,"Upper middle income",0,0,0,0,0,0,0
+"S442","FRA",2024,"High income",6,3,1,2,0,2,2
+"S443","FSM",2024,"Lower middle income",0,0,0,0,0,0,0
+"S444","GAB",2024,"Upper middle income",0,0,0,0,0,0,0
+"S445","GBR",2024,"High income",0,0,0,0,0,0,0
+"S446","GEO",2024,"Upper middle income",0,0,0,0,0,0,0
+"S447","GHA",2024,"Lower middle income",0,0,0,0,0,0,0
+"S448","GIN",2024,"Lower middle income",0,0,0,0,0,0,0
+"S449","GMB",2024,"Low income",0,0,0,0,0,0,0
+"S450","GNB",2024,"Low income",0,0,0,0,0,0,0
+"S451","GNQ",2024,"Upper middle income",0,0,0,0,0,0,0
+"S452","GRC",2024,"High income",15,4,1,5,6,3,1
+"S453","GRD",2024,"Upper middle income",0,0,0,0,0,0,0
+"S454","GTM",2024,"Upper middle income",0,0,0,0,0,0,0
+"S455","GUY",2024,"High income",0,0,0,0,0,0,0
+"S456","HND",2024,"Lower middle income",0,0,0,0,0,0,0
+"S457","HRV",2024,"High income",0,0,0,0,0,0,0
+"S458","HTI",2024,"Lower middle income",0,0,0,0,0,0,0
+"S459","HUN",2024,"High income",0,0,0,0,0,0,0
+"S460","IDN",2024,"Upper middle income",0,0,0,0,0,0,0
+"S461","IND",2024,"Lower middle income",0,0,0,0,0,0,0
+"S462","IRL",2024,"High income",0,0,0,0,0,0,0
+"S463","IRN",2024,"Upper middle income",0,0,0,0,0,0,0
+"S464","IRQ",2024,"Upper middle income",0,0,0,0,0,0,0
+"S465","ISL",2024,"High income",0,0,0,0,0,0,0
+"S466","ISR",2024,"High income",1,1,1,0,0,1,0
+"S467","ITA",2024,"High income",6,3,1,1,0,2,3
+"S468","JAM",2024,"Upper middle income",0,0,0,0,0,0,0
+"S469","JOR",2024,"Lower middle income",0,0,0,0,0,0,0
+"S470","JPN",2024,"High income",3,1,1,0,0,3,0
+"S471","KAZ",2024,"Upper middle income",4,3,1,0,2,1,1
+"S472","KEN",2024,"Lower middle income",1,1,1,0,1,0,0
+"S473","KGZ",2024,"Lower middle income",0,0,0,0,0,0,0
+"S474","KHM",2024,"Lower middle income",0,0,0,0,0,0,0
+"S475","KIR",2024,"Lower middle income",0,0,0,0,0,0,0
+"S476","KNA",2024,"High income",0,0,0,0,0,0,0
+"S477","KOR",2024,"High income",0,0,0,0,0,0,0
+"S478","KWT",2024,"High income",1,1,1,0,1,0,0
+"S479","LAO",2024,"Lower middle income",1,1,1,1,0,0,0
+"S480","LBN",2024,"Lower middle income",0,0,0,0,0,0,0
+"S481","LBR",2024,"Low income",0,0,0,0,0,0,0
+"S482","LBY",2024,"Upper middle income",0,0,0,0,0,0,0
+"S483","LCA",2024,"Upper middle income",0,0,0,0,0,0,0
+"S484","LIE",2024,"High income",0,0,0,0,0,0,0
+"S485","LKA",2024,"Lower middle income",2,2,1,1,1,0,0
+"S486","LSO",2024,"Lower middle income",0,0,0,0,0,0,0
+"S487","LTU",2024,"High income",0,0,0,0,0,0,0
+"S488","LUX",2024,"High income",0,0,0,0,0,0,0
+"S489","LVA",2024,"High income",2,2,1,1,1,0,0
+"S490","MAR",2024,"Lower middle income",1,1,1,1,0,0,0
+"S491","MCO",2024,"High income",5,4,1,1,1,1,2
+"S492","MDA",2024,"Upper middle income",0,0,0,0,0,0,0
+"S493","MDG",2024,"Low income",0,0,0,0,0,0,0
+"S494","MDV",2024,"Upper middle income",3,1,1,3,0,0,0
+"S495","MEX",2024,"Upper middle income",0,0,0,0,0,0,0
+"S496","MHL",2024,"Upper middle income",0,0,0,0,0,0,0
+"S497","MKD",2024,"Upper middle income",0,0,0,0,0,0,0
+"S498","MLI",2024,"Low income",0,0,0,0,0,0,0
+"S499","MLT",2024,"High income",0,0,0,0,0,0,0
+"S500","MNE",2024,"Upper middle income",0,0,0,0,0,0,0
+"S501","MNG",2024,"Upper middle income",1,1,1,0,0,1,0
+"S502","MOZ",2024,"Low income",0,0,0,0,0,0,0
+"S503","MRT",2024,"Lower middle income",0,0,0,0,0,0,0
+"S504","MUS",2024,"Upper middle income",1,1,1,0,0,1,0
+"S505","MWI",2024,"Low income",1,1,1,0,0,1,0
+"S506","MYS",2024,"Upper middle income",0,0,0,0,0,0,0
+"S507","NAM",2024,"Upper middle income",0,0,0,0,0,0,0
+"S508","NER",2024,"Low income",0,0,0,0,0,0,0
+"S509","NGA",2024,"Lower middle income",1,1,1,0,1,0,0
+"S510","NIC",2024,"Lower middle income",0,0,0,0,0,0,0
+"S511","NLD",2024,"High income",0,0,0,0,0,0,0
+"S512","NOR",2024,"High income",1,1,1,0,0,0,1
+"S513","NPL",2024,"Lower middle income",0,0,0,0,0,0,0
+"S514","NRU",2024,"High income",0,0,0,0,0,0,0
+"S515","NZL",2024,"High income",0,0,0,0,0,0,0
+"S516","OMN",2024,"High income",0,0,0,0,0,0,0
+"S517","PAK",2024,"Lower middle income",0,0,0,0,0,0,0
+"S518","PAN",2024,"High income",0,0,0,0,0,0,0
+"S519","PER",2024,"Upper middle income",1,1,1,0,1,0,0
+"S520","PHL",2024,"Lower middle income",1,1,1,0,0,0,1
+"S521","PLW",2024,"High income",0,0,0,0,0,0,0
+"S522","PNG",2024,"Lower middle income",0,0,0,0,0,0,0
+"S523","POL",2024,"High income",0,0,0,0,0,0,0
+"S524","PRK",2024,"Low income",0,0,0,0,0,0,0
+"S525","PRT",2024,"High income",1,1,1,0,1,0,0
+"S526","PRY",2024,"Upper middle income",2,2,1,0,1,0,1
+"S527","PSE",2024,"Lower middle income",0,0,0,0,0,0,0
+"S528","QAT",2024,"High income",0,0,0,0,0,0,0
+"S529","ROU",2024,"High income",0,0,0,0,0,0,0
+"S530","RUS",2024,"High income",1,1,1,0,0,1,0
+"S531","RWA",2024,"Low income",0,0,0,0,0,0,0
+"S532","SAU",2024,"High income",0,0,0,0,0,0,0
+"S533","SDN",2024,"Low income",0,0,0,0,0,0,0
+"S534","SEN",2024,"Lower middle income",0,0,0,0,0,0,0
+"S535","SGP",2024,"High income",6,3,1,0,1,1,4
+"S536","SLB",2024,"Lower middle income",0,0,0,0,0,0,0
+"S537","SLE",2024,"Low income",1,1,1,1,0,0,0
+"S538","SLV",2024,"Upper middle income",0,0,0,0,0,0,0
+"S539","SMR",2024,"High income",2,1,1,0,2,0,0
+"S540","SOM",2024,"Low income",0,0,0,0,0,0,0
+"S541","SRB",2024,"Upper middle income",0,0,0,0,0,0,0
+"S542","SSD",2024,"Low income",0,0,0,0,0,0,0
+"S543","STP",2024,"Lower middle income",0,0,0,0,0,0,0
+"S544","SUR",2024,"Upper middle income",0,0,0,0,0,0,0
+"S545","SVK",2024,"High income",0,0,0,0,0,0,0
+"S546","SVN",2024,"High income",1,1,1,1,0,0,0
+"S547","SWE",2024,"High income",1,1,1,0,0,1,0
+"S548","SWZ",2024,"Lower middle income",0,0,0,0,0,0,0
+"S549","SYC",2024,"High income",0,0,0,0,0,0,0
+"S550","SYR",2024,"Low income",0,0,0,0,0,0,0
+"S551","TCD",2024,"Low income",0,0,0,0,0,0,0
+"S552","TGO",2024,"Low income",0,0,0,0,0,0,0
+"S553","THA",2024,"Upper middle income",0,0,0,0,0,0,0
+"S554","TJK",2024,"Lower middle income",2,2,1,1,0,1,0
+"S555","TKM",2024,"Upper middle income",0,0,0,0,0,0,0
+"S556","TLS",2024,"Lower middle income",0,0,0,0,0,0,0
+"S557","TON",2024,"Upper middle income",0,0,0,0,0,0,0
+"S558","TTO",2024,"High income",0,0,0,0,0,0,0
+"S559","TUN",2024,"Lower middle income",0,0,0,0,0,0,0
+"S560","TUR",2024,"Upper middle income",1,1,1,1,0,0,0
+"S561","TUV",2024,"Upper middle income",0,0,0,0,0,0,0
+"S562","TZA",2024,"Lower middle income",0,0,0,0,0,0,0
+"S563","UGA",2024,"Low income",0,0,0,0,0,0,0
+"S564","UKR",2024,"Upper middle income",0,0,0,0,0,0,0
+"S565","URY",2024,"High income",0,0,0,0,0,0,0
+"S566","USA",2024,"High income",11,4,1,3,4,1,3
+"S567","UZB",2024,"Lower middle income",2,2,1,0,1,0,1
+"S569","VCT",2024,"Upper middle income",0,0,0,0,0,0,0
+"S571","VNM",2024,"Lower middle income",1,1,1,0,0,1,0
+"S572","VUT",2024,"Lower middle income",0,0,0,0,0,0,0
+"S573","WSM",2024,"Lower middle income",0,0,0,0,0,0,0
+"S574","YEM",2024,"Low income",0,0,0,0,0,0,0
+"S575","ZAF",2024,"Upper middle income",0,0,0,0,0,0,0
+"S576","ZMB",2024,"Lower middle income",1,1,1,1,0,0,0
+"S577","ZWE",2024,"Lower middle income",0,0,0,0,0,0,0
+"S578","AGO",2025,"Lower middle income",0,0,0,0,0,0,0
+"S579","ALB",2025,"Upper middle income",1,1,1,0,0,0,1
+"S580","AND",2025,"High income",0,0,0,0,0,0,0
+"S581","ARE",2025,"High income",2,2,1,1,0,0,1
+"S582","ARG",2025,"Upper middle income",0,0,0,0,0,0,0
+"S583","ARM",2025,"Upper middle income",0,0,0,0,0,0,0
+"S584","ATG",2025,"High income",0,0,0,0,0,0,0
+"S585","AUS",2025,"High income",0,0,0,0,0,0,0
+"S586","AUT",2025,"High income",0,0,0,0,0,0,0
+"S587","AZE",2025,"Upper middle income",0,0,0,0,0,0,0
+"S588","BDI",2025,"Low income",0,0,0,0,0,0,0
+"S589","BEL",2025,"High income",0,0,0,0,0,0,0
+"S590","BEN",2025,"Lower middle income",0,0,0,0,0,0,0
+"S591","BFA",2025,"Low income",0,0,0,0,0,0,0
+"S592","BGD",2025,"Lower middle income",4,3,1,1,2,0,1
+"S593","BGR",2025,"High income",1,1,1,0,0,1,0
+"S594","BHR",2025,"High income",2,2,1,0,0,1,1
+"S595","BHS",2025,"High income",0,0,0,0,0,0,0
+"S596","BIH",2025,"Upper middle income",0,0,0,0,0,0,0
+"S597","BLR",2025,"Upper middle income",0,0,0,0,0,0,0
+"S598","BLZ",2025,"Upper middle income",2,2,1,1,1,0,0
+"S599","BOL",2025,"Lower middle income",2,1,1,0,2,0,0
+"S600","BRA",2025,"Upper middle income",1,1,1,0,0,1,0
+"S601","BRB",2025,"High income",3,2,1,0,2,0,1
+"S602","BRN",2025,"High income",0,0,0,0,0,0,0
+"S603","BTN",2025,"Lower middle income",0,0,0,0,0,0,0
+"S604","BWA",2025,"Upper middle income",0,0,0,0,0,0,0
+"S605","CAF",2025,"Low income",2,2,1,0,0,1,1
+"S606","CAN",2025,"High income",1,1,1,1,0,0,0
+"S607","CHE",2025,"High income",0,0,0,0,0,0,0
+"S608","CHL",2025,"High income",0,0,0,0,0,0,0
+"S609","CHN",2025,"Upper middle income",5,4,1,1,1,2,1
+"S610","CIV",2025,"Lower middle income",6,3,1,0,1,3,2
+"S611","CMR",2025,"Lower middle income",1,1,1,1,0,0,0
+"S612","COD",2025,"Low income",0,0,0,0,0,0,0
+"S613","COG",2025,"Lower middle income",1,1,1,1,0,0,0
+"S614","COL",2025,"Upper middle income",0,0,0,0,0,0,0
+"S615","COM",2025,"Lower middle income",0,0,0,0,0,0,0
+"S616","CPV",2025,"Upper middle income",1,1,1,0,0,1,0
+"S617","CRI",2025,"High income",8,3,1,1,6,1,0
+"S618","CUB",2025,"Upper middle income",1,1,1,0,0,1,0
+"S619","CYP",2025,"High income",1,1,1,0,1,0,0
+"S620","CZE",2025,"High income",0,0,0,0,0,0,0
+"S621","DEU",2025,"High income",0,0,0,0,0,0,0
+"S622","DJI",2025,"Lower middle income",1,1,1,0,0,0,1
+"S623","DNK",2025,"High income",0,0,0,0,0,0,0
+"S624","DOM",2025,"Upper middle income",0,0,0,0,0,0,0
+"S625","DZA",2025,"Upper middle income",0,0,0,0,0,0,0
+"S626","ECU",2025,"Upper middle income",4,3,1,0,1,2,1
+"S627","EGY",2025,"Lower middle income",1,1,1,0,0,1,0
+"S628","ERI",2025,"Low income",0,0,0,0,0,0,0
+"S629","ESP",2025,"High income",1,1,1,0,0,0,1
+"S630","EST",2025,"High income",1,1,1,0,0,0,1
+"S632","FIN",2025,"High income",0,0,0,0,0,0,0
+"S633","FJI",2025,"Upper middle income",0,0,0,0,0,0,0
+"S634","FRA",2025,"High income",1,1,1,0,1,0,0
+"S635","FSM",2025,"Lower middle income",2,1,1,0,0,2,0
+"S636","GAB",2025,"Upper middle income",0,0,0,0,0,0,0
+"S637","GBR",2025,"High income",19,4,1,7,4,6,2
+"S638","GEO",2025,"Upper middle income",0,0,0,0,0,0,0
+"S639","GHA",2025,"Lower middle income",3,1,1,0,3,0,0
+"S640","GIN",2025,"Lower middle income",0,0,0,0,0,0,0
+"S641","GMB",2025,"Low income",0,0,0,0,0,0,0
+"S642","GNB",2025,"Low income",0,0,0,0,0,0,0
+"S643","GNQ",2025,"Upper middle income",0,0,0,0,0,0,0
+"S644","GRC",2025,"High income",4,2,1,3,1,0,0
+"S645","GRD",2025,"Upper middle income",1,1,1,1,0,0,0
+"S646","GTM",2025,"Upper middle income",0,0,0,0,0,0,0
+"S647","GUY",2025,"High income",7,3,1,4,0,1,2
+"S648","HND",2025,"Lower middle income",0,0,0,0,0,0,0
+"S649","HRV",2025,"High income",1,1,1,0,1,0,0
+"S650","HTI",2025,"Lower middle income",1,1,1,0,0,0,1
+"S651","HUN",2025,"High income",0,0,0,0,0,0,0
+"S652","IDN",2025,"Upper middle income",0,0,0,0,0,0,0
+"S653","IND",2025,"Lower middle income",3,2,1,1,0,0,2
+"S654","IRL",2025,"High income",0,0,0,0,0,0,0
+"S655","IRN",2025,"Upper middle income",0,0,0,0,0,0,0
+"S656","IRQ",2025,"Upper middle income",0,0,0,0,0,0,0
+"S657","ISL",2025,"High income",1,1,1,0,1,0,0
+"S658","ISR",2025,"High income",1,1,1,0,0,1,0
+"S659","ITA",2025,"High income",2,1,1,2,0,0,0
+"S660","JAM",2025,"Upper middle income",0,0,0,0,0,0,0
+"S661","JOR",2025,"Lower middle income",0,0,0,0,0,0,0
+"S662","JPN",2025,"High income",0,0,0,0,0,0,0
+"S663","KAZ",2025,"Upper middle income",6,3,1,4,1,0,1
+"S664","KEN",2025,"Lower middle income",0,0,0,0,0,0,0
+"S665","KGZ",2025,"Lower middle income",0,0,0,0,0,0,0
+"S666","KHM",2025,"Lower middle income",0,0,0,0,0,0,0
+"S667","KIR",2025,"Lower middle income",0,0,0,0,0,0,0
+"S668","KNA",2025,"High income",0,0,0,0,0,0,0
+"S669","KOR",2025,"High income",6,4,1,2,2,1,1
+"S670","KWT",2025,"High income",0,0,0,0,0,0,0
+"S671","LAO",2025,"Lower middle income",0,0,0,0,0,0,0
+"S672","LBN",2025,"Lower middle income",0,0,0,0,0,0,0
+"S673","LBR",2025,"Low income",0,0,0,0,0,0,0
+"S674","LBY",2025,"Upper middle income",0,0,0,0,0,0,0
+"S675","LCA",2025,"Upper middle income",0,0,0,0,0,0,0
+"S676","LIE",2025,"High income",0,0,0,0,0,0,0
+"S677","LKA",2025,"Lower middle income",2,2,1,1,0,1,0
+"S678","LSO",2025,"Lower middle income",0,0,0,0,0,0,0
+"S679","LTU",2025,"High income",0,0,0,0,0,0,0
+"S680","LUX",2025,"High income",0,0,0,0,0,0,0
+"S681","LVA",2025,"High income",5,3,1,3,1,0,1
+"S682","MAR",2025,"Lower middle income",4,1,1,4,0,0,0
+"S683","MCO",2025,"High income",0,0,0,0,0,0,0
+"S684","MDA",2025,"Upper middle income",0,0,0,0,0,0,0
+"S685","MDG",2025,"Low income",0,0,0,0,0,0,0
+"S686","MDV",2025,"Upper middle income",0,0,0,0,0,0,0
+"S687","MEX",2025,"Upper middle income",0,0,0,0,0,0,0
+"S688","MHL",2025,"Upper middle income",0,0,0,0,0,0,0
+"S689","MKD",2025,"Upper middle income",3,3,1,1,1,1,0
+"S690","MLI",2025,"Low income",0,0,0,0,0,0,0
+"S691","MLT",2025,"High income",1,1,1,0,0,1,0
+"S692","MNE",2025,"Upper middle income",1,1,1,0,0,0,1
+"S693","MNG",2025,"Upper middle income",0,0,0,0,0,0,0
+"S694","MOZ",2025,"Low income",3,2,1,0,1,0,2
+"S695","MRT",2025,"Lower middle income",1,1,1,0,0,1,0
+"S696","MUS",2025,"Upper middle income",3,3,1,1,1,0,1
+"S697","MWI",2025,"Low income",6,3,1,3,1,0,2
+"S698","MYS",2025,"Upper middle income",0,0,0,0,0,0,0
+"S699","NAM",2025,"Lower middle income",3,1,1,0,0,0,3
+"S700","NER",2025,"Low income",0,0,0,0,0,0,0
+"S701","NGA",2025,"Lower middle income",1,1,1,1,0,0,0
+"S702","NIC",2025,"Lower middle income",0,0,0,0,0,0,0
+"S703","NLD",2025,"High income",1,1,1,0,0,1,0
+"S704","NOR",2025,"High income",0,0,0,0,0,0,0
+"S705","NPL",2025,"Lower middle income",0,0,0,0,0,0,0
+"S706","NRU",2025,"High income",0,0,0,0,0,0,0
+"S707","NZL",2025,"High income",0,0,0,0,0,0,0
+"S708","OMN",2025,"High income",1,1,1,0,0,0,1
+"S709","PAK",2025,"Lower middle income",1,1,1,1,0,0,0
+"S710","PAN",2025,"High income",0,0,0,0,0,0,0
+"S711","PER",2025,"Upper middle income",0,0,0,0,0,0,0
+"S712","PHL",2025,"Lower middle income",1,1,1,0,1,0,0
+"S713","PLW",2025,"High income",0,0,0,0,0,0,0
+"S714","PNG",2025,"Lower middle income",0,0,0,0,0,0,0
+"S715","POL",2025,"High income",0,0,0,0,0,0,0
+"S716","PRK",2025,"Low income",0,0,0,0,0,0,0
+"S717","PRT",2025,"High income",1,1,1,0,0,1,0
+"S718","PRY",2025,"Upper middle income",0,0,0,0,0,0,0
+"S719","PSE",2025,"Lower middle income",0,0,0,0,0,0,0
+"S720","QAT",2025,"High income",0,0,0,0,0,0,0
+"S721","ROU",2025,"High income",0,0,0,0,0,0,0
+"S722","RUS",2025,"High income",0,0,0,0,0,0,0
+"S723","RWA",2025,"Low income",0,0,0,0,0,0,0
+"S724","SAU",2025,"High income",2,2,1,0,1,1,0
+"S725","SDN",2025,"Low income",0,0,0,0,0,0,0
+"S726","SEN",2025,"Lower middle income",0,0,0,0,0,0,0
+"S727","SGP",2025,"High income",4,2,1,0,0,3,1
+"S728","SLB",2025,"Lower middle income",3,2,1,0,2,0,1
+"S729","SLE",2025,"Low income",0,0,0,0,0,0,0
+"S730","SMR",2025,"High income",2,2,1,0,1,1,0
+"S731","SOM",2025,"Low income",0,0,0,0,0,0,0
+"S732","SRB",2025,"Upper middle income",0,0,0,0,0,0,0
+"S733","SSD",2025,"Low income",0,0,0,0,0,0,0
+"S734","STP",2025,"Lower middle income",0,0,0,0,0,0,0
+"S735","SUR",2025,"Upper middle income",0,0,0,0,0,0,0
+"S736","SVK",2025,"High income",2,2,1,1,0,1,0
+"S737","SVN",2025,"High income",0,0,0,0,0,0,0
+"S738","SWE",2025,"High income",1,1,1,1,0,0,0
+"S739","SWZ",2025,"Lower middle income",0,0,0,0,0,0,0
+"S740","SYR",2025,"Low income",0,0,0,0,0,0,0
+"S741","TCD",2025,"Low income",0,0,0,0,0,0,0
+"S742","TGO",2025,"Low income",0,0,0,0,0,0,0
+"S743","THA",2025,"Upper middle income",0,0,0,0,0,0,0
+"S744","TJK",2025,"Lower middle income",4,2,1,1,0,3,0
+"S745","TKM",2025,"Upper middle income",0,0,0,0,0,0,0
+"S746","TLS",2025,"Lower middle income",5,2,1,4,0,0,1
+"S747","TON",2025,"Upper middle income",0,0,0,0,0,0,0
+"S748","TTO",2025,"High income",0,0,0,0,0,0,0
+"S749","TUN",2025,"Lower middle income",0,0,0,0,0,0,0
+"S750","TUR",2025,"Upper middle income",1,1,1,0,0,0,1
+"S751","TUV",2025,"Upper middle income",0,0,0,0,0,0,0
+"S752","TZA",2025,"Lower middle income",0,0,0,0,0,0,0
+"S753","UGA",2025,"Low income",0,0,0,0,0,0,0
+"S754","UKR",2025,"Upper middle income",2,2,1,0,1,1,0
+"S755","URY",2025,"High income",0,0,0,0,0,0,0
+"S756","USA",2025,"High income",1,1,1,0,0,1,0
+"S757","UZB",2025,"Lower middle income",2,2,1,1,0,0,1
+"S759","VCT",2025,"Upper middle income",1,1,1,1,0,0,0
+"S761","VNM",2025,"Lower middle income",0,0,0,0,0,0,0
+"S762","VUT",2025,"Lower middle income",0,0,0,0,0,0,0
+"S763","WSM",2025,"Upper middle income",1,1,1,1,0,0,0
+"S764","YEM",2025,"Low income",0,0,0,0,0,0,0
+"S765","ZAF",2025,"Upper middle income",0,0,0,0,0,0,0
+"S766","ZMB",2025,"Lower middle income",0,0,0,0,0,0,0
+"S767","ZWE",2025,"Lower middle income",1,1,1,0,0,1,0
