@@ -3,6 +3,8 @@
 **Do Richer States Talk More, and Differently, About AI at the UN?**  
 *Code, data provenance, and reproducibility guide for a computational analysis of United Nations General Debate speeches, 2022–2025.*
 
+[Read the paper (PDF)](./money_talks_pnas_final.pdf)
+
 This repository documents the complete workflow behind the **Money Talks** study, from identifying and validating AI-related arguments in UN General Debate speeches to comparing **attention**, **thematic emphasis**, and **vocabulary** across World Bank income groups.
 
 The analysis has three connected components:
